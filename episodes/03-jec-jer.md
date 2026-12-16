@@ -106,8 +106,8 @@ Specifically JECs were delivered in the past in a zip file containing txt files 
 find the corrections. The `json-pog` makes this process more generic between CMS POGs, and the
 correctionlib makes the implementation of this corrections also more generic. 
 
-More about `json-pog` in [this link](https://gitlab.cern.ch/cms-nanoAOD/jsonpog-integration) and [this link](https://cms-analysis-corrections.docs.cern.ch/corrections/JME/).
-The documentation for  correctionlib can be found at [this link](https://cms-nanoaod.github.io/correctionlib/).
+More about `json-pog` in the [jsonpog-integration repository](https://gitlab.cern.ch/cms-nanoAOD/jsonpog-integration) and the [CMS JME corrections documentation](https://cms-analysis-corrections.docs.cern.ch/corrections/JME/).
+The documentation for correctionlib can be found on the [correctionlib documentation site](https://cms-nanoaod.github.io/correctionlib/).
 
 ::::::::::::::::::::::::::::::::::::::
 
@@ -151,7 +151,7 @@ The amount of material in front of the CMS calorimeter varies by $\eta$. Therefo
 
 ## JEC Uncertainties
 
-Since we've applied the JEC corrections to the distributions, we should also assign a systematic uncertainty to the procedure. The procedure is explained in [this link](https://cms-jme-jerc.docs.cern.ch/application/jec_uncertainty_sources), and this is part of the Exercise 2.3 of the notebook.
+Since we've applied the JEC corrections to the distributions, we should also assign a systematic uncertainty to the procedure. The procedure is explained on the [JEC Uncertainty Sources documentation page](https://cms-jme-jerc.docs.cern.ch/application/jec_uncertainty_sources), and this is part of Exercise 2.3 of the notebook.
 
 ### Exercise 2.3
 

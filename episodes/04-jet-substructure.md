@@ -101,10 +101,10 @@ Jet substructure algorithms can be divided into three main tools:
  * **ML taggers** are algorithms that attempt to identify the origin of a boosted jet. Currently taggers are based on sophisticated machine-learning techniques which try to use as much information as possible in order to be as efficient as possible. Examples of these taggers in CMS are ParticleNet (AK4 & AK8), GloParT (AK8), and UParT (AK4).
 
 For further reading, several measurements have been performed about jet substructure:
- * [Studies of jet mass in dijet and W/Z+jet events](http://arxiv.org/abs/1303.4811) (CMS).
- * [Jet mass and substructure of inclusive jets in sqrt(s) = 7 TeV pp collisions with the ATLAS experiment](http://arxiv.org/abs/1203.4606) (ATLAS).
- * [Theory slides](http://www.hri.res.in/~sangam/sangam18/talks/Marzani-2.pdf)
- * [More theory slides]( http://indico.hep.manchester.ac.uk/getFile.py/access?contribId=14&resId=0&materialId=slides&confId=4413)
+ * [Studies of jet mass in dijet and W/Z+jet events](https://arxiv.org/abs/1303.4811) (CMS).
+ * [Jet mass and substructure of inclusive jets in sqrt(s) = 7 TeV pp collisions with the ATLAS experiment](https://arxiv.org/abs/1203.4606) (ATLAS).
+ * [Theory slides (Marzani)](https://www.hri.res.in/~sangam/sangam18/talks/Marzani-2.pdf)
+ * [More theory slides (Manchester)](https://indico.hep.manchester.ac.uk/getFile.py/access?contribId=14&resId=0&materialId=slides&confId=4413)
  * [Talk from Phil Harris](https://web.pa.msu.edu/seminars/hep_seminars/abstracts/2018/Harris-HEPSeminar-Slides-4172018.pdf) on searching for boosted $W$ bosons.
 
 

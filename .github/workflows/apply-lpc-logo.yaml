@@ -1,0 +1,62 @@
+name: "Post-Deploy: Apply FNAL LPC Logo"
+on:
+  workflow_run:
+    workflows: ["01 Maintain: Build and Deploy Site"]
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply-logo:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (for logo & script)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-src
+
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages-site
+
+      - name: Apply FNAL LPC logo to gh-pages
+        run: |
+          mkdir -p gh-pages-site/assets/images
+          cp main-src/episodes/fig/lpc_logo.jpg gh-pages-site/assets/images/lpc_logo.jpg
+          python3 - gh-pages-site << 'EOF'
+          import glob, os, sys
+
+          docs_dir = sys.argv[1]
+          for path in glob.glob(os.path.join(docs_dir, "**", "*.html"), recursive=True):
+              rel = os.path.relpath(os.path.join(docs_dir, "assets/images/lpc_logo.jpg"), os.path.dirname(path))
+              with open(path) as f:
+                  html = f.read()
+              new_html = (
+                  html.replace('src="assets/images/software-logo.svg"', f'src="{rel}" style="max-height:52px;width:auto;"')
+                      .replace('src="../assets/images/software-logo.svg"', f'src="{rel}" style="max-height:52px;width:auto;"')
+                      .replace('src="assets/images/software-logo-sm.svg"', f'src="{rel}" style="max-height:36px;width:auto;"')
+                      .replace('src="../assets/images/software-logo-sm.svg"', f'src="{rel}" style="max-height:36px;width:auto;"')
+                      .replace('alt="Software Carpentry"', 'alt="FNAL LPC"')
+              )
+              if new_html != html:
+                  with open(path, "w") as f:
+                      f.write(new_html)
+          EOF
+
+      - name: Commit and push gh-pages
+        working-directory: gh-pages-site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply FNAL LPC header logo"
+            git push origin gh-pages
+          fi
