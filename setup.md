@@ -6,6 +6,25 @@ This exercise runs on the **Fermilab Elastic Analysis Facility (EAF)** using Jup
 
 ## 1. Log into the FNAL Elastic Analysis Facility (EAF)
 
+For full details on EAF, see the [FNAL EAF Documentation](https://eafdocs.fnal.gov/master/index.html).
+
+:::::::::::::::::::::::::::::::::::::::::: callout
+
+### Accessing EAF from Off-Site (VPN or SSH SOCKS Tunnel)
+
+EAF (`analytics.fnal.gov`) and `eafdocs.fnal.gov` require either being on the Fermilab network / **Fermilab VPN**, or using an **SSH SOCKS5 tunnel** via `cmslpc`:
+
+1. Obtain a Kerberos ticket and open a SOCKS5 tunnel in a terminal on your local machine:
+
+   ```bash
+   kinit <username>@FNAL.GOV
+   ssh -N -D 9999 <username>@cmslpc-el9.fnal.gov
+   ```
+
+2. Configure your browser (e.g., Firefox or Chrome with FoxyProxy) to use SOCKS5 proxy `127.0.0.1` on port `9999` (with DNS over SOCKS enabled).
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 1. Open [https://analytics.fnal.gov](https://analytics.fnal.gov) in your browser and sign in with your **Fermilab Services (SSO)** credentials.
 2. On the JupyterHub home page, click **Start My Server**:
 
