@@ -1,0 +1,51 @@
+#------------------------------------------------------------
+# Values for this lesson.
+#------------------------------------------------------------
+
+# Which carpentry is this (dc, hpcc, lc, swc, or cp)?
+carpentry: 'swc'
+
+# Overall title for pages.
+title: 'CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise'
+
+# Date the lesson was created (YYYY-MM-DD)
+created: '2026-12-16'
+
+# Comma-separated list of keywords for the lesson
+keywords: 'CMS, CMSDAS, LPC, FNAL, jets, NanoAOD, coffea, JEC, substructure, pileup'
+
+# Life cycle stage of the lesson
+life_cycle: 'stable'
+
+# License of the lesson
+license: 'CC-BY 4.0'
+
+# Link to the source repository for this lesson
+source: 'https://github.com/FNALLPC/Jets-CMSDAS'
+
+# Default branch of your lesson
+branch: 'main'
+
+# Who to contact if there are any issues
+contact: 'cmsdas-lpc-jets@cern.ch'
+
+# Navigation ------------------------------------------------
+
+# Order of episodes in your lesson
+episodes:
+- 01-jets101.md
+- 02-pileup-jetid.md
+- 03-jec-jer.md
+- 04-jet-substructure.md
+
+# Information for Learners
+learners:
+- setup.md
+- reference.md
+
+# Information for Instructors
+instructors:
+- instructor-notes.md
+
+# Learner Profiles
+profiles:
