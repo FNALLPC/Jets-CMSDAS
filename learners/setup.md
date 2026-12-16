@@ -2,12 +2,12 @@
 title: Setup
 ---
 
-This exercise runs on the **Fermilab Elastic Analysis Facility (EAF)** using JupyterLab and a modern Python columnar analysis stack (`coffea`, `uproot`, `awkward`, `hist`, `mplhep`, `correctionlib`).
+This exercise runs on the **Fermilab Elastic Analysis Facility (EAF)** using JupyterLab and a modern Python columnar analysis stack (`coffea`, `uproot`, `awkward`, `hist`, `mplhep`, `correctionlib`). All required packages are pre-installed in the EAF **Coffea** image—no `pip install` is needed.
 
 ## 1. Log into the FNAL Elastic Analysis Facility (EAF)
 
 1. Open [https://analytics.fnal.gov](https://analytics.fnal.gov) in your browser and sign in with your **Fermilab Services (SSO)** credentials.
-2. When prompted to select a server profile / container image, choose a **CMS / Coffea** notebook image with standard CPU/memory resources (e.g., 2–4 cores, 4–8 GB RAM).
+2. When prompted to select a server profile / container image, choose the **CMS / Coffea** notebook image with standard CPU/memory resources (e.g., 2–4 cores, 4–8 GB RAM).
 3. Wait for your JupyterLab session to start.
 
 ## 2. Clone the Exercise Repository
@@ -40,10 +40,22 @@ voms-proxy-init -voms cms -rfc
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## 3. Running Locally or on `cmslpc` (Optional)
+## 3. Alternative Environments: `cmslpc` (CVMFS) or Local (`pixi`)
 
-If you prefer to run on `cmslpc` or locally, ensure you have Python 3.10+ and the required packages installed:
+If you are not using EAF, you can run the exact same environment via CVMFS on `cmslpc` or with `pixi` on your local machine:
 
-```bash
-pip install coffea uproot awkward hist mplhep correctionlib fsspec-xrootd jupyterlab
-```
+- **On `cmslpc` (using the CVMFS Coffea container via `apptainer` — no installation needed):**
+
+  ```bash
+  apptainer exec -B /cvmfs -B "$PWD" -B "$X509_USER_PROXY" \
+    /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 \
+    jupyter lab --no-browser
+  ```
+
+- **Locally (using [pixi](https://pixi.sh) for a reproducible environment):**
+
+  ```bash
+  pixi init jets-cmsdas && cd jets-cmsdas
+  pixi add python=3.12 coffea uproot awkward hist mplhep correctionlib fsspec-xrootd jupyterlab
+  pixi run jupyter lab
+  ```
