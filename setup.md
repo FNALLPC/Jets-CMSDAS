@@ -32,7 +32,7 @@ This exercise runs on the **Fermilab Elastic Analysis Facility (EAF)** using Jup
    cd Jets-CMSDAS/notebooks
    ```
 
-3. Using the file browser on the left side of JupyterLab, navigate to `Jets-CMSDAS/notebooks/` and open the four exercise notebooks in order (select the **Python 3 (ipykernel)** kernel if prompted):
+3. Using the file browser on the left side of JupyterLab, navigate to `Jets-CMSDAS/notebooks/` and open the four exercise notebooks in order. When prompted to select a kernel, choose **`Python 3 (ipykernel) [conda env:base]`** *(do not select `Python (Pixi)`)*:
 
 - `Jets_101.ipynb`
 - `Pileup.ipynb`
