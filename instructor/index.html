@@ -403,13 +403,26 @@ stack (<code>coffea</code>, <code>uproot</code>, <code>awkward</code>,
 required packages are pre-installed in the EAF <strong>Coffea</strong>
 image—no <code>pip install</code> is needed.</p>
 <section><h2 class="section-heading" id="log-into-the-fnal-elastic-analysis-facility-eaf">1. Log into the FNAL Elastic Analysis Facility (EAF)<a class="anchor" aria-label="anchor" href="#log-into-the-fnal-elastic-analysis-facility-eaf"></a></h2>
-<hr class="half-width"><ol style="list-style-type: decimal"><li>Open <a href="https://analytics.fnal.gov" class="external-link">https://analytics.fnal.gov</a> in your
+<hr class="half-width"><ol style="list-style-type: decimal"><li><p>Open <a href="https://analytics.fnal.gov" class="external-link">https://analytics.fnal.gov</a> in your
 browser and sign in with your <strong>Fermilab Services (SSO)</strong>
-credentials.</li>
-<li>When prompted to select a server profile / container image, choose
-the <strong>CMS / Coffea</strong> notebook image with standard
-CPU/memory resources (e.g., 2–4 cores, 4–8 GB RAM).</li>
-<li>Wait for your JupyterLab session to start.</li>
+credentials.</p></li>
+<li>
+<p>On the JupyterHub home page, click <strong>Start My
+Server</strong>:</p>
+<figure><img src="../fig/eaf_start_server.png" alt="EAF JupyterHub home page showing Start My Server button" class="figure mx-auto d-block"><div class="figcaption">JupyterHub Start My Server</div>
+</figure></li>
+<li>
+<p>Under the <strong>CMS</strong> card, select <strong>CPU
+Interactives</strong> and choose <strong>AL9 with
+<code>coffea2026.x</code></strong> from the dropdown:</p>
+<figure><img src="../fig/eaf_cms_profile.png" alt="EAF CMS card with CPU Interactives AL9 selected" class="figure mx-auto d-block"><div class="figcaption">EAF CMS CPU Interactives profile</div>
+</figure></li>
+<li>
+<p>If prompted with <em>Server not running</em>, click
+<strong>Launch Server</strong> and wait for your JupyterLab session to
+start:</p>
+<figure><img src="../fig/eaf_launch_server.png" alt="EAF Server not running page with Launch Server button" class="figure mx-auto d-block"><div class="figcaption">EAF Launch Server</div>
+</figure></li>
 </ol></section><section><h2 class="section-heading" id="clone-the-exercise-repository">2. Clone the Exercise Repository<a class="anchor" aria-label="anchor" href="#clone-the-exercise-repository"></a></h2>
 <hr class="half-width"><p>Open a <strong>Terminal</strong> in JupyterLab (or use the Git
 extension) and clone the repository:</p>
