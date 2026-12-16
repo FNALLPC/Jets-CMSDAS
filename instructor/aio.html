@@ -40,7 +40,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="../assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="../assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -90,7 +90,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="../assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="../assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -499,16 +499,16 @@ anti-kt Clustering Algorithm” by Cacciari, Salam, and Soyez [JHEP04, 063
 <p>Some excellent references about jet algorithms can be found here:</p>
 <ul>
 <li>
-<a href="http://arxiv.org/abs/0906.1833" class="external-link">Toward Jetography</a> by
+<a href="https://arxiv.org/abs/0906.1833" class="external-link">Toward Jetography</a> by
 Gavin Salam.</li>
 <li>
-<a href="http://arxiv.org/abs/0712.2447" class="external-link">Jets in Hadron-Hadron
+<a href="https://arxiv.org/abs/0712.2447" class="external-link">Jets in Hadron-Hadron
 Collisions</a> by Ellis, Huston, Hatakeyama, Loch, and Toennesmann</li>
 <li>
-<a href="http://arxiv.org/abs/0802.1188" class="external-link">The Catchment Area of
+<a href="https://arxiv.org/abs/0802.1188" class="external-link">The Catchment Area of
 Jets</a> by Cacciari, Salam, and Soyez.</li>
 <li>
-<a href="http://arxiv.org/abs/0802.1189" class="external-link">The anti-kt Clustering
+<a href="https://arxiv.org/abs/0802.1189" class="external-link">The anti-kt Clustering
 Algorithm</a> by Cacciari, Salam, and Soyez.</li>
 </ul>
 <div id="fastjet" class="callout keypoints">
@@ -523,7 +523,7 @@ Algorithm</a> by Cacciari, Salam, and Soyez.</li>
 colliders is called <strong>Fastjet</strong>. This package is used
 ubiquously in all reconstruction of jets, even though is sometimes
 hidden in our reconstruction code. If you want to know more about
-Fastjet we encourange you to check their website <a href="../www.fastjet.fr">www.fastjet.fr</a> in your free time.</p>
+Fastjet we encourange you to check their website <a href="https://fastjet.fr/" class="external-link">fastjet.fr</a> in your free time.</p>
 </div>
 </div>
 </div>
@@ -555,8 +555,8 @@ standard large-radius jet, while ATLAS uses AK10.</p>
 techniques:</p>
 <ul>
 <li>
-<a href="http://arxiv.org/abs/1012.5412" class="external-link">Boosted objects: a probe of
-beyond the Standard Model physics</a> by Abdesselam et al.</li>
+<a href="https://arxiv.org/abs/1012.5412" class="external-link">Boosted objects: a probe
+of beyond the Standard Model physics</a> by Abdesselam et al.</li>
 <li>
 <a href="https://arxiv.org/abs/1901.10342" class="external-link">Looking inside jets: an
 introduction to jet substructure and boosted-object phenomenology</a> by
@@ -621,7 +621,7 @@ R^2\)</span>. Do the histogram peaks line up with these values?</p>
   Solution 1.1
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>Add these lines in the plotting cell:</p>
 <pre><code><span><span class="fu">plt.axvline</span><span class="op">(</span>x<span class="op">=</span><span class="va">np.pi</span><span class="op">*</span><span class="op">(</span><span class="fl">0.4</span><span class="op">*</span><span class="fl">0.4</span><span class="op">)</span>, color<span class="op">=</span><span class="st">'b'</span>, linestyle<span class="op">=</span><span class="st">'--'</span><span class="op">)</span></span>
@@ -737,7 +737,7 @@ why?</p>
   Solution 1.2
   </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p>We need to apply the jet energy corrections (JEC) described in the
 next exercise. But before doing that, we’ll review the jet clustering
@@ -751,16 +751,16 @@ algorithms used in CMS.</p>
 <h3 id="jet-types-and-algorithms-in-cms">Jet types and algorithms in CMS<a class="anchor" aria-label="anchor" href="#jet-types-and-algorithms-in-cms"></a>
 </h3>
 <p>The standard jet algorithms are all implemented in the CMS
-reconstruction software, <a href="../github.com/cms-sw/cmssw">CMSSW</a>.
-However, a few algorithms with specific parameters (namely AK4, AK8, and
-CA15) have become standard tools in CMS; these jet types are extensively
-studied by the JetMET POG, and are highly recommended. These algorithms
-are included in the centrally produced CMS samples, at the AOD, miniAOD,
-and nanoAOD data tiers (note that miniAOD and nanoAOD are most commonly
-used for analysis, while AOD is much less common these days, and is not
+reconstruction software, <a href="https://github.com/cms-sw/cmssw" class="external-link">CMSSW</a>. However, a few
+algorithms with specific parameters (namely AK4, AK8, and CA15) have
+become standard tools in CMS; these jet types are extensively studied by
+the JetMET POG, and are highly recommended. These algorithms are
+included in the centrally produced CMS samples, at the AOD, miniAOD, and
+nanoAOD data tiers (note that miniAOD and nanoAOD are most commonly used
+for analysis, while AOD is much less common these days, and is not
 widely available on the grid). Other algorithms can be implemented and
-tested using the <strong>JetToolbox</strong> (more in the <a href="https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetToolbox" class="external-link">following
-link</a>).</p>
+tested using the <a href="https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetToolbox" class="external-link">CMS
+JetToolbox</a>.</p>
 <p>In this part of the tutorial, you will learn how to access the jet
 collection included in the CMS datasets, compare the different jet
 types, and create your own collections.</p>
@@ -777,17 +777,17 @@ other formats for most analyses.</p>
 <h4 id="miniaod">MiniAOD<a class="anchor" aria-label="anchor" href="#miniaod"></a>
 </h4>
 <p>Three main jet collections are stored in the MiniAOD format, as
-described <a href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookMiniAOD2017#Jets" class="external-link">here</a>.
-* <strong>slimmedJets</strong>: are AK4 energy-corrected jets using
-charged hadron subtraction (CHS) as the pileup removal algorithm. Jets
-are selected with <span class="math inline">\(p_T &gt;10\)</span> GeV
-(typically analysis cut will be at least pT&gt;20). This is the default
-jet collection for CMS analyses for Run II. In this collection, you can
-find the following jet algorithms, as well as other jet-related
-quantities: * b-tagging * Pileup jet ID * Quark/gluon likelihood info
-embedded. * <strong>slimmedJetsPUPPI</strong>: are AK4 energy-corrected
-jets using the PUPPI algorithm for pileup removal. This is the default
-collection for Run 3 analyses. * <strong>slimmedJetsAK8</strong>: AK8
+described in the <a href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookMiniAOD2017#Jets" class="external-link">MiniAOD
+Jets WorkBook</a>. * <strong>slimmedJets</strong>: are AK4
+energy-corrected jets using charged hadron subtraction (CHS) as the
+pileup removal algorithm. Jets are selected with <span class="math inline">\(p_T &gt;10\)</span> GeV (typically analysis cut
+will be at least pT&gt;20). This is the default jet collection for CMS
+analyses for Run II. In this collection, you can find the following jet
+algorithms, as well as other jet-related quantities: * b-tagging *
+Pileup jet ID * Quark/gluon likelihood info embedded. *
+<strong>slimmedJetsPUPPI</strong>: are AK4 energy-corrected jets using
+the PUPPI algorithm for pileup removal. This is the default collection
+for Run 3 analyses. * <strong>slimmedJetsAK8</strong>: AK8
 energy-corrected jets using the PUPPI algorithm for pileup removal. Jets
 are selected with <span class="math inline">\(p_{\mathrm{T}} &gt;
 170\)</span> GeV with all information, including PF candidate links
@@ -870,10 +870,10 @@ clustered with the jet * Jet tagging information * and many more</p>
 <div class="callout-content">
 <p>This preliminary exercise will illustrate some of the basic
 properties of jets, like the four-momentum quantities: pt, eta, phi, and
-mass. We will use nanoAOD files currently widely used with the CMS
-Collaborators. For more information about nanoAOD follow <a href="https://gitlab.cern.ch/cms-nanoAOD/nanoaod-doc/-/wikis/home" class="external-link">this
-link</a>. At the end of the notebook, you will be able to see all the
-quantities stored in the <code>Jet</code> collection.</p>
+mass. We will use NanoAOD files currently widely used within CMS (see
+the <a href="https://gitlab.cern.ch/cms-nanoAOD/nanoaod-doc/-/wikis/home" class="external-link">CMS
+NanoAOD documentation</a>). At the end of the notebook, you will be able
+to see all the quantities stored in the <code>Jet</code> collection.</p>
 <p>For this part, open the notebook called <code>Jets_101.ipynb</code>
 and run Exercise 1.3</p>
 </div>
@@ -1571,9 +1571,11 @@ txt files where the users could find the corrections. The
 <code>json-pog</code> makes this process more generic between CMS POGs,
 and the correctionlib makes the implementation of this corrections also
 more generic.</p>
-<p>More about <code>json-pog</code> in <a href="https://gitlab.cern.ch/cms-nanoAOD/jsonpog-integration" class="external-link">this
-link</a> and <a href="https://cms-analysis-corrections.docs.cern.ch/corrections/JME/" class="external-link">this
-link</a>. The documentation for correctionlib can be found at <a href="https://cms-nanoaod.github.io/correctionlib/" class="external-link">this link</a>.</p>
+<p>More about <code>json-pog</code> in the <a href="https://gitlab.cern.ch/cms-nanoAOD/jsonpog-integration" class="external-link">jsonpog-integration
+repository</a> and the <a href="https://cms-analysis-corrections.docs.cern.ch/corrections/JME/" class="external-link">CMS
+JME corrections documentation</a>. The documentation for correctionlib
+can be found on the <a href="https://cms-nanoaod.github.io/correctionlib/" class="external-link">correctionlib
+documentation site</a>.</p>
 </div>
 </div>
 </div>
@@ -1646,8 +1648,9 @@ in nature that can help us calibrate the jet response in <span class="math inlin
 <hr class="half-width">
 <p>Since we’ve applied the JEC corrections to the distributions, we
 should also assign a systematic uncertainty to the procedure. The
-procedure is explained in <a href="https://cms-jme-jerc.docs.cern.ch/application/jec_uncertainty_sources" class="external-link">this
-link</a>, and this is part of the Exercise 2.3 of the notebook.</p>
+procedure is explained on the <a href="https://cms-jme-jerc.docs.cern.ch/application/jec_uncertainty_sources" class="external-link">JEC
+Uncertainty Sources documentation page</a>, and this is part of Exercise
+2.3 of the notebook.</p>
 <div class="section level3">
 <h3 id="exercise-2-3">Exercise 2.3<a class="anchor" aria-label="anchor" href="#exercise-2-3"></a>
 </h3>
@@ -1989,12 +1992,12 @@ which try to use as much information as possible in order to be as
 efficient as possible. Examples of these taggers in CMS are ParticleNet
 (AK4 &amp; AK8), GloParT (AK8), and UParT (AK4).</p>
 <p>For further reading, several measurements have been performed about
-jet substructure: * <a href="http://arxiv.org/abs/1303.4811" class="external-link">Studies of
-jet mass in dijet and W/Z+jet events</a> (CMS). * <a href="http://arxiv.org/abs/1203.4606" class="external-link">Jet mass and substructure of
+jet substructure: * <a href="https://arxiv.org/abs/1303.4811" class="external-link">Studies of
+jet mass in dijet and W/Z+jet events</a> (CMS). * <a href="https://arxiv.org/abs/1203.4606" class="external-link">Jet mass and substructure of
 inclusive jets in sqrt(s) = 7 TeV pp collisions with the ATLAS
-experiment</a> (ATLAS). * <a href="http://www.hri.res.in/~sangam/sangam18/talks/Marzani-2.pdf" class="external-link">Theory
-slides</a> * <a href="http://indico.hep.manchester.ac.uk/getFile.py/access?contribId=14&amp;resId=0&amp;materialId=slides&amp;confId=4413" class="external-link">More
-theory slides</a> * <a href="https://web.pa.msu.edu/seminars/hep_seminars/abstracts/2018/Harris-HEPSeminar-Slides-4172018.pdf" class="external-link">Talk
+experiment</a> (ATLAS). * <a href="https://www.hri.res.in/~sangam/sangam18/talks/Marzani-2.pdf" class="external-link">Theory
+slides (Marzani)</a> * <a href="https://indico.hep.manchester.ac.uk/getFile.py/access?contribId=14&amp;resId=0&amp;materialId=slides&amp;confId=4413" class="external-link">More
+theory slides (Manchester)</a> * <a href="https://web.pa.msu.edu/seminars/hep_seminars/abstracts/2018/Harris-HEPSeminar-Slides-4172018.pdf" class="external-link">Talk
 from Phil Harris</a> on searching for boosted <span class="math inline">\(W\)</span> bosons.</p>
 <div class="section level3">
 <h3 id="jet-grooming-algorithms">Jet Grooming Algorithms<a class="anchor" aria-label="anchor" href="#jet-grooming-algorithms"></a>
