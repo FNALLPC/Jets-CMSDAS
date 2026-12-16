@@ -19,16 +19,20 @@ This exercise runs on the **Fermilab Elastic Analysis Facility (EAF)** using Jup
 
    ![EAF Launch Server](fig/eaf_launch_server.png){alt='EAF Server not running page with Launch Server button'}
 
-## 2. Clone the Exercise Repository
+## 2. Open a Terminal and Clone the Exercise Repository
 
-Open a **Terminal** in JupyterLab (or use the Git extension) and clone the repository:
+1. In the JupyterLab **Launcher**, click **Terminal** under the **Other** section:
 
-```bash
-git clone https://github.com/FNALLPC/Jets-CMSDAS.git
-cd Jets-CMSDAS/notebooks
-```
+   ![EAF JupyterLab Launcher](fig/eaf_jupyterlab_launcher.png){alt='EAF JupyterLab Launcher showing Terminal icon under Other'}
 
-You will see the four exercise notebooks:
+2. In the terminal, clone the repository:
+
+   ```bash
+   git clone https://github.com/FNALLPC/Jets-CMSDAS.git
+   cd Jets-CMSDAS/notebooks
+   ```
+
+3. Using the file browser on the left side of JupyterLab, navigate to `Jets-CMSDAS/notebooks/` and open the four exercise notebooks in order (select the **Python 3 (ipykernel)** kernel if prompted):
 
 - `Jets_101.ipynb`
 - `Pileup.ipynb`

@@ -3,7 +3,9 @@
 *~
 74*.txt
 *.pdf
-*.png
+# Allow website figures while ignoring ad-hoc notebook plot PNGs if needed
+!learners/fig/*.png
+!episodes/fig/**/*.png
 *.root
 
 # Byte-compiled / optimized / DLL files
