@@ -40,7 +40,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -90,7 +90,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -246,7 +246,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-pileup-jetid.html">2. Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a>
+        <a href="02-jec-jer.html">2. Jet energy corrections and resolution</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -258,7 +258,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-jec-jer.html">3. Jet energy corrections and resolution</a>
+        <a href="03-jet-substructure.html">3. Jet Substructure</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -270,7 +270,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="04-jet-substructure.html">4. Jet Substructure</a>
+        <a href="extra-pileup-jetid.html">4. Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -353,7 +353,25 @@
         <h1>Key Points</h1>
         
 <section id="01-jets101"><h2 class="section-heading"><a href="01-jets101.html">Jets 101</a></h2>
-<hr class="half-width"></section><section id="02-pileup-jetid"><h2 class="section-heading"><a href="02-pileup-jetid.html">Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a></h2>
+<hr class="half-width"></section><section id="02-jec-jer"><h2 class="section-heading"><a href="02-jec-jer.html">Jet energy corrections and resolution</a></h2>
+<hr class="half-width">
+<ul>
+<li>The energy of jets in data and simulations is different, for many
+reasons, and in CMS we calibrate them in a series of steps.</li>
+<li>Jets are stochastic objects which its content fluctuates a lot. We
+measure the jet energy resolution to mitigate this effects.</li>
+</ul></section><section id="03-jet-substructure"><h2 class="section-heading"><a href="03-jet-substructure.html">Jet Substructure</a></h2>
+<hr class="half-width">
+<ul>
+<li>Jet substructure is the field study the internal structure of high
+pt jets, usually clustered with a bigger jet radius (R=0.8).</li>
+<li>Grooming algorithms like softdrop, and substructure variables like
+the N-subjettiness ratio help us to identify the origin of these
+jets.</li>
+<li>Over the years more state-of-the-art taggers involving ML have been
+implemented in CMS. Those help us identify more effectively boosted
+jets.</li>
+</ul></section><section id="extra-pileup-jetid"><h2 class="section-heading"><a href="extra-pileup-jetid.html">Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a></h2>
 <hr class="half-width">
 <ul>
 <li>We call pileup to the amount of other processes not coming from the
@@ -364,24 +382,6 @@ during the data taking period, compared to the pileup that we use in our
 simulations. The <em>pileup reweighting</em> procedure help us to
 calibrate the pileup profile in our simulations.</li>
 <li>The so-called jetID is the basic jet quality criteria to remove fake
-jets.</li>
-</ul></section><section id="03-jec-jer"><h2 class="section-heading"><a href="03-jec-jer.html">Jet energy corrections and resolution</a></h2>
-<hr class="half-width">
-<ul>
-<li>The energy of jets in data and simulations is different, for many
-reasons, and in CMS we calibrate them in a series of steps.</li>
-<li>Jets are stochastic objects which its content fluctuates a lot. We
-measure the jet energy resolution to mitigate this effects.</li>
-</ul></section><section id="04-jet-substructure"><h2 class="section-heading"><a href="04-jet-substructure.html">Jet Substructure</a></h2>
-<hr class="half-width">
-<ul>
-<li>Jet substructure is the field study the internal structure of high
-pt jets, usually clustered with a bigger jet radius (R=0.8).</li>
-<li>Grooming algorithms like softdrop, and substructure variables like
-the N-subjettiness ratio help us to identify the origin of these
-jets.</li>
-<li>Over the years more state-of-the-art taggers involving ML have been
-implemented in CMS. Those help us identify more effectively boosted
 jets.</li>
 </ul></section>
 </div>

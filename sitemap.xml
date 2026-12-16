@@ -4,10 +4,16 @@
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/01-jets101.html</loc>
   </url>
   <url>
+    <loc>https://FNALLPC.github.io/Jets-CMSDAS/02-jec-jer.html</loc>
+  </url>
+  <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/02-pileup-jetid.html</loc>
   </url>
   <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/03-jec-jer.html</loc>
+  </url>
+  <url>
+    <loc>https://FNALLPC.github.io/Jets-CMSDAS/03-jet-substructure.html</loc>
   </url>
   <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/04-jet-substructure.html</loc>
@@ -28,6 +34,9 @@
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/citation.html</loc>
   </url>
   <url>
+    <loc>https://FNALLPC.github.io/Jets-CMSDAS/extra-pileup-jetid.html</loc>
+  </url>
+  <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/images.html</loc>
   </url>
   <url>
@@ -37,10 +46,16 @@
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/01-jets101.html</loc>
   </url>
   <url>
+    <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/02-jec-jer.html</loc>
+  </url>
+  <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/02-pileup-jetid.html</loc>
   </url>
   <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/03-jec-jer.html</loc>
+  </url>
+  <url>
+    <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/03-jet-substructure.html</loc>
   </url>
   <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/04-jet-substructure.html</loc>
@@ -59,6 +74,9 @@
   </url>
   <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/citation.html</loc>
+  </url>
+  <url>
+    <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/extra-pileup-jetid.html</loc>
   </url>
   <url>
     <loc>https://FNALLPC.github.io/Jets-CMSDAS/instructor/images.html</loc>
