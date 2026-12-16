@@ -14,7 +14,7 @@ This exercise is designed to run on the **Fermilab Elastic Analysis Facility (EA
 
 ### Accessing Data via XRootD & EOS
 
-On EAF, input NanoAOD files are read from FNAL EOS (`/store/user/cmsdas/2027/short-ex-jet/`) via XRootD (`root://cmseos.fnal.gov/`) and JSONPOG corrections from CVMFS (`/cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration/`).
+On EAF, input NanoAOD files are read from FNAL EOS (`/store/user/cmsdas/2027/short_exercises/jets/`) via XRootD (`root://cmseos.fnal.gov/`) and JSONPOG corrections from CVMFS (`/cvmfs/cms.cern.ch/rsync/cms-nanoAOD/jsonpog-integration/`).
 
 If you need a VOMS proxy for XRootD access inside your EAF terminal, run:
 

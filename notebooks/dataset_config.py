@@ -10,8 +10,8 @@ or set CMSDAS_DATA_BASE=/path/to/local/dir to override with a local directory.
 import os
 
 _BASES = {
-    "fnal": "root://cmseos.fnal.gov//store/user/cmsdas/2027/short-ex-jet/RunIII2024Summer24NanoAODv15",
-    "fnal_local": "/eos/uscms/store/user/cmsdas/2027/short-ex-jet/RunIII2024Summer24NanoAODv15",
+    "fnal": "root://cmseos.fnal.gov//store/user/cmsdas/2027/short_exercises/jets/RunIII2024Summer24NanoAODv15",
+    "fnal_local": "/eos/uscms/store/user/cmsdas/2027/short_exercises/jets/RunIII2024Summer24NanoAODv15",
     "cern": "root://eosuser.cern.ch//eos/user/c/cmsdas/2026/short-ex-jet/RunIII2024Summer24NanoAODv15",
 }
 
@@ -31,10 +31,7 @@ DATASETS = {name: f"{DATA_BASE}/{rel}" for name, rel in _REL_PATHS.items()}
 
 CORRECTIONS = {
     "jerc": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-07-16/jet_jerc.json.gz",
-    "pu_weights": "/cvmfs/cms-griddata.cern.ch/cat/metadata/LUM/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/puWeights.json.gz",
-    "reg_jerc": (
-        "root://cmseos.fnal.gov//store/user/cmsdas/2027/short-ex-jet/json/regJet_jerc.json.gz"
-        if _SITE != "cern"
-        else "root://eoscms.cern.ch//eos/cms/store/group/phys_jetmet/ExpJEC/json_files_Reg/Run3Summer24Prompt24/latest/regJet_jerc.json.gz"
-    ),
+    "jetid": "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-07-16/jetid.json.gz",
+    "pu_weights": "/cvmfs/cms-griddata.cern.ch/cat/metadata/LUM/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/puWeights_BCDEFGHI.json.gz",
+    "reg_jerc": os.path.join(os.path.dirname(__file__), "files", "regJet_jerc.json.gz"),
 }

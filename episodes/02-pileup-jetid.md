@@ -251,25 +251,34 @@ For this part open the notebook called `Pileup.ipynb` and run the Exercise 3.
 
 ::::::::::::::::::::::::::::::::::::::
 
-In NanoAOD, applying Jet ID is straightforward using the `Jet_jetId` bitmask (or `correctionlib` JetID JSON in newer Run 3 NanoAODv15+ workflows). In `events.Jet.jetId`:
-- Bit 1 (`jetId >= 2`): **Tight ID**
-- Bit 2 (`jetId >= 6`): **TightLepVeto ID** (recommended when leptons are near jets)
+In Run 3 **NanoAODv15**, `Jet_jetId` was moved out of the NanoAOD branches and is evaluated via `correctionlib` using `jetid.json.gz` (whereas in earlier NanoAOD versions it was stored as a bitmask `Jet_jetId >= 2` for Tight and `>= 6` for TightLepVeto).
 
 :::::::::::::::::::::::: solution
 
-## Applying Jet ID in Coffea / NanoAOD
+## Applying Jet ID in Coffea / NanoAODv15
 
-In Python with `coffea.nanoevents`, you can select jets passing Tight ID (or TightLepVeto ID) directly:
+In Python with `coffea.nanoevents` and `correctionlib`:
 
 ```python
-# Tight Jet ID
-tight_jets = events.Jet[events.Jet.jetId >= 2]
+import correctionlib
+import awkward as ak
 
-# TightLepVeto Jet ID
-tight_lepveto_jets = events.Jet[events.Jet.jetId >= 6]
+jetid_cset = correctionlib.CorrectionSet.from_file(
+    "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-07-16/jetid.json.gz"
+)
+j, nj = ak.flatten(events.Jet), ak.num(events.Jet)
+n_const = j.chMultiplicity + j.neMultiplicity
+tight_mask = ak.unflatten(
+    jetid_cset["AK4PUPPI_Tight"].evaluate(
+        j.eta, j.chHEF, j.neHEF, j.chEmEF, j.neEmEF, j.muEF,
+        j.chMultiplicity, j.neMultiplicity, n_const
+    ),
+    nj,
+) > 0
+tight_jets = events.Jet[tight_mask]
 ```
 
-Behind the scenes, Jet ID places requirements on the jet's neutral/charged hadron and electromagnetic energy fractions (`neHEF`, `neEmEF`, `chHEF`, `chEmEF`), constituent multiplicity (`nConstituents`), and charged multiplicity (`nElectrons`, `nMuons`, etc.) as a function of $|\eta|$.
+Behind the scenes, Jet ID places requirements on the jet's neutral/charged hadron and electromagnetic energy fractions (`neHEF`, `neEmEF`, `chHEF`, `chEmEF`), muon energy fraction (`muEF`), and constituent multiplicities (`chMultiplicity`, `neMultiplicity`) as a function of $|\eta|$.
 
 ::::::::::::::::::::::::
 

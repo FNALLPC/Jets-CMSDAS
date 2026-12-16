@@ -6,7 +6,7 @@
 set -euo pipefail
 
 SRC_BASE="root://eosuser.cern.ch//eos/user/c/cmsdas/2026/short-ex-jet/RunIII2024Summer24NanoAODv15"
-DST_BASE="root://cmseos.fnal.gov//store/user/cmsdas/2027/short-ex-jet/RunIII2024Summer24NanoAODv15"
+DST_BASE="root://cmseos.fnal.gov//store/user/cmsdas/2027/short_exercises/jets/RunIII2024Summer24NanoAODv15"
 
 FILES=(
   "QCD-4Jets_Bin-HT-400to600_TuneCP5_13p6TeV_madgraphMLM-pythia8/NANOAODSIM/150X_mcRun3_2024_realistic_v2-v2/2810000/44bfce70-3035-4adc-8ce8-c8006e36d5ac.root"
@@ -25,6 +25,6 @@ done
 echo "Copying regJet_jerc.json.gz..."
 xrdcp -f -p \
   "root://eoscms.cern.ch//eos/cms/store/group/phys_jetmet/ExpJEC/json_files_Reg/Run3Summer24Prompt24/latest/regJet_jerc.json.gz" \
-  "root://cmseos.fnal.gov//store/user/cmsdas/2027/short-ex-jet/json/regJet_jerc.json.gz"
+  "root://cmseos.fnal.gov//store/user/cmsdas/2027/short_exercises/jets/json/regJet_jerc.json.gz"
 
-echo "Done! All files copied to /store/user/cmsdas/2027/short-ex-jet/"
+echo "Done! All files copied to /store/user/cmsdas/2027/short_exercises/jets/"

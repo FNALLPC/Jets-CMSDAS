@@ -49,13 +49,13 @@ _factorized approach to JECs_:
 
 <img src="fig/episode3/jes_data2.png" alt="" style="width:70%">
 
-> ## Reminder for PUPPI jets
->
-> Pileup Per Particle Identification (PUPPI) jets do not need the L1 Pileup corrections. Starting Run3, PUPPI jets are the primary jet collection. In Run2, the 
-default jet collection used Charged Hadron Subtraction (CHS).
 :::::::::::::::::::::::::::::::::::::: callout
 
-<img src="fig/episode3/Run3-JERC.png" alt="" style="width:70%">
+## Reminder for PUPPI jets
+
+Pileup Per Particle Identification (PUPPI) jets do not need the L1 Pileup corrections. Starting Run 3, PUPPI jets are the primary jet collection. In Run 2, the default jet collection used Charged Hadron Subtraction (CHS).
+
+![Run 3 JERC chain](fig/episode3/Run3-JERC.png){alt='Run 3 JERC workflow'}
 
 ::::::::::::::::::::::::::::::::::::::
 

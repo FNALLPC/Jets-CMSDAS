@@ -26,4 +26,4 @@ cd Jets-CMSDAS/notebooks
 The website is built with [The Carpentries Workbench](https://carpentries.github.io/sandpaper-docs/) (`episodes/`, `learners/`, `config.yaml`) and automatically deployed to GitHub Pages via `.github/workflows/`.
 
 ### Data & Environment
-Input NanoAOD datasets are stored at FNAL EOS under `/store/user/cmsdas/2027/short-ex-jet/` (see `notebooks/dataset_config.py`).
+Input NanoAOD datasets are stored at FNAL EOS under `/store/user/cmsdas/2027/short_exercises/jets/` (see `notebooks/dataset_config.py`).
