@@ -34,9 +34,9 @@ contact: 'cmsdas-lpc-jets@cern.ch'
 # Order of episodes in your lesson
 episodes:
 - 01-jets101.md
-- 02-pileup-jetid.md
-- 03-jec-jer.md
-- 04-jet-substructure.md
+- 02-jec-jer.md
+- 03-jet-substructure.md
+- extra-pileup-jetid.md
 
 # Information for Learners
 learners:

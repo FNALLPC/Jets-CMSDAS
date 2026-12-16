@@ -58,7 +58,7 @@ This works because pileup is expected to be isotropic. This is a simplistic vers
 
 <img src="fig/episode2/rho.png" alt="" style="width:50%">
 
-### Exercise 2.1
+### Exercise 4.1
 
 Before we get into mitigating pileup effects, let's first examine measures of pileup in more detail. We will discuss event-by-event variables that can be used to characterize the pileup and this will give us some hints into thinking about how to deal with it. We can define:
 
@@ -77,14 +77,14 @@ For the first part, open the notebook called `Pileup.ipynb` and run exercise 2.1
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
-## Question 2.1
+## Question 4.1
 Why are there a different amount of pileup interactions than primary vertices?
 
 ::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::: solution
 
-## Solution 2.1
+## Solution 4.1
 There is a vertex finding efficiency, which in Run I was about 72%. This means that $N_{PV}\simeq0.72{\cdot}N_{PU}$
 
 ::::::::::::::::::::::::
@@ -101,21 +101,21 @@ There are 12 interactions before and 3 after.
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
-## Question 2.2
+## Question 4.2
 Rho is the measure of the density of the pileup in the event. It's measured in terms of GeV per unit area. Can you think of ways we can use this information the correct for the effects of pileup?
 
 ::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::: solution
 
-## Solution 2.2 
+## Solution 4.2 
 From the jet $p_{T}$ simply subtract off the average amount of pileup expected in a jet of that size. Thus $p_{T}^{corr}{\simeq}p_{T}^{reco}-\rho{\cdot}area$
 
 ::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
-## Question 2.3
+## Question 4.3
 This plot shows the jet composition. Generally, why do we see the mixture of photons, neutral hadrons and charged hadrons that we see?</font>
 <img src="fig/episode2/composition_combo_pt_pfpaper_final_v2.png" alt="Jet Composition Vs. Pt" width="400px" />
 
@@ -123,7 +123,7 @@ This plot shows the jet composition. Generally, why do we see the mixture of pho
 
 :::::::::::::::::::::::: solution
 
-## Solution 2.3
+## Solution 4.3
 A majority of the constituents in a jet come from pions. Pions come in neutral ($\pi^{0}$) and charged ($\pi^{\pm}$) varieties. Naively you would expect the composition to be two thirds charged hadrons and one third neutral hadrons. However, we know that $\pi^{0}$ decays to two photons, which leads to a large photon fraction.
 <img src="fig/episode2/efracs_particles_8TeV.png" alt="Jet Composition MC" width="380px" />
 
@@ -145,19 +145,19 @@ PUPPI is trying to have an inherently local correction based on the following in
 <img src="fig/episode2/puppi.svg" alt="">
 
 
-### Exercise 2.2
+### Exercise 4.2
 
 :::::::::::::::::::::::::::::::::::::: checklist
 
 ## Open a notebook
 
-For this part open the notebook called `Pileup.ipynb` and run the Exercise 2.2
+For this part open the notebook called `Pileup.ipynb` and run the Exercise 4.2
 
 ::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::: discussion
 
-## Discussion 2.1
+## Discussion 4.1
 Do you see any difference in the jet pt for CHS and PUPPI jets? Where you expecting these results?
 
 ::::::::::::::::::::::::::::::::::::::
@@ -175,7 +175,7 @@ The __Goal__ of the pileup reweighting procedure is to match the generated pileu
 <img src="fig/episode2/pu_reweight_procedure.svg" alt="">
 
 
-### Exercise 2.3
+### Exercise 4.3
 
 Here we are going to produce a file containing the weights used for pileup reweighting using
 `json-pog` and `correctionlib`. 
@@ -184,27 +184,27 @@ Here we are going to produce a file containing the weights used for pileup rewei
 
 ## Open a notebook
 
-For this part open the notebook called `Pileup.ipynb` and run the Exercise 2.3
+For this part open the notebook called `Pileup.ipynb` and run the Exercise 4.3
 
 ::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
-## Question 2.4
+## Question 4.4
 Ask yourself what pileup reweighting is doing. How large do you expect the pileup weights to be?
 
 ::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
-## Question 2.5
+## Question 4.5
 In what unit will the x-axis be plotted? Another way of asking this is what pileup variable can be measured in both data and MC and is fairly robust?
 
 ::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::: solution
 
-## Solution 2.5
+## Solution 4.5
 The x-axis is plotted as a function of $\mu$ as this is a true measurement of pileup (additional interactions) and not just some variable which is correlated with pileup. Other options might have been $N_{PV}$, which has an efficiency which is less than 100%, and $\rho$, which assumes that the pileup energy density is uniform. We also get different values of $\rho$ if we measure it for different regions in $\eta$ (i.e. $|\eta|<3$ or $|\eta|<5$).
 
 <img src="fig/episode2/Zmumu_npv.png" alt="Zmumu_npv" width="400px" />
@@ -216,7 +216,7 @@ The x-axis is plotted as a function of $\mu$ as this is a true measurement of pi
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
-## Question 2.6
+## Question 4.6
 Why do the green and red histograms end arount $\mu\approx38$?
 
 ::::::::::::::::::::::::::::::::::::::
@@ -241,7 +241,7 @@ The JetMET POG recommends a single jet ID for most physics analysess in CMS, whi
  - It is _complementary_ to “MET filters” (hit level noise rejection)
  - Jet ID is fully efficient (>99%) for real, high-$p_{\mathrm{T}}$ jets used in most physics analysis. Its background rejection power is similarly high.
 
-### Exercise 2.4
+### Exercise 4.4
 
 :::::::::::::::::::::::::::::::::::::: checklist
 
@@ -284,7 +284,7 @@ Behind the scenes, Jet ID places requirements on the jet's neutral/charged hadro
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
-## Question 2.7
+## Question 4.7
 
 What do the jets with jetId represent? Were you expecting more or less jets with jetId==0?
 
