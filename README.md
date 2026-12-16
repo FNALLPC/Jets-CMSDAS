@@ -16,14 +16,11 @@ cd Jets-CMSDAS/notebooks
 
 ### Notebooks
 1. `notebooks/Jets_101.ipynb` — Jet reconstruction, anti-$k_T$, PF candidates, AK4 vs AK8 jets in Run 3 NanoAOD
-2. `notebooks/Pileup.ipynb` — Pileup effects, PUPPI vs CHS, Jet ID, and pileup reweighting with `correctionlib`
+2. `notebooks/Pileup.ipynb` — Pileup effects, PUPPI, Jet ID (`correctionlib`), and pileup reweighting
 3. `notebooks/Jet_Energy_Corrections.ipynb` — JEC, uncertainties, and JER smearing with `correctionlib`
 4. `notebooks/Jet_Substructure.ipynb` — SoftDrop mass, $N$-subjettiness, ECFs, and boosted object tagging
 
-## For Contributors
+## For Instructors & Contributors
 
-### Website (The Carpentries Workbench)
-The website is built with [The Carpentries Workbench](https://carpentries.github.io/sandpaper-docs/) (`episodes/`, `learners/`, `config.yaml`) and automatically deployed to GitHub Pages via `.github/workflows/`.
-
-### Data & Environment
-Input NanoAOD datasets are stored at FNAL EOS under `/store/user/cmsdas/2027/short_exercises/jets/` (see `notebooks/dataset_config.py`).
+- **Website**: Built with [The Carpentries Workbench](https://carpentries.github.io/sandpaper-docs/) (`episodes/`, `learners/`, `instructors/`, `config.yaml`) and automatically deployed to GitHub Pages via `.github/workflows/`.
+- **Data & Setup**: See [instructors/instructor-notes.md](instructors/instructor-notes.md) for FNAL EOS storage paths, `scripts/copy_datasets_cern_to_fnal.sh`, `notebooks/dataset_config.py`, and `cmslpc` container testing instructions.
