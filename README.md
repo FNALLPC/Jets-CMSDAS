@@ -15,10 +15,10 @@ cd Jets-CMSDAS/notebooks
 ```
 
 ### Notebooks
-1. `notebooks/Jets_101.ipynb` — Jet reconstruction, anti-$k_T$, PF candidates, AK4 vs AK8 jets in Run 3 NanoAOD
-2. `notebooks/Jet_Energy_Corrections.ipynb` — JEC, uncertainties, and JER smearing with `correctionlib`
-3. `notebooks/Jet_Substructure.ipynb` — SoftDrop mass, $N$-subjettiness, ECFs, and boosted object tagging
-4. `notebooks/Pileup.ipynb` (Extra) — Pileup effects, PUPPI, Jet ID (`correctionlib`), and pileup reweighting
+1. `notebooks/Jets_101.ipynb` — Run 3 PUPPI jets, detector geometry, Jet ID, Jet Veto Maps, lepton overlap removal, truth & b-tagging bridge
+2. `notebooks/Jet_Energy_Corrections.ipynb` — Run 3 JEC, uncertainties, JER smearing with `correctionlib` (+ optional UParT regression bonus)
+3. `notebooks/Jet_Substructure.ipynb` — SoftDrop, $N$-subjettiness, modern ML taggers (`GloParT`), ROC curves, and mass sculpting
+4. `notebooks/Pileup.ipynb` (Extra) — Pileup event variables, CHS vs. PUPPI history, and LUM pileup reweighting
 
 ## For Instructors & Contributors
 

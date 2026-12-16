@@ -1,20 +1,20 @@
 ---
-title: "Pileup Reweighting and Pileup Mitigation (extra, for offiline study)"
+title: "Pileup and Pileup Reweighting (Extra, Offline Study)"
 teaching: 40
 exercises: 20
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- What is pileup and how does it afffect to jets?
-- What is the basic jet quality criteria?
+- What is pileup and how does it affect jets?
+- How does pileup reweighting match MC to collision data?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Learn about the pileup mitigation techniques used at CMS.
-- Learn about about the basic jet quality criteria.
+- Learn about pileup mitigation techniques used at CMS (CHS vs. PUPPI).
+- Learn how to apply LUM POG pileup reweighting with `correctionlib` (see Episode 1 for mandatory Jet ID).
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -71,7 +71,7 @@ Before we get into mitigating pileup effects, let's first examine measures of pi
 
 ## Open a notebook
 
-For the first part, open the notebook called `Pileup.ipynb` and run exercise 2.1.
+For the first part, open the notebook called `Pileup.ipynb` and run **Exercise 4.1: Pileup event variables**.
 
 ::::::::::::::::::::::::::::::::::::::
 
@@ -116,7 +116,7 @@ From the jet $p_{T}$ simply subtract off the average amount of pileup expected i
 :::::::::::::::::::::::::::::::::::::: challenge
 
 ## Question 4.3
-This plot shows the jet composition. Generally, why do we see the mixture of photons, neutral hadrons and charged hadrons that we see?</font>
+This plot shows the jet composition. Generally, why do we see the mixture of photons, neutral hadrons and charged hadrons that we see?
 <img src="fig/episode2/composition_combo_pt_pfpaper_final_v2.png" alt="Jet Composition Vs. Pt" width="400px" />
 
 ::::::::::::::::::::::::::::::::::::::
@@ -151,14 +151,14 @@ PUPPI is trying to have an inherently local correction based on the following in
 
 ## Open a notebook
 
-For this part open the notebook called `Pileup.ipynb` and run the Exercise 4.2
+For this part open the notebook called `Pileup.ipynb` and run **Exercise 4.2: Run 3 PUPPI Jets & Tight Jet ID**.
 
 ::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::: discussion
 
 ## Discussion 4.1
-Do you see any difference in the jet pt for CHS and PUPPI jets? Where you expecting these results?
+In Run 3 NanoAODv15, `events.Jet` is already **PUPPI**. How does applying Tight Jet ID change the $p_{\mathrm{T}}$ and $\eta$ distributions?
 
 ::::::::::::::::::::::::::::::::::::::
 
@@ -210,7 +210,7 @@ The x-axis is plotted as a function of $\mu$ as this is a true measurement of pi
 <img src="fig/episode2/Zmumu_npv.png" alt="Zmumu_npv" width="400px" />
 <img src="fig/episode2/Zmumu_rho.png" alt="Zmumu_rho" width="400px" />
 <img src="fig/episode2/Zmumu_npv_nputruth.png" alt="Zmumu_npv_nputruth" width="400px" />
-<img src="fig/episode2/Zmumu_rho_nputruth.png" alt="Zmumu_rho_nputruth" width="400px" /></details>
+<img src="fig/episode2/Zmumu_rho_nputruth.png" alt="Zmumu_rho_nputruth" width="400px" />
 
 ::::::::::::::::::::::::
 
@@ -224,7 +224,7 @@ Why do the green and red histograms end arount $\mu\approx38$?
 :::::::::::::::::::::::::::::::::::::: callout
 
 ## More information
-To learn more about pileup, you can follow the CMSDAS short exercise about pileup here: (FIXME)
+For more details on luminosity and pileup recommendations in Run 3, see the [CMS LUM POG documentation](https://cms-luminosity.web.cern.ch/).
 
 ::::::::::::::::::::::::::::::::::::::
 
@@ -247,7 +247,7 @@ The JetMET POG recommends a single jet ID for most physics analysess in CMS, whi
 
 ## Open a notebook
 
-For this part open the notebook called `Pileup.ipynb` and run the Exercise 3.
+For this part open the notebook called `Pileup.ipynb` and run **Exercise 4.4: Jet ID**. *(Note: Jet ID is also covered as a mandatory Run 3 selection in Episode 1.)*
 
 ::::::::::::::::::::::::::::::::::::::
 
