@@ -42,20 +42,38 @@ voms-proxy-init -voms cms -rfc
 
 ## 3. Alternative Environments: `cmslpc` (CVMFS) or Local (`pixi`)
 
-If you are not using EAF, you can run the exact same environment via CVMFS on `cmslpc` or with `pixi` on your local machine:
+### Option A: Running on `cmslpc` via SSH + CVMFS Container
 
-- **On `cmslpc` (using the CVMFS Coffea container via `apptainer` — no installation needed):**
+If you are working on `cmslpc` over SSH instead of EAF, you can launch JupyterLab directly from the CVMFS Coffea container and forward the port to your local browser:
 
-  ```bash
-  apptainer exec -B /cvmfs -B "$PWD" -B "$X509_USER_PROXY" \
-    /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 \
-    jupyter lab --no-browser
-  ```
+1. **On `cmslpc`** (after `ssh <username>@cmslpc-el9.fnal.gov`), note the exact node name with `hostname` (e.g., `cmslpc351.fnal.gov`), initialize your proxy, and start JupyterLab inside the container:
 
-- **Locally (using [pixi](https://pixi.sh) for a reproducible environment):**
+   ```bash
+   hostname
+   voms-proxy-init -voms cms -rfc
+   cd Jets-CMSDAS/notebooks
+   MPLCONFIGDIR=/tmp/matplotlib apptainer exec \
+     -B /cvmfs -B "$PWD" -B "$X509_USER_PROXY" \
+     /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 \
+     jupyter lab --no-browser --port=8888
+   ```
 
-  ```bash
-  pixi init jets-cmsdas && cd jets-cmsdas
-  pixi add python=3.12 coffea uproot awkward hist mplhep correctionlib fsspec-xrootd jupyterlab
-  pixi run jupyter lab
-  ```
+   *(If port `8888` is already in use on that node, pick another port such as `8889` and use the same port in the next step.)*
+
+2. **On your local machine**, open a **second terminal** and create an SSH tunnel to that exact `cmslpc` node:
+
+   ```bash
+   ssh -N -L 8888:localhost:8888 <username>@<node>.fnal.gov
+   ```
+
+3. **In your local browser**, open the `http://localhost:8888/lab?token=...` URL printed by JupyterLab in step 1.
+
+### Option B: Running Locally with `pixi`
+
+If you want to run on your own laptop, you can create a reproducible environment with [pixi](https://pixi.sh):
+
+```bash
+pixi init jets-cmsdas && cd jets-cmsdas
+pixi add python=3.12 coffea uproot awkward hist mplhep correctionlib fsspec-xrootd jupyterlab
+pixi run jupyter lab
+```
