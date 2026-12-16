@@ -165,7 +165,7 @@ For this part open the notebook called `Jet_Energy_Corrections.ipynb` and run th
 
 :::::::::::::::::::::::::::::::::::::: challenge
 
-## Question 1.1
+## Question 2.1
 After running the Exercise 2.3 of the notebook, does the result make sense? Is the nominal histogram always between the up and down variations, and should it be?
 
 ::::::::::::::::::::::::::::::::::::::
