@@ -9,6 +9,6 @@
 "episodes/03-jec-jer.md" "dbe3a5158429a673800b95b511869b60" "site/built/03-jec-jer.md" "2026-12-16"
 "episodes/04-jet-substructure.md" "25e83c59256e2de4041a59c84a5423d4" "site/built/04-jet-substructure.md" "2026-12-16"
 "instructors/instructor-notes.md" "a970f88fcec7cdbc898c7ea3af8f5a39" "site/built/instructor-notes.md" "2026-12-16"
-"learners/setup.md" "b4d6ad44566db8310af9ee1d1a38bbda" "site/built/setup.md" "2026-12-16"
+"learners/setup.md" "1fb1fcc06efac459cc67c6c34cf70674" "site/built/setup.md" "2026-12-16"
 "learners/reference.md" "1c7cc4e229304d9806a13f69ca1b8ba4" "site/built/reference.md" "2026-12-16"
 "profiles/learner-profiles.md" "60b93493cf1da06dfd63255d73854461" "site/built/learner-profiles.md" "2026-12-16"
