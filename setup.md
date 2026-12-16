@@ -7,8 +7,17 @@ This exercise runs on the **Fermilab Elastic Analysis Facility (EAF)** using Jup
 ## 1. Log into the FNAL Elastic Analysis Facility (EAF)
 
 1. Open [https://analytics.fnal.gov](https://analytics.fnal.gov) in your browser and sign in with your **Fermilab Services (SSO)** credentials.
-2. When prompted to select a server profile / container image, choose the **CMS / Coffea** notebook image with standard CPU/memory resources (e.g., 2–4 cores, 4–8 GB RAM).
-3. Wait for your JupyterLab session to start.
+2. On the JupyterHub home page, click **Start My Server**:
+
+   ![JupyterHub Start My Server](fig/eaf_start_server.png){alt='EAF JupyterHub home page showing Start My Server button'}
+
+3. Under the **CMS** card, select **CPU Interactives** and choose **AL9 with `coffea2026.x`** from the dropdown:
+
+   ![EAF CMS CPU Interactives profile](fig/eaf_cms_profile.png){alt='EAF CMS card with CPU Interactives AL9 selected'}
+
+4. If prompted with *Server not running*, click **Launch Server** and wait for your JupyterLab session to start:
+
+   ![EAF Launch Server](fig/eaf_launch_server.png){alt='EAF Server not running page with Launch Server button'}
 
 ## 2. Clone the Exercise Repository
 
