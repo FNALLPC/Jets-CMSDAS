@@ -25,7 +25,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="../assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="../assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -69,7 +69,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="../assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="../assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -403,7 +403,38 @@ stack (<code>coffea</code>, <code>uproot</code>, <code>awkward</code>,
 required packages are pre-installed in the EAF <strong>Coffea</strong>
 image—no <code>pip install</code> is needed.</p>
 <section><h2 class="section-heading" id="log-into-the-fnal-elastic-analysis-facility-eaf">1. Log into the FNAL Elastic Analysis Facility (EAF)<a class="anchor" aria-label="anchor" href="#log-into-the-fnal-elastic-analysis-facility-eaf"></a></h2>
-<hr class="half-width"><ol style="list-style-type: decimal"><li><p>Open <a href="https://analytics.fnal.gov" class="external-link">https://analytics.fnal.gov</a> in your
+<hr class="half-width"><p>For full details on EAF, see the <a href="https://eafdocs.fnal.gov/master/index.html" class="external-link">FNAL EAF
+Documentation</a>.</p>
+<div id="accessing-eaf-from-off-site-vpn-or-ssh-socks-tunnel" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="accessing-eaf-from-off-site-vpn-or-ssh-socks-tunnel" class="callout-inner">
+<h3 class="callout-title">Accessing EAF from Off-Site (VPN or SSH SOCKS
+Tunnel)</h3>
+<div class="callout-content">
+<p>EAF (<code>analytics.fnal.gov</code>) and
+<code>eafdocs.fnal.gov</code> require either being on the Fermilab
+network / <strong>Fermilab VPN</strong>, or using an <strong>SSH SOCKS5
+tunnel</strong> via <code>cmslpc</code>:</p>
+<ol style="list-style-type: decimal"><li>
+<p>Obtain a Kerberos ticket and open a SOCKS5 tunnel in a terminal
+on your local machine:</p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">kinit</span> <span class="op">&lt;</span>username<span class="op">&gt;</span>@FNAL.GOV</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="fu">ssh</span> <span class="at">-N</span> <span class="at">-D</span> 9999 <span class="op">&lt;</span>username<span class="op">&gt;</span>@cmslpc-el9.fnal.gov</span></code></pre>
+</div>
+</li>
+<li><p>Configure your browser (e.g., Firefox or Chrome with FoxyProxy)
+to use SOCKS5 proxy <code>127.0.0.1</code> on port <code>9999</code>
+(with DNS over SOCKS enabled).</p></li>
+</ol></div>
+</div>
+</div>
+<ol style="list-style-type: decimal"><li><p>Open <a href="https://analytics.fnal.gov" class="external-link">https://analytics.fnal.gov</a> in your
 browser and sign in with your <strong>Fermilab Services (SSO)</strong>
 credentials.</p></li>
 <li>
@@ -431,11 +462,11 @@ start:</p>
 </figure></li>
 <li>
 <p>In the terminal, clone the repository:</p>
-<div class="codewrapper sourceCode" id="cb1">
+<div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="fu">git</span> clone https://github.com/FNALLPC/Jets-CMSDAS.git</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">git</span> clone https://github.com/FNALLPC/Jets-CMSDAS.git</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span></code></pre>
 </div>
 </li>
 <li><p>Using the file browser on the left side of JupyterLab, navigate
@@ -460,10 +491,10 @@ the notebooks—you do not need to download any data manually.</p>
 <p>If you see an XRootD authentication error when opening the input
 files in a notebook, open a JupyterLab terminal and initialize your CMS
 VOMS proxy:</p>
-<div class="codewrapper sourceCode" id="cb2">
+<div class="codewrapper sourceCode" id="cb3">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span></code></pre>
 </div>
 </div>
 </div>
@@ -482,16 +513,16 @@ forward the port to your local browser:</p>
 node name with <code>hostname</code> (e.g.,
 <code>cmslpc351.fnal.gov</code>), initialize your proxy, and start
 JupyterLab inside the container:</p>
-<div class="codewrapper sourceCode" id="cb3">
+<div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="fu">hostname</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a><span class="va">MPLCONFIGDIR</span><span class="op">=</span>/tmp/matplotlib <span class="ex">apptainer</span> exec <span class="dt">\</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a>  <span class="at">-B</span> /cvmfs <span class="at">-B</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span> <span class="at">-B</span> <span class="st">"</span><span class="va">$X509_USER_PROXY</span><span class="st">"</span> <span class="dt">\</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a>  /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 <span class="dt">\</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a>  jupyter lab <span class="at">--no-browser</span> <span class="at">--port</span><span class="op">=</span>8888</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="fu">hostname</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a><span class="va">MPLCONFIGDIR</span><span class="op">=</span>/tmp/matplotlib <span class="ex">apptainer</span> exec <span class="dt">\</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>  <span class="at">-B</span> /cvmfs <span class="at">-B</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span> <span class="at">-B</span> <span class="st">"</span><span class="va">$X509_USER_PROXY</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a>  /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 <span class="dt">\</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a>  jupyter lab <span class="at">--no-browser</span> <span class="at">--port</span><span class="op">=</span>8888</span></code></pre>
 </div>
 <p><em>(If port <code>8888</code> is already in use on that node, pick
 another port such as <code>8889</code> and use the same port in the next
@@ -501,10 +532,10 @@ step.)</em></p>
 <p><strong>On your local machine</strong>, open a <strong>second
 terminal</strong> and create an SSH tunnel to that exact
 <code>cmslpc</code> node:</p>
-<div class="codewrapper sourceCode" id="cb4">
+<div class="codewrapper sourceCode" id="cb5">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="fu">ssh</span> <span class="at">-N</span> <span class="at">-L</span> 8888:localhost:8888 <span class="op">&lt;</span>username<span class="op">&gt;</span>@<span class="op">&lt;</span>node<span class="op">&gt;</span>.fnal.gov</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="fu">ssh</span> <span class="at">-N</span> <span class="at">-L</span> 8888:localhost:8888 <span class="op">&lt;</span>username<span class="op">&gt;</span>@<span class="op">&lt;</span>node<span class="op">&gt;</span>.fnal.gov</span></code></pre>
 </div>
 </li>
 <li><p><strong>In your local browser</strong>, open the
@@ -516,12 +547,12 @@ JupyterLab in step 1.</p></li>
 <a class="anchor" aria-label="anchor" href="#option-b-running-locally-with-pixi"></a></h3>
 <p>If you want to run on your own laptop, you can create a reproducible
 environment with <a href="https://pixi.sh" class="external-link">pixi</a>:</p>
-<div class="codewrapper sourceCode" id="cb5">
+<div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="ex">pixi</span> init jets-cmsdas <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> jets-cmsdas</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="ex">pixi</span> add python=3.12 coffea uproot awkward hist mplhep correctionlib fsspec-xrootd jupyterlab</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a><span class="ex">pixi</span> run jupyter lab</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">pixi</span> init jets-cmsdas <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> jets-cmsdas</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="ex">pixi</span> add python=3.12 coffea uproot awkward hist mplhep correctionlib fsspec-xrootd jupyterlab</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a><span class="ex">pixi</span> run jupyter lab</span></code></pre>
 </div>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
