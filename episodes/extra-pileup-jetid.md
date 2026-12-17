@@ -138,23 +138,6 @@ PUPPI is trying to have an inherently local correction based on the following in
 <img src="fig/episode2/puppi.svg" alt="">
 
 
-### Exercise 4.2
-
-:::::::::::::::::::::::::::::::::::::: checklist
-
-## Open a notebook
-
-For this part open the notebook called `Pileup.ipynb` and run **Exercise 4.2: Run 3 PUPPI Jets & Tight Jet ID**.
-
-::::::::::::::::::::::::::::::::::::::
-
-:::::::::::::::::::::::::::::::::::::: discussion
-
-## Discussion 4.1
-In Run 3 NanoAODv15, `events.Jet` is already **PUPPI**. How does applying Tight Jet ID change the $p_{\mathrm{T}}$ and $\eta$ distributions?
-
-::::::::::::::::::::::::::::::::::::::
-
 ## Pileup reweighting
 
 Start with chosen input distribution – the instantaneous luminosity for a given event is sampled from this distribution to obtain the mean number of interactions in each beam crossing. The number of interactions for each beam crossing that will be part of the event (in- and out-of-time) is taken from a poisson distribution with the predetermined mean. The input distribution is thus smeared by convolving with a poisson distribution in each bin. This is what the observed distribution should look like after the poisson fluctuations of each interaction
@@ -168,7 +151,7 @@ The __Goal__ of the pileup reweighting procedure is to match the generated pileu
 <img src="fig/episode2/pu_reweight_procedure.svg" alt="">
 
 
-### Exercise 4.3
+### Exercise 4.2
 
 Here we are going to produce a file containing the weights used for pileup reweighting using
 `json-pog` and `correctionlib`. 
@@ -177,7 +160,7 @@ Here we are going to produce a file containing the weights used for pileup rewei
 
 ## Open a notebook
 
-For this part open the notebook called `Pileup.ipynb` and run the Exercise 4.3
+For this part open the notebook called `Pileup.ipynb` and run the Exercise 4.2
 
 ::::::::::::::::::::::::::::::::::::::
 
