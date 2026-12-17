@@ -216,6 +216,7 @@ Modern CMS analyses also explore ML-based **jet $p_{\mathrm{T}}$ regressions** (
 ### Standard Run 3 Analysis Jet Recipe (Cheat Sheet)
 
 Putting Episodes 1 and 2 together, here is the standard order of operations for AK4 PUPPI jets in any Run 3 CMS analysis:
+
 1. **Jet ID**: Apply `AK4PUPPI_Tight` via `correctionlib` (`jetid.json.gz`).
 2. **Jet Veto Maps**: Mask dead/hot $(\eta, \phi)$ zones via `jetvetomaps.json.gz` (veto jet or event).
 3. **JEC**: Undo NanoAOD `rawFactor` and apply the latest `L1L2L3Res` JECs (`jet_jerc.json.gz`, using Data vs. MC tags).
