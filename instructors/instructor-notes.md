@@ -46,3 +46,14 @@ apptainer exec -B /cvmfs -B "$PWD" -B "$X509_USER_PROXY" \
 ## Instructor Solutions
 
 Instructor solutions are located in `notebooks/solutions/` (currently `Jet_Energy_Corrections_solutions.ipynb`).
+
+## Teaching Notes & Deliberate Traps in `Jets_101.ipynb`
+
+`Jets_101.ipynb` includes two intentional "first-year CMS traps" designed to catch common real-world mistakes:
+
+1. **Exercise 1.2 (`TightLeptonVeto` without $\Delta R$ overlap removal)**:
+   - Students often assume `AK4PUPPI_TightLeptonVeto` Jet ID removes prompt leptons from `events.Jet`.
+   - The notebook plots `TightLepVeto only` alongside `Before lep cleaning` and `After dR>0.4 cleaning` so students see that prompt electrons/muons still leak into `events.Jet` unless explicit $\Delta R(\text{jet}, \ell) > 0.4$ cross-cleaning is applied.
+2. **Exercise 1.3 (`rawFactor` sign/definition bug)**:
+   - The cell intentionally has `pt_raw = jets_clean.pt * jets_clean.rawFactor` (missing `1 -`), which plots `pt_raw` peaking around ~5–15 GeV instead of ~50–100 GeV.
+   - In **Discussion 1.2**, students are asked to spot the unphysical peak, check the NanoAOD definition (`pt_raw = pt * (1 - rawFactor)`), and fix the line before moving on to Episode 2.
