@@ -22,8 +22,10 @@ exercises: 20
 
 ## 1. Jet Energy Corrections (Run 3 PUPPI)
 
-<img src="fig/episode3/jet_gen_pf.png" alt="GenJet vs PFJet energy response" style="width:50%">
-<img src="fig/episode3/jet_jes_jer.png" alt="JES shift vs JER width" style="width:30%">
+<figure>
+  <img src="fig/episode3/jes_jer_concept.svg" alt="Jet Energy Scale (JES) mean shift vs Jet Energy Resolution (JER) width" style="width:95%">
+  <center><figcaption>Jet Energy Scale (JES) shifts the average response back to 1.0 via JECs, while Jet Energy Resolution (JER) smearing widens MC to match collision data.</figcaption></center>
+</figure>
 
 Let's define the jet $p_{\mathrm{T}}$ response $R$ as the ratio between the *measured* ($p_{\mathrm{T}}^{\mathrm{reco}}$) and *true* ($p_{\mathrm{T}}^{\mathrm{gen}}$) transverse momentum of a jet in simulation. On average, $R \neq 1$ due to:
 
@@ -46,7 +48,20 @@ Let's define the jet $p_{\mathrm{T}}$ response $R$ as the ratio between the *mea
 | **JER Smearing** | *Not applied* | **Applied** (to match worse data resolution) |
 | **JEC / JER Up & Down Systematics** | *Not applied* | **Applied** |
 
-<img src="fig/episode3/l1l2_jecs.svg" alt="Factorized JEC steps" style="width:70%">
+### Run 3 Jet Response vs. $p_{\mathrm{T}}$ and $\eta$ (2024, 13.6 TeV)
+
+The official CMS Run 3 2024 plots below ([CMS-DP-2025-042](https://cms-jme-public.docs.cern.ch/dp-notes/CMS-DP-2025-042/)) show the simulated AK4 PUPPI jet response as a function of $p_{\mathrm{T}}$ and $\eta$, along with the data-to-MC $\eta$-dependent and $p_{\mathrm{T}}$-dependent residual calibrations:
+
+<figure>
+  <img src="fig/episode3/run3_2024_jet_response.png" alt="Run 3 2024 AK4 PUPPI simulated jet response vs pT and eta" style="width:75%">
+  <center><figcaption>Simulated AK4 PUPPI jet response in 2024 (13.6 TeV) before MC-truth corrections (CMS-DP-2025-042).</figcaption></center>
+</figure>
+
+<figure>
+  <img src="fig/episode3/run3_2024_eta_residual.png" alt="Run 3 2024 eta-dependent residual correction" style="width:48%">
+  <img src="fig/episode3/run3_2024_pt_residual.png" alt="Run 3 2024 pT-dependent absolute residual correction" style="width:48%">
+  <center><figcaption>Official 2024 data/MC residual corrections vs. $\eta$ (left) and $p_{\mathrm{T}}$ (right) from dijet, $Z+\text{jet}$, and $\gamma+\text{jet}$ balance (CMS-DP-2025-042).</figcaption></center>
+</figure>
 
 :::::::::::::::::::::::::::::::::::::: callout
 
