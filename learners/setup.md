@@ -78,12 +78,14 @@ voms-proxy-init -voms cms -rfc
 
 If you are working on `cmslpc` over SSH instead of EAF, you can launch JupyterLab directly from the CVMFS Coffea container and forward the port to your local browser:
 
-1. **On `cmslpc`** (after `ssh <username>@cmslpc-el9.fnal.gov`), note the exact node name with `hostname` (e.g., `cmslpc351.fnal.gov`), initialize your proxy, and start JupyterLab inside the container:
+1. **On `cmslpc`** (after `ssh <username>@cmslpc-el9.fnal.gov`), note the exact node name with `hostname` (e.g., `cmslpc351.fnal.gov`), clone the repo into your `~/nobackup` area (to avoid home-directory quota limits), initialize your proxy, and start JupyterLab inside the container:
 
    ```bash
    hostname
-   voms-proxy-init -voms cms -rfc
+   cd ~/nobackup
+   git clone https://github.com/FNALLPC/Jets-CMSDAS.git
    cd Jets-CMSDAS/notebooks
+   voms-proxy-init -voms cms -rfc
    MPLCONFIGDIR=/tmp/matplotlib apptainer exec \
      -B /cvmfs -B "$PWD" -B "$X509_USER_PROXY" \
      /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 \
