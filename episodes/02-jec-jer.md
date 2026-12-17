@@ -184,11 +184,11 @@ Because collision data has slightly worse resolution than simulation, **MC jets 
 
 ### Discussion 2.3
 
-Look at the dijet resonance peak below (Randall–Sundrum graviton $m = 3$ TeV decaying to two quarks):
+Look at the **dijet invariant mass ($m_{jj}$) and jet response width** plot you just generated in Exercise 2.4 (comparing `Uncorrected`, `JEC only`, `JEC + JER`, and `JER Up/Down`):
 
-<img src="fig/episode3/JER_RSplot.png" alt="Jet Resolution plot for a dijet resonance analysis" width="400px" />
-
-How do JECs shift the peak position, and how does JER smearing affect the peak width?
+1. How does applying **JEC** shift the dijet invariant mass distribution compared to `Uncorrected`?
+2. How does **JER smearing** affect the width of the response distribution and the `Up`/`Down` envelope?
+3. Why must JER smearing be applied to **MC only** and never to collision data?
 
 ::::::::::::::::::::::::::::::::::::::
 
