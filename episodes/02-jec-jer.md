@@ -127,8 +127,10 @@ In the notebook, the compound tag `Summer24Prompt24_V5_MC_L1L2L3Res_AK4PFPuppi` 
 ### Discussion 2.2
 
 After running Exercise 2.2:
-1. How close is the mean jet response to 1 after applying JECs?
-2. Which physics processes are used in data to derive the `L2Relative` ($\eta$-dependent) and `L3Absolute` / `L2L3Residual` ($p_{\mathrm{T}}$-dependent) calibrations?
+
+1. Look closely at the jet response plot: **something looks wrong!** Why is the corrected response peaking around `~1.1` instead of `1.0`? Check what $p_{\mathrm{T}}$ (`pt` vs. `pt_raw`) was passed into `corr.evaluate(...)` and multiplied by `jec` in Exercise 2.2, and fix the double-correction bug!
+2. Once fixed, how close is the mean jet response to 1 after applying JECs?
+3. Which physics processes are used in data to derive the `L2Relative` ($\eta$-dependent) and `L3Absolute` / `L2L3Residual` ($p_{\mathrm{T}}$-dependent) calibrations?
 
 ::::::::::::::::::::::::::::::::::::::
 

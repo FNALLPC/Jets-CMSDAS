@@ -57,3 +57,9 @@ Instructor solutions are located in `notebooks/solutions/` (currently `Jet_Energ
 2. **Exercise 1.3 (`rawFactor` sign/definition bug)**:
    - The cell intentionally has `pt_raw = jets_clean.pt * jets_clean.rawFactor` (missing `1 -`), which plots `pt_raw` peaking around ~5–15 GeV instead of ~50–100 GeV.
    - In **Discussion 1.2**, students are asked to spot the unphysical peak, check the NanoAOD definition (`pt_raw = pt * (1 - rawFactor)`), and fix the line before moving on to Episode 2.
+
+## Deliberate Trap in `Jet_Energy_Corrections.ipynb`
+
+- **Exercise 2.2 (Double-JEC bug)**:
+  - The cell intentionally passes `j['pt']` (already corrected in NanoAOD) instead of `j['pt_raw']` into `corr.evaluate(...)` and multiplies `jets.pt * jec`, pushing the response peak to `~1.10–1.15` instead of `1.0`.
+  - In **Discussion 2.2**, students spot the overshot response and fix `pt` → `pt_raw`.
