@@ -72,11 +72,9 @@ voms-proxy-init -voms cms -rfc
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## 3. Alternative Environments: `cmslpc` (CVMFS) or Local (`pixi`)
+## 3. Alternative Environment: `cmslpc` (SSH + CVMFS Container)
 
-### Option A: Running on `cmslpc` via SSH + CVMFS Container
-
-If you are working on `cmslpc` over SSH instead of EAF, you can launch JupyterLab directly from the CVMFS Coffea container and forward the port to your local browser:
+If you are not using EAF, you can run the exact same environment on `cmslpc` via CVMFS (where both XRootD and `/cvmfs/cms-griddata.cern.ch` are available) and forward JupyterLab to your local browser:
 
 1. **On `cmslpc`** (after `ssh <username>@cmslpc-el9.fnal.gov`), note the exact node name with `hostname` (e.g., `cmslpc351.fnal.gov`), clone the repo into your `~/nobackup` area (to avoid home-directory quota limits), initialize your proxy, and start JupyterLab inside the container:
 
@@ -101,13 +99,3 @@ If you are working on `cmslpc` over SSH instead of EAF, you can launch JupyterLa
    ```
 
 3. **In your local browser**, open the `http://localhost:8888/lab?token=...` URL printed by JupyterLab in step 1.
-
-### Option B: Running Locally with `pixi`
-
-If you want to run on your own laptop, you can create a reproducible environment with [pixi](https://pixi.sh):
-
-```bash
-pixi init jets-cmsdas && cd jets-cmsdas
-pixi add python=3.12 coffea uproot awkward hist mplhep correctionlib fsspec-xrootd jupyterlab
-pixi run jupyter lab
-```
