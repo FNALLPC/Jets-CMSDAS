@@ -113,13 +113,6 @@ From the jet $p_{T}$ simply subtract off the average amount of pileup expected i
 
 ::::::::::::::::::::::::
 
-:::::::::::::::::::::::::::::::::::::: challenge
-
-## Question 4.3
-This plot shows the jet composition. Generally, why do we see the mixture of photons, neutral hadrons and charged hadrons that we see?
-<img src="fig/episode2/composition_combo_pt_pfpaper_final_v2.png" alt="Jet Composition Vs. Pt" width="400px" />
-
-::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::: solution
 
@@ -228,73 +221,11 @@ For more details on luminosity and pileup recommendations in Run 3, see the [CMS
 
 ::::::::::::::::::::::::::::::::::::::
 
-## Noise Jet ID
-
-In order to avoid using fake jets, which can originate from a hot calorimeter cell or electronic read-out box, we need to require some basic quality criteria for jets. These criteria are collectively called "jet ID". Details on the jet ID for PFJets can be found in the following twiki:
-
-[https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetID](https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetID)
-
-The JetMET POG recommends a single jet ID for most physics analysess in CMS, which corresponds to what used to be called the tight Jet ID. Some important observations from the above twiki:
-
- - Jet ID is defined for uncorrected jets only. Never apply jet ID on corrected jets. This means that in your analysis you should apply jet ID first, and then apply JECs on those jets that pass jet ID.
- - Jet ID is __necessary__ for most analyses. 
- - It is _complementary_ to “MET filters” (hit level noise rejection)
- - Jet ID is fully efficient (>99%) for real, high-$p_{\mathrm{T}}$ jets used in most physics analysis. Its background rejection power is similarly high.
-
-### Exercise 4.4
-
-:::::::::::::::::::::::::::::::::::::: checklist
-
-## Open a notebook
-
-For this part open the notebook called `Pileup.ipynb` and run **Exercise 4.4: Jet ID**. *(Note: Jet ID is also covered as a mandatory Run 3 selection in Episode 1.)*
-
-::::::::::::::::::::::::::::::::::::::
-
-In Run 3 **NanoAODv15**, `Jet_jetId` was moved out of the NanoAOD branches and is evaluated via `correctionlib` using `jetid.json.gz` (whereas in earlier NanoAOD versions it was stored as a bitmask `Jet_jetId >= 2` for Tight and `>= 6` for TightLepVeto).
-
-:::::::::::::::::::::::: solution
-
-## Applying Jet ID in Coffea / NanoAODv15
-
-In Python with `coffea.nanoevents` and `correctionlib`:
-
-```python
-import correctionlib
-import awkward as ak
-
-jetid_cset = correctionlib.CorrectionSet.from_file(
-    "/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-07-16/jetid.json.gz"
-)
-j, nj = ak.flatten(events.Jet), ak.num(events.Jet)
-n_const = j.chMultiplicity + j.neMultiplicity
-tight_mask = ak.unflatten(
-    jetid_cset["AK4PUPPI_Tight"].evaluate(
-        j.eta, j.chHEF, j.neHEF, j.chEmEF, j.neEmEF, j.muEF,
-        j.chMultiplicity, j.neMultiplicity, n_const
-    ),
-    nj,
-) > 0
-tight_jets = events.Jet[tight_mask]
-```
-
-Behind the scenes, Jet ID places requirements on the jet's neutral/charged hadron and electromagnetic energy fractions (`neHEF`, `neEmEF`, `chHEF`, `chEmEF`), muon energy fraction (`muEF`), and constituent multiplicities (`chMultiplicity`, `neMultiplicity`) as a function of $|\eta|$.
-
-::::::::::::::::::::::::
-
-:::::::::::::::::::::::::::::::::::::: challenge
-
-## Question 4.7
-
-What do the jets with jetId represent? Were you expecting more or less jets with jetId==0?
-
-::::::::::::::::::::::::::::::::::::::
-
 :::::::::::::::::::::::::::::::::::::: keypoints
 
-- We call pileup to the amount of other processes not coming from the main interaction point. We must mitigates its effects to reduce the amount of noise in our events.
-- Many event variables help us to learn how different pileup was during the data taking period, compared to the pileup that we use in our simulations. The _pileup reweighting_ procedure help us to calibrate the pileup profile in our simulations.
-- The so-called jetID is the basic jet quality criteria to remove fake jets.
+- We call pileup the additional $pp$ interactions occurring in the same or neighboring bunch crossings as the hard scatter.
+- Many event variables (`nPU`, $\mu = \texttt{nTrueInt}$, $\rho$, $N_{\mathrm{PV}}$) characterize pileup; **pileup reweighting** calibrates the simulated $\mu$ profile to match collision data.
+- For mandatory Run 3 **Jet ID** (`jetid.json.gz`), see **Episode 1**.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
