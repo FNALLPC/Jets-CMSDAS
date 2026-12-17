@@ -4,7 +4,7 @@ title: 'First-Year CMS Graduate Student'
 
 ## Background
 
-Alex is a first-year graduate student in experimental particle physics starting their first Run 3 CMS data analysis at FNAL LPC. They know basic Python and `numpy`/`matplotlib`, and have seen introductory collider physics, but have not yet worked with NanoAOD, `coffea`/`awkward`, or official CMS calibrations (`correctionlib`).
+This exercise is designed for a first-year graduate student in experimental particle physics starting their first Run 3 CMS data analysis at FNAL LPC. Participants are expected to know basic Python and `numpy`/`matplotlib`, and have seen introductory collider physics, without prior experience in NanoAOD, `coffea`/`awkward`, or official CMS calibrations (`correctionlib`).
 
 ## Goals for This Exercise
 
