@@ -40,7 +40,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -90,7 +90,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -234,7 +234,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="01-jets101.html">1. Jets 101</a>
+        <a href="01-jets101.html">1. Jets 101 &amp; Analysis-Ready Selection</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -246,7 +246,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-jec-jer.html">2. Jet energy corrections and resolution</a>
+        <a href="02-jec-jer.html">2. Jet Energy Corrections and Resolution</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -258,7 +258,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-jet-substructure.html">3. Jet Substructure</a>
+        <a href="03-jet-substructure.html">3. Jet Substructure &amp; Boosted Object Tagging</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -270,7 +270,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="extra-pileup-jetid.html">4. Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a>
+        <a href="extra-pileup-jetid.html">4. Pileup and Pileup Reweighting (Extra, Offline Study)</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -352,37 +352,55 @@
     <main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Key Points</h1>
         
-<section id="01-jets101"><h2 class="section-heading"><a href="01-jets101.html">Jets 101</a></h2>
-<hr class="half-width"></section><section id="02-jec-jer"><h2 class="section-heading"><a href="02-jec-jer.html">Jet energy corrections and resolution</a></h2>
+<section id="01-jets101"><h2 class="section-heading"><a href="01-jets101.html">Jets 101 &amp; Analysis-Ready Selection</a></h2>
 <hr class="half-width">
 <ul>
-<li>The energy of jets in data and simulations is different, for many
-reasons, and in CMS we calibrate them in a series of steps.</li>
-<li>Jets are stochastic objects which its content fluctuates a lot. We
-measure the jet energy resolution to mitigate this effects.</li>
-</ul></section><section id="03-jet-substructure"><h2 class="section-heading"><a href="03-jet-substructure.html">Jet Substructure</a></h2>
+<li>Run 3 NanoAOD stores AK4 (<code>Jet</code>) and AK8
+(<code>FatJet</code>) <strong>PUPPI</strong> jets; <code>Jet.pt</code>
+already includes production-time JECs (undoable via
+<code>rawFactor</code>).</li>
+<li>CMS detector geometry directly governs jet behavior: charged hadron
+fraction drops to zero at the tracker boundary (<span class="math inline">\(|\eta| \approx 2.5\)</span>).</li>
+<li>Every Run 3 analysis must apply <strong>Jet ID</strong>
+(<code>jetid.json.gz</code>), <strong>Jet Veto Maps</strong>
+(<code>jetvetomaps.json.gz</code>), and <strong>jet–lepton overlap
+removal</strong> (<span class="math inline">\(\Delta R &gt;
+0.4\)</span>).</li>
+<li>b-jets are selected from <code>events.Jet</code> using flavor
+taggers (<code>btagUParTAK4B</code>) rather than a separate
+collection.</li>
+</ul></section><section id="02-jec-jer"><h2 class="section-heading"><a href="02-jec-jer.html">Jet Energy Corrections and Resolution</a></h2>
 <hr class="half-width">
 <ul>
-<li>Jet substructure is the field study the internal structure of high
-pt jets, usually clustered with a bigger jet radius (R=0.8).</li>
-<li>Grooming algorithms like softdrop, and substructure variables like
-the N-subjettiness ratio help us to identify the origin of these
-jets.</li>
-<li>Over the years more state-of-the-art taggers involving ML have been
-implemented in CMS. Those help us identify more effectively boosted
-jets.</li>
-</ul></section><section id="extra-pileup-jetid"><h2 class="section-heading"><a href="extra-pileup-jetid.html">Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a></h2>
+<li>Run 3 PUPPI jets do not require L1 pileup offset subtraction; MC
+uses <code>L2Relative + L3Absolute</code> + JER smearing + systematics,
+while Data uses <code>L2L3Residual</code>.</li>
+<li>Always uncorrect NanoAOD jets via <code>rawFactor</code> before
+applying updated <code>correctionlib</code> JECs.</li>
+<li>Multi-year analyses should use <strong>regrouped</strong> JEC
+uncertainty sources rather than a single <code>Total</code> source.</li>
+</ul></section><section id="03-jet-substructure"><h2 class="section-heading"><a href="03-jet-substructure.html">Jet Substructure &amp; Boosted Object Tagging</a></h2>
 <hr class="half-width">
 <ul>
-<li>We call pileup to the amount of other processes not coming from the
-main interaction point. We must mitigates its effects to reduce the
-amount of noise in our events.</li>
-<li>Many event variables help us to learn how different pileup was
-during the data taking period, compared to the pileup that we use in our
-simulations. The <em>pileup reweighting</em> procedure help us to
-calibrate the pileup profile in our simulations.</li>
-<li>The so-called jetID is the basic jet quality criteria to remove fake
-jets.</li>
+<li>Boosted heavy particles (<span class="math inline">\(W/Z/H/t\)</span>) merge into a single AK8 jet
+(<code>FatJet</code>) when <span class="math inline">\(p_{\mathrm{T}}
+\gtrsim 2m / R\)</span>.</li>
+<li>SoftDrop grooming (<code>msoftdrop</code>) removes soft wide-angle
+radiation to sharpen heavy-particle mass peaks.</li>
+<li>Modern ML taggers (<code>GloParT</code>, <code>ParticleNet</code>)
+outperform classical substructure ratios (<span class="math inline">\(\tau_{21}\)</span>, <span class="math inline">\(\tau_{32}\)</span>) by orders of magnitude on ROC
+curves, but require choosing between mass-decorrelated
+vs. mass-correlated working points and applying data/MC scale
+factors.</li>
+</ul></section><section id="extra-pileup-jetid"><h2 class="section-heading"><a href="extra-pileup-jetid.html">Pileup and Pileup Reweighting (Extra, Offline Study)</a></h2>
+<hr class="half-width">
+<ul>
+<li>We call pileup the additional <span class="math inline">\(pp\)</span> interactions occurring in the same or
+neighboring bunch crossings as the hard scatter.</li>
+<li>Many event variables (<code>nPU</code>, <span class="math inline">\(\mu = \texttt{nTrueInt}\)</span>, <span class="math inline">\(\rho\)</span>, <span class="math inline">\(N_{\mathrm{PV}}\)</span>) characterize pileup;
+<strong>pileup reweighting</strong> calibrates the simulated <span class="math inline">\(\mu\)</span> profile to match collision data.</li>
+<li>For mandatory Run 3 <strong>Jet ID</strong>
+(<code>jetid.json.gz</code>), see <strong>Episode 1</strong>.</li>
 </ul></section>
 </div>
     </main>
@@ -433,8 +451,8 @@ jets.</li>
   "url": "https://FNALLPC.github.io/Jets-CMSDAS/key-points.html",
   "identifier": "https://FNALLPC.github.io/Jets-CMSDAS/key-points.html",
   "dateCreated": "2026-12-16",
-  "dateModified": "2026-12-16",
-  "datePublished": "2026-12-16"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>

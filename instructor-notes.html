@@ -40,7 +40,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -90,7 +90,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -234,7 +234,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="01-jets101.html">1. Jets 101</a>
+        <a href="01-jets101.html">1. Jets 101 &amp; Analysis-Ready Selection</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -246,7 +246,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-jec-jer.html">2. Jet energy corrections and resolution</a>
+        <a href="02-jec-jer.html">2. Jet Energy Corrections and Resolution</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -258,7 +258,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-jet-substructure.html">3. Jet Substructure</a>
+        <a href="03-jet-substructure.html">3. Jet Substructure &amp; Boosted Object Tagging</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -270,7 +270,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="extra-pileup-jetid.html">4. Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a>
+        <a href="extra-pileup-jetid.html">4. Pileup and Pileup Reweighting (Extra, Offline Study)</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -422,11 +422,63 @@ while <code>regJet_jerc.json.gz</code> is bundled in
 <hr class="half-width">
 <p>Instructor solutions are located in <code>notebooks/solutions/</code>
 (currently <code>Jet_Energy_Corrections_solutions.ipynb</code>).</p>
+</section><section><h2 class="section-heading" id="teaching-notes-deliberate-traps-in-jets_101-ipynb">Teaching Notes &amp; Deliberate Traps in
+<code>Jets_101.ipynb</code>
+<a class="anchor" aria-label="anchor" href="#teaching-notes-deliberate-traps-in-jets_101-ipynb"></a>
+</h2>
+<hr class="half-width">
+<p><code>Jets_101.ipynb</code> includes two intentional “first-year CMS
+traps” designed to catch common real-world mistakes:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Exercise 1.2 (<code>TightLeptonVeto</code> without <span class="math inline">\(\Delta R\)</span> overlap removal)</strong>:
+<ul>
+<li>Students often assume <code>AK4PUPPI_TightLeptonVeto</code> Jet ID
+removes prompt leptons from <code>events.Jet</code>.</li>
+<li>The notebook plots <code>TightLepVeto only</code> alongside
+<code>Before lep cleaning</code> and
+<code>After dR&gt;0.4 cleaning</code> so students see that prompt
+electrons/muons still leak into <code>events.Jet</code> unless explicit
+<span class="math inline">\(\Delta R(\text{jet}, \ell) &gt; 0.4\)</span>
+cross-cleaning is applied.</li>
+</ul>
+</li>
+<li>
+<strong>Exercise 1.3 (<code>rawFactor</code> sign/definition
+bug)</strong>:
+<ul>
+<li>The cell intentionally has
+<code>pt_raw = jets_clean.pt * jets_clean.rawFactor</code> (missing
+<code>1 -</code>), which plots <code>pt_raw</code> peaking around ~5–15
+GeV instead of ~50–100 GeV.</li>
+<li>In <strong>Discussion 1.2</strong>, students are asked to spot the
+unphysical peak, check the NanoAOD definition
+(<code>pt_raw = pt * (1 - rawFactor)</code>), and fix the line before
+moving on to Episode 2.</li>
+</ul>
+</li>
+</ol></section><section><h2 class="section-heading" id="deliberate-trap-in-jet_energy_corrections-ipynb">Deliberate Trap in <code>Jet_Energy_Corrections.ipynb</code>
+<a class="anchor" aria-label="anchor" href="#deliberate-trap-in-jet_energy_corrections-ipynb"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>
+<strong>Exercise 2.2 (Double-JEC bug)</strong>:
+<ul>
+<li>The cell intentionally passes <code>j['pt']</code> (already
+corrected in NanoAOD) instead of <code>j['pt_raw']</code> into
+<code>corr.evaluate(...)</code> and multiplies
+<code>jets.pt * jec</code>, pushing the response peak to
+<code>~1.10–1.15</code> instead of <code>1.0</code>.</li>
+<li>In <strong>Discussion 2.2</strong>, students spot the overshot
+response and fix <code>pt</code> → <code>pt_raw</code>.</li>
+</ul>
+</li>
+</ul>
 <!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
- -->
-</section><section id="aggregate-instructor-notes"></section>
+ --></section><section id="aggregate-instructor-notes"></section>
 </div>
     </main>
 </div>
@@ -476,8 +528,8 @@ any links that you are not going to use.
   "url": "https://FNALLPC.github.io/Jets-CMSDAS/instructor-notes.html",
   "identifier": "https://FNALLPC.github.io/Jets-CMSDAS/instructor-notes.html",
   "dateCreated": "2026-12-16",
-  "dateModified": "2026-12-16",
-  "datePublished": "2026-12-16"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>

@@ -25,7 +25,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -69,7 +69,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -199,8 +199,8 @@
       <div class="accordion-body">
         <ul><li><a href="#log-into-the-fnal-elastic-analysis-facility-eaf">1. Log into the FNAL Elastic Analysis Facility (EAF)</a></li>
 <li><a href="#open-a-terminal-and-clone-the-exercise-repository">2. Open a Terminal and Clone the Exercise Repository</a></li>
-<li><a href="#alternative-environments-cmslpc-cvmfs-or-local-pixi">3. Alternative Environments: <code>cmslpc</code> (CVMFS) or Local
-(<code>pixi</code>)</a></li>
+<li><a href="#alternative-environment-cmslpc-ssh-cvmfs-container">3. Alternative Environment: <code>cmslpc</code> (SSH + CVMFS
+Container)</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -210,7 +210,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="01-jets101.html">1. Jets 101</a>
+        <a href="01-jets101.html">1. Jets 101 &amp; Analysis-Ready Selection</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -219,7 +219,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-jec-jer.html">2. Jet energy corrections and resolution</a>
+        <a href="02-jec-jer.html">2. Jet Energy Corrections and Resolution</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -228,7 +228,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-jet-substructure.html">3. Jet Substructure</a>
+        <a href="03-jet-substructure.html">3. Jet Substructure &amp; Boosted Object Tagging</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -237,7 +237,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="extra-pileup-jetid.html">4. Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a>
+        <a href="extra-pileup-jetid.html">4. Pileup and Pileup Reweighting (Extra, Offline Study)</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -303,7 +303,7 @@
       </div>
       <!-- content for large screens -->
       <div class="d-none d-sm-none d-md-block">
-        <a class="chapter-link float-end" href="01-jets101.html" rel="next">Next: Jets 101... <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
+        <a class="chapter-link float-end" href="01-jets101.html" rel="next">Next: Jets 101 &amp; Analysis-Ready Selection... <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
     </nav><main id="main-content" class="main-content"><h1 class="schedule-heading">Summary and Setup</h1>
       
@@ -315,22 +315,26 @@ LPC</strong>!</p>
 Python/columnar tools needed to work with jets in a Run 3 CMS physics
 analysis:</p>
 <ol style="list-style-type: decimal"><li>
-<strong>Jets 101</strong>: What jets are, how they are reconstructed
-(anti-<span class="math inline">\(k_T\)</span>, PF candidates, AK4 vs
-AK8), and how to inspect them in Run 3 NanoAOD using
-<code>coffea</code>, <code>awkward</code>, and <code>uproot</code>.</li>
+<strong>Jets 101 &amp; Analysis-Ready Selection</strong>
+(<code>Jets_101.ipynb</code>): Run 3 PUPPI jets in NanoAODv15, detector
+geometry, mandatory Jet ID, Jet Veto Maps, lepton overlap removal, and
+the bridge to truth and b-tagging.</li>
 <li>
-<strong>Jet Energy Corrections &amp; Resolution (JEC/JER)</strong>:
-How raw jet energies are calibrated (MCTruth, L2L3Residual,
-uncertainties, and JER smearing) using <code>correctionlib</code>.</li>
+<strong>Jet Energy Corrections &amp; Resolution (JEC/JER)</strong>
+(<code>Jet_Energy_Corrections.ipynb</code>): Run 3 PUPPI calibration
+flow, Data vs. MC differences, <code>correctionlib</code> JEC,
+uncertainties and regrouped sources, JER smearing, and an optional UParT
+regression bonus.</li>
 <li>
-<strong>Jet Substructure</strong>: Grooming (SoftDrop), <span class="math inline">\(N\)</span>-subjettiness (<span class="math inline">\(\tau_{21}\)</span>, <span class="math inline">\(\tau_{32}\)</span>), energy correlation functions,
-and boosted <span class="math inline">\(W/Z/H/t\)</span> tagging with
-AK8 jets.</li>
+<strong>Jet Substructure &amp; Boosted Object Tagging</strong>
+(<code>Jet_Substructure.ipynb</code>): Boosted kinematics, SoftDrop and
+<span class="math inline">\(N\)</span>-subjettiness intuition, modern ML
+taggers (<code>GloParT</code>), ROC curves, mass sculpting
+vs. mass-decorrelation, and tagger scale factors.</li>
 <li>
-<strong>Pileup &amp; Jet ID (Extra)</strong>: How pileup affects jet
-reconstruction, PUPPI, Jet ID (<code>correctionlib</code>), and pileup
-reweighting.</li>
+<strong>Pileup &amp; Pileup Reweighting (Extra)</strong>
+(<code>Pileup.ipynb</code>): Pileup event variables, CHS vs. PUPPI
+history, and LUM pileup reweighting.</li>
 </ol><div id="prerequisites" class="callout prereq">
 <div class="callout-square">
 <i class="callout-icon" data-feather="check"></i>
@@ -454,30 +458,31 @@ VOMS proxy:</p>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="alternative-environments-cmslpc-cvmfs-or-local-pixi">3. Alternative Environments: <code>cmslpc</code> (CVMFS) or Local
-(<code>pixi</code>)<a class="anchor" aria-label="anchor" href="#alternative-environments-cmslpc-cvmfs-or-local-pixi"></a></h2>
-<hr class="half-width"><div class="section level3">
-<h3 id="option-a-running-on-cmslpc-via-ssh-cvmfs-container">Option A: Running on <code>cmslpc</code> via SSH + CVMFS
-Container<a class="anchor" aria-label="anchor" href="#option-a-running-on-cmslpc-via-ssh-cvmfs-container"></a></h3>
-<p>If you are working on <code>cmslpc</code> over SSH instead of EAF,
-you can launch JupyterLab directly from the CVMFS Coffea container and
-forward the port to your local browser:</p>
+</section><section><h2 class="section-heading" id="alternative-environment-cmslpc-ssh-cvmfs-container">3. Alternative Environment: <code>cmslpc</code> (SSH + CVMFS
+Container)<a class="anchor" aria-label="anchor" href="#alternative-environment-cmslpc-ssh-cvmfs-container"></a></h2>
+<hr class="half-width"><p>If you are not using EAF, you can run the exact same environment on
+<code>cmslpc</code> via CVMFS (where both XRootD and
+<code>/cvmfs/cms-griddata.cern.ch</code> are available) and forward
+JupyterLab to your local browser:</p>
 <ol style="list-style-type: decimal"><li>
 <p><strong>On <code>cmslpc</code></strong> (after
 <code>ssh &lt;username&gt;@cmslpc-el9.fnal.gov</code>), note the exact
 node name with <code>hostname</code> (e.g.,
-<code>cmslpc351.fnal.gov</code>), initialize your proxy, and start
-JupyterLab inside the container:</p>
+<code>cmslpc351.fnal.gov</code>), clone the repo into your
+<code>~/nobackup</code> area (to avoid home-directory quota limits),
+initialize your proxy, and start JupyterLab inside the container:</p>
 <div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="fu">hostname</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a><span class="va">MPLCONFIGDIR</span><span class="op">=</span>/tmp/matplotlib <span class="ex">apptainer</span> exec <span class="dt">\</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a>  <span class="at">-B</span> /cvmfs <span class="at">-B</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span> <span class="at">-B</span> <span class="st">"</span><span class="va">$X509_USER_PROXY</span><span class="st">"</span> <span class="dt">\</span></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a>  /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 <span class="dt">\</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a>  jupyter lab <span class="at">--no-browser</span> <span class="at">--port</span><span class="op">=</span>8888</span></code></pre>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="bu">cd</span> ~/nobackup</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="fu">git</span> clone https://github.com/FNALLPC/Jets-CMSDAS.git</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a><span class="va">MPLCONFIGDIR</span><span class="op">=</span>/tmp/matplotlib <span class="ex">apptainer</span> exec <span class="dt">\</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a>  <span class="at">-B</span> /cvmfs <span class="at">-B</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span> <span class="at">-B</span> <span class="st">"</span><span class="va">$X509_USER_PROXY</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a>  /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 <span class="dt">\</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a>  jupyter lab <span class="at">--no-browser</span> <span class="at">--port</span><span class="op">=</span>8888</span></code></pre>
 </div>
 <p><em>(If port <code>8888</code> is already in use on that node, pick
 another port such as <code>8889</code> and use the same port in the next
@@ -496,30 +501,15 @@ terminal</strong> and create an SSH tunnel to that exact
 <li><p><strong>In your local browser</strong>, open the
 <code>http://localhost:8888/lab?token=...</code> URL printed by
 JupyterLab in step 1.</p></li>
-</ol></div>
-<div class="section level3">
-<h3 id="option-b-running-locally-with-pixi">Option B: Running Locally with <code>pixi</code>
-<a class="anchor" aria-label="anchor" href="#option-b-running-locally-with-pixi"></a></h3>
-<p>If you want to run on your own laptop, you can create a reproducible
-environment with <a href="https://pixi.sh" class="external-link">pixi</a>:</p>
-<div class="codewrapper sourceCode" id="cb6">
-<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">pixi</span> init jets-cmsdas <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> jets-cmsdas</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="ex">pixi</span> add python=3.12 coffea uproot awkward hist mplhep correctionlib fsspec-xrootd jupyterlab</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a><span class="ex">pixi</span> run jupyter lab</span></code></pre>
-</div>
-<!--
+</ol><!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
- -->
-</div>
-</section></section></main><nav class="bottom-pagination mx-md-4" aria-label="Next Chapter"><!-- content for small screens --><div class="d-block d-sm-block d-md-none">
+ --></section></section></main><nav class="bottom-pagination mx-md-4" aria-label="Next Chapter"><!-- content for small screens --><div class="d-block d-sm-block d-md-none">
         <a class="chapter-link float-end" href="01-jets101.html" rel="next">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
       <!-- content for large screens -->
       <div class="d-none d-sm-none d-md-block">
-        <a class="chapter-link float-end" href="01-jets101.html" rel="next">Next: Jets 101... <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
+        <a class="chapter-link float-end" href="01-jets101.html" rel="next">Next: Jets 101 &amp; Analysis-Ready Selection... <i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
     </nav></div>
 <!-- END  : inst/pkgdown/templates/content-syllabus.html -->
@@ -565,8 +555,8 @@ any links that you are not going to use.
   "url": "https://FNALLPC.github.io/Jets-CMSDAS/index.html",
   "identifier": "https://FNALLPC.github.io/Jets-CMSDAS/index.html",
   "dateCreated": "2026-12-16",
-  "dateModified": "2026-12-16",
-  "datePublished": "2026-12-16"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>

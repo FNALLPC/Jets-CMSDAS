@@ -40,7 +40,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -90,7 +90,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -234,7 +234,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="01-jets101.html">1. Jets 101</a>
+        <a href="01-jets101.html">1. Jets 101 &amp; Analysis-Ready Selection</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -246,7 +246,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-jec-jer.html">2. Jet energy corrections and resolution</a>
+        <a href="02-jec-jer.html">2. Jet Energy Corrections and Resolution</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -258,7 +258,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-jet-substructure.html">3. Jet Substructure</a>
+        <a href="03-jet-substructure.html">3. Jet Substructure &amp; Boosted Object Tagging</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -270,7 +270,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="extra-pileup-jetid.html">4. Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a>
+        <a href="extra-pileup-jetid.html">4. Pileup and Pileup Reweighting (Extra, Offline Study)</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -352,9 +352,9 @@
     <main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>All in One View</h1>
         
-<section id="aio-01-jets101"><p>Content from <a href="01-jets101.html">Jets 101</a></p>
+<section id="aio-01-jets101"><p>Content from <a href="01-jets101.html">Jets 101 &amp; Analysis-Ready Selection</a></p>
 <hr>
-<p>Last updated on 2026-12-16 |
+<p>Last updated on 2026-12-17 |
 
         <a href="https://github.com/FNALLPC/Jets-CMSDAS/edit/main/episodes/01-jets101.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -368,10 +368,13 @@
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>What is a jet?</li>
-<li>Are there different types of jets? What is a recluster
-algorithm?</li>
-<li>Which types of jets do we use in CMS?</li>
+<li>What is a jet, and what inputs are clustered into
+<code>GenJets</code>, <code>PFJets</code>, and
+<code>CaloJets</code>?</li>
+<li>What particles make up a jet, and how does their energy composition
+vary with <span class="math inline">\(p_{\mathrm{T}}\)</span> and <span class="math inline">\(|\eta|\)</span>?</li>
+<li>What mandatory selections (Jet ID, Jet Veto Maps, and lepton overlap
+removal) must be applied before using jets in an analysis?</li>
 </ul>
 </div>
 </div>
@@ -381,206 +384,260 @@ algorithm?</li>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Learn about jets, their properties, types and reclustering
-algorithms.</li>
-<li>Learn about the difference between gen, calo, pfjet.</li>
+<li>Distinguish <code>GenJets</code>, <code>PFJets</code>, and
+<code>CaloJets</code>: same clustering algorithm, different input
+particles.</li>
+<li>Understand jet constituent composition (charged hadrons, photons
+from <span class="math inline">\(\pi^0\)</span>, neutral hadrons,
+leptons) vs. <span class="math inline">\(p_{\mathrm{T}}\)</span> and
+<span class="math inline">\(|\eta|\)</span> in Run 3 NanoAODv15.</li>
+<li>Apply Jet ID, Jet Veto Maps (<code>correctionlib</code>), and
+jet–lepton overlap removal (<span class="math inline">\(\Delta R &gt;
+0.4\)</span>) in Python with <code>coffea</code> and
+<code>awkward</code>.</li>
+<li>Connect reconstructed jets to <code>GenJet</code>,
+<code>rawFactor</code>, jet flavor (<code>hadronFlavour</code>), and
+b-tagging (<code>btagUParTAK4B</code>).</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="jet-basics">Jet Basics<a class="anchor" aria-label="anchor" href="#jet-basics"></a>
+<section><h2 class="section-heading" id="the-storyline-of-this-tutorial">The Storyline of This Tutorial<a class="anchor" aria-label="anchor" href="#the-storyline-of-this-tutorial"></a>
 </h2>
 <hr class="half-width">
-<div class="section level3">
-<h3 id="jets-as-signatures-of-quarks-and-gluons">Jets as signatures of quarks and gluons<a class="anchor" aria-label="anchor" href="#jets-as-signatures-of-quarks-and-gluons"></a>
+<p>In a real CMS Run 3 analysis, you start from a
+<strong>NanoAOD</strong> file and turn raw reconstructed collections
+into <strong>cleaned, calibrated, analysis-ready AK4 and AK8
+jets</strong>. Across these three episodes, we follow that exact
+workflow:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Episode 1 (this page)</strong>: Understand Run 3 PUPPI jets
+in NanoAOD and apply mandatory selections (<strong>Jet ID</strong>,
+<strong>Jet Veto Maps</strong>, <strong>lepton overlap
+removal</strong>).</li>
+<li>
+<strong>Episode 2</strong>: Calibrate jet energies, assign
+uncertainties, and apply resolution smearing (<strong>JEC &amp;
+JER</strong> via <code>correctionlib</code>).</li>
+<li>
+<strong>Episode 3</strong>: Identify boosted heavy particles (<span class="math inline">\(W/Z/H/t\)</span>) using <strong>AK8 jet grooming
+and modern ML taggers</strong>.</li>
+</ol>
+<hr></section><section><h2 class="section-heading" id="what-is-a-jet">1. What Is a Jet?<a class="anchor" aria-label="anchor" href="#what-is-a-jet"></a>
+</h2>
+<hr class="half-width">
+<p>Proton–proton collisions at the LHC are collisions of quarks and
+gluons. Because of color confinement, quarks and gluons cannot be
+observed freely: they radiate gluons (<strong>parton showering</strong>)
+and bind into color-neutral hadrons (<strong>hadronization</strong>),
+producing a collimated spray of particles in the detector called a
+<strong>jet</strong>.</p>
+<figure><img src="fig/episode1/jets101_1.svg" alt="From hard scatter to parton shower, hadronization, detector PF reconstruction, and anti-kT jet clustering" style="width:95%" class="figure"><center>
+<figcaption>
+Parton showering → Hadronization → Collimated jet of color-neutral
+particles.
+</figcaption>
+</center>
+</figure><div class="section level3">
+<h3 id="what-are-jets-made-of">What Are Jets Made Of?<a class="anchor" aria-label="anchor" href="#what-are-jets-made-of"></a>
 </h3>
-<p>Most collisions at hadron colliders involve quarks scattering. Proton
-collisions are really gluon and quark collisions. Proton contain quarks
-and gluons.</p>
-<figure><img src="fig/episode1/jets101_1.svg" alt="" style="width:50%" class="figure"><center>
+<p>Most of the stable particles inside a hadronic jet are
+<strong>pions</strong> (produced roughly equally as <span class="math inline">\(\pi^+\)</span>, <span class="math inline">\(\pi^-\)</span>, and <span class="math inline">\(\pi^0\)</span>), along with kaons,
+protons/neutrons, and occasional leptons: - <strong>Charged hadrons
+(<span class="math inline">\(\pi^\pm, K^\pm, p\)</span>) — ~65% of jet
+energy</strong>: Measured by both the silicon <strong>tracker</strong>
+and the calorimeters. - <strong>Photons (mostly from <span class="math inline">\(\pi^0 \to \gamma\gamma\)</span>) — ~25% of jet
+energy</strong>: Neutral <span class="math inline">\(\pi^0\)</span>s
+decay almost instantly to two photons, depositing energy in the
+<strong>ECAL</strong>. - <strong>Neutral hadrons (<span class="math inline">\(n, K^0_L\)</span>) — ~10% of jet energy</strong>:
+Leave no track and deposit energy mainly in the
+<strong>HCAL</strong>.</p>
+<p>In <strong>CMS Particle Flow (PF)</strong>, information from the
+tracker, ECAL, HCAL, and muon chambers is combined to reconstruct
+individual <strong>PF candidates</strong> (charged hadrons, photons,
+neutral hadrons, electrons, muons) before clustering them into jets.</p>
+</div>
+<div class="section level3">
+<h3 id="anti-k_mathrmt-clustering-jet-radius">Anti-<span class="math inline">\(k_{\mathrm{T}}\)</span> Clustering
+&amp; Jet Radius<a class="anchor" aria-label="anchor" href="#anti-k_mathrmt-clustering-jet-radius"></a>
+</h3>
+<p>CMS uses the <strong>anti-<span class="math inline">\(k_{\mathrm{T}}\)</span></strong> algorithm
+(implemented in <a href="https://fastjet.fr/" class="external-link">FastJet</a>), which is
+<em>infrared and collinear safe</em> (adding a soft gluon or splitting a
+particle collinearly does not change the hard jets). It iteratively
+merges pairs of particles based on:</p>
+<p><span class="math display">\[d_{ij} = \min(p_{\mathrm{T}i}^{-2},\,
+p_{\mathrm{T}j}^{-2}) \frac{\Delta R_{ij}^2}{R^2}, \qquad d_{iB} =
+p_{\mathrm{T}i}^{-2}\]</span></p>
+<p>Because of the negative exponent (<span class="math inline">\(p =
+-1\)</span>), anti-<span class="math inline">\(k_{\mathrm{T}}\)</span>
+clusters around hard particles first, yielding clean, nearly circular
+cones of radius <span class="math inline">\(R\)</span> in <span class="math inline">\((\eta, \phi)\)</span>:</p>
+<ul>
+<li>
+<strong>AK4 jets (<span class="math inline">\(R =
+0.4\)</span>)</strong>: Standard jets for resolved quarks and gluons
+(<code>events.Jet</code> in NanoAOD).</li>
+<li>
+<strong>AK8 jets (<span class="math inline">\(R =
+0.8\)</span>)</strong>: Large-radius “fat” jets for boosted <span class="math inline">\(W\)</span>, <span class="math inline">\(Z\)</span>, <span class="math inline">\(H\)</span>, and top quarks
+(<code>events.FatJet</code> in NanoAOD), covered in Episode 3.</li>
+</ul>
+<figure><img src="fig/episode1/JHEP04_2008_063.jpg" alt="Comparison of kt, CA, and anti-kt jet areas" style="width:65%" class="figure"><center>
 <figcaption>
-Parton showering → Hadronization → Jet of color neutral particles
+Anti-<span class="math inline">\(k_{\mathrm{T}}\)</span> produces
+regular, circular jet boundaries compared to <span class="math inline">\(k_{\mathrm{T}}\)</span> and Cambridge–Aachen
+(arXiv:0802.1189).
 </figcaption>
 </center>
-</figure><p>Only particles in “color singlet” state are observed in nature, due
-to color confinement. The kinematic properties of the jet intent to
-resemble that of the initial partons. What we try to do in our detectors
-is to measure the decay products to get access to particle/parton
-level:</p>
-<figure><img src="fig/episode1/jets101_2.svg" alt="" style="width:50%" class="figure"><center>
-<figcaption>
-After the particles interact with our detector we can reconstruct other
-stable particles.
-</figcaption>
-</center>
-</figure><div id="what-is-the-composition-of-jets" class="callout">
+</figure>
+</div>
+<div class="section level3">
+<h3 id="same-algorithm-different-inputs-genjets-pfjets-and-calojets">Same Algorithm, Different Inputs: <code>GenJets</code>,
+<code>PFJets</code>, and <code>CaloJets</code>
+<a class="anchor" aria-label="anchor" href="#same-algorithm-different-inputs-genjets-pfjets-and-calojets"></a>
+</h3>
+<p>A common point of confusion is thinking <code>GenJets</code>,
+<code>PFJets</code>, and <code>CaloJets</code> are different jet
+algorithms. <strong>They all use the exact same anti-<span class="math inline">\(k_{\mathrm{T}}\)</span> clustering algorithm—what
+changes is the list of input 4-vectors being clustered:</strong></p>
+<table class="table">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<thead><tr>
+<th>Jet Type</th>
+<th>Input Particles Clustered</th>
+<th>Detector Effects?</th>
+<th>Where Used in Run 3</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+<strong><code>GenJets</code></strong>
+(<code>events.GenJet</code>)</td>
+<td>Stable MC generator truth particles (status 1, excluding
+neutrinos/DM)</td>
+<td>
+<strong>No</strong> (perfect truth)</td>
+<td>MC truth studies, JEC/JER derivations</td>
+</tr>
+<tr>
+<td>
+<strong><code>PFJets</code></strong> (<code>events.Jet</code>,
+<code>events.FatJet</code>)</td>
+<td>
+<strong>Particle Flow (PF) candidates</strong> (charged/neutral
+hadrons, <span class="math inline">\(\gamma\)</span>, <span class="math inline">\(e\)</span>, <span class="math inline">\(\mu\)</span>) weighted by
+<strong>PUPPI</strong>
+</td>
+<td>
+<strong>Yes</strong> (tracker + ECAL + HCAL + muon)</td>
+<td><strong>Default for all Run 3 CMS physics analyses</strong></td>
+</tr>
+<tr>
+<td><strong><code>CaloJets</code></strong></td>
+<td>
+<strong>Calorimeter towers/clusters</strong> (ECAL + HCAL energy
+only, no tracker)</td>
+<td>
+<strong>Yes</strong> (calorimeter only)</td>
+<td>Trigger (HLT) and specialized detector studies</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>Run 3 NanoAODv15</strong>, both AK4
+(<code>events.Jet</code>) and AK8 (<code>events.FatJet</code>) PFJets
+use <strong>PUPPI</strong> (<em>PileUp Per Particle Identification</em>)
+by default to suppress pileup at the constituent level: -
+<strong><code>events.Jet</code></strong> (<code>ak4PFJetsPUPPI</code>,
+<span class="math inline">\(p_{\mathrm{T}} &gt; 15\)</span> GeV):
+4-momentum, constituent energy fractions (<code>chHEF</code>,
+<code>neHEF</code>, <code>neEmEF</code>, <code>chEmEF</code>,
+<code>muEF</code>), <code>rawFactor</code>, b-tagging scores
+(<code>btagUParTAK4B</code>), and MC truth flavor
+(<code>hadronFlavour</code>, <code>partonFlavour</code>). -
+<strong><code>events.FatJet</code></strong>
+(<code>ak8PFJetsPUPPI</code>, <span class="math inline">\(p_{\mathrm{T}}
+&gt; 170\)</span> GeV): SoftDrop mass (<code>msoftdrop</code>), <span class="math inline">\(N\)</span>-subjettiness
+(<code>tau1</code>–<code>tau3</code>), and boosted ML taggers
+(<code>globalParT3_*</code>, <code>particleNet_*</code>).</p>
+<div id="legacy-cms-formats-run-2-context-brief-note" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
 </div>
 <span class="callout-header">Callout</span>
-<div id="what-is-the-composition-of-jets" class="callout-inner">
-<h3 class="callout-title">What is the composition of jets?</h3>
+<div id="legacy-cms-formats-run-2-context-brief-note" class="callout-inner">
+<h3 class="callout-title">Legacy CMS Formats &amp; Run 2 Context (Brief
+Note)</h3>
 <div class="callout-content">
-<p>Energy composition: About 65% charged hadrons, 25% neutral pions
-(photons), 10% neutral hadrons.
-<img src="fig/episode1/jets101_7.svg" alt="" style="width:50%" class="figure"></p>
+<p>You may still encounter references to <strong>AOD/MiniAOD</strong>
+(lower-level CMSSW formats) or <strong>CHS</strong> (<em>Charged Hadron
+Subtraction</em>, the Run 2 default for AK4 PFJets). In Run 3 analyses,
+you work directly with <strong>NanoAOD</strong> and
+<strong>PUPPI</strong> PFJets in Python (<code>coffea</code>,
+<code>uproot</code>, <code>awkward</code>).</p>
 </div>
 </div>
 </div>
+<hr>
 </div>
-<div class="section level3">
-<h3 id="what-is-a-jet">What is a jet?<a class="anchor" aria-label="anchor" href="#what-is-a-jet"></a>
-</h3>
-<div id="looking-at-an-event-display-from-our-data" class="callout discussion">
-<div class="callout-square">
-<i class="callout-icon" data-feather="message-circle"></i>
-</div>
-<span class="callout-header">Discussion</span>
-<div id="looking-at-an-event-display-from-our-data" class="callout-inner">
-<h3 class="callout-title">Looking at an event display from our data</h3>
-<div class="callout-content">
-<p><img src="fig/episode1/jets101_3.svg" alt="" style="width:50%" class="figure"> How
-do you determine which particles are included in a jet?</p>
-</div>
-</div>
-</div>
-<p>From a list of particles one can form jets, an object to reconstruct
-the shower of particles produced from a quark or gluon. Each particle
-belonging to a jet is known as a constituent. Each has a 4-vector that
-can be used for further studies. This give us a more generalised
-picture: <em>Almost everything becomes a jet: g/q/t/W/Z/H/PU</em></p>
-<p>We need a jet algorithm to collect the particles in a shower. This
-defines a <strong>Clustering Algorithm</strong>. A good jet algorithm is
-<em>infrared and collinear safe</em>. The set of hard jets should be
-unchanged by soft emission and collinear splitting.</p>
-</div>
-<div class="section level3">
-<h3 id="jet-clustering-algorithms">Jet Clustering Algorithms<a class="anchor" aria-label="anchor" href="#jet-clustering-algorithms"></a>
-</h3>
-<p>Most jet algorithms at hadron colliders use a so-called “clustering
-sequence”. This is essentially a pairwise examination of the input four
-vectors. If the pair satisfy some criteria, they are merged. The process
-is repeated until the entire list of constituents is exhausted.</p>
-<p>These algorithms follow this recipe: * iteratively find the two
-particles in the event which are closest in some distance measure and
-combine them. * Defining <span class="math display">\[d_{ij} =
-min(p^{2p}_{ti},p^{2p}_{tj}) \Delta R^{2}_{ij}/R^2\]</span> and <span class="math inline">\(d_{iB} = p_{ti}^{2p}\)</span>. We combine two
-particles if <span class="math inline">\(d_{ij} &lt; d_{iB}\)</span>. *
-if <span class="math inline">\(p=1\)</span> then <em>kt algorithm</em>
-(KT) * if <span class="math inline">\(p=0\)</span> then <em>Cambridge
-Aachen algorithm</em> (CA) * if <span class="math inline">\(p=-1\)</span> then <em>antikt algorithm</em> (AK)
-* Stop when <span class="math inline">\(d_{ij} &gt; d_{iB}\)</span>.</p>
-<figure><img src="fig/episode1/jets101_4.svg" alt="" style="width:50%" class="figure"><center>
-<figcaption>
-A more visual way of think about the recluster algorithm.
-</figcaption>
-</center>
-</figure><div id="how-the-different-jet-algorithms-look-like-in-our-events" class="callout">
-<div class="callout-square">
-<i class="callout-icon" data-feather="bell"></i>
-</div>
-<span class="callout-header">Callout</span>
-<div id="how-the-different-jet-algorithms-look-like-in-our-events" class="callout-inner">
-<h3 class="callout-title">How the different jet algorithms look like in
-our events?</h3>
-<div class="callout-content">
-<p><img src="fig/episode1/JHEP04_2008_063.jpg" alt="" style="width: 600px;" class="figure">
-Comparison of jet areas for four different jet algorithms, from “The
-anti-kt Clustering Algorithm” by Cacciari, Salam, and Soyez [JHEP04, 063
-(2008), arXiv:0802.1189].</p>
-</div>
-</div>
-</div>
-<p>Some excellent references about jet algorithms can be found here:</p>
+</section><section><h2 class="section-heading" id="detector-geometry-kinematic-cuts">2. Detector Geometry &amp; Kinematic Cuts<a class="anchor" aria-label="anchor" href="#detector-geometry-kinematic-cuts"></a>
+</h2>
+<hr class="half-width">
+<p>Why do CMS analyses almost always select jets with <span class="math inline">\(p_{\mathrm{T}} &gt; 25\text{–}30\)</span> GeV and
+either <span class="math inline">\(|\eta| &lt; 2.4\)</span> or <span class="math inline">\(|\eta| &lt; 4.7\)</span>?</p>
 <ul>
 <li>
-<a href="https://arxiv.org/abs/0906.1833" class="external-link">Toward Jetography</a> by
-Gavin Salam.</li>
+<strong><span class="math inline">\(|\eta| &lt;
+2.4\text{–}2.5\)</span> (Tracker coverage)</strong>: Charged tracks are
+reconstructed here, so Particle Flow has excellent momentum resolution
+and b-tagging works. Beyond <span class="math inline">\(|\eta| \approx
+2.5\)</span>, charged hadron fraction (<code>chHEF</code>) drops to
+zero!</li>
 <li>
-<a href="https://arxiv.org/abs/0712.2447" class="external-link">Jets in Hadron-Hadron
-Collisions</a> by Ellis, Huston, Hatakeyama, Loch, and Toennesmann</li>
+<strong><span class="math inline">\(2.5 &lt; |\eta| &lt;
+3.0\)</span> (EE/HE “horn” region)</strong>: Transition between
+tracker/ECAL endcap and forward calorimeter—historically prone to higher
+noise and pileup jets in Run 3.</li>
 <li>
-<a href="https://arxiv.org/abs/0802.1188" class="external-link">The Catchment Area of
-Jets</a> by Cacciari, Salam, and Soyez.</li>
-<li>
-<a href="https://arxiv.org/abs/0802.1189" class="external-link">The anti-kt Clustering
-Algorithm</a> by Cacciari, Salam, and Soyez.</li>
+<strong><span class="math inline">\(3.0 &lt; |\eta| &lt;
+4.7\)</span> (Forward HF calorimeter)</strong>: Used for VBF and
+forward-jet analyses, with coarser resolution and no tracking.</li>
 </ul>
-<div id="fastjet" class="callout keypoints">
-<div class="callout-square">
-<i class="callout-icon" data-feather="key"></i>
-</div>
-<h2 class="callout-header">Key Points</h2>
-<div id="fastjet" class="callout-inner">
-<h3 class="callout-title">Fastjet</h3>
-<div class="callout-content">
-<p>The package used to implement the clustering algorithms in modern
-colliders is called <strong>Fastjet</strong>. This package is used
-ubiquously in all reconstruction of jets, even though is sometimes
-hidden in our reconstruction code. If you want to know more about
-Fastjet we encourange you to check their website <a href="https://fastjet.fr/" class="external-link">fastjet.fr</a> in your free time.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="jet-types-at-the-lhc">Jet types at the LHC<a class="anchor" aria-label="anchor" href="#jet-types-at-the-lhc"></a>
-</h3>
-<p>Jets are reconstructed physics objects representing the hadronization
-and fragmentation of quarks and gluons. CMS primarily uses anti-<span class="math inline">\(k_{\mathrm{T}}\)</span> jets with a cone-size of
-<span class="math inline">\(R=0.4\)</span> to reconstruct this jet type.
-We have algorithms that distinguish heavy-flavour (b or c) quarks (which
-are in the domain of the BTV POG), quark- vs gluon-originated jets, and
-jets from the main <span class="math inline">\(pp\)</span> collision
-versus jets formed primarily from pileup particles.</p>
-<p>However, quarks and gluons are only part of the story! At the LHC,
-the typical collision energy is much greater than the mass scale of the
-known SM particles, and hence, even heavier particles like top quarks,
-W/Z/Higgs bosons, and heavy beyond-the-Standard-Model particles can be
-produced with large Lorentz boosts. When these particles decay to quarks
-and gluons, their decay products are collimated and overlap in the
-detector, making them difficult to reconstruct as individual AK4
-jets.</p>
-<p>Therefore, LHC analyses use jet algorithms with a large radius
-parameter to reconstruct these objects, called “large radius” or “fat”
-jets. CMS uses anti-<span class="math inline">\(k_{\mathrm{T}}\)</span>
-jets with <span class="math inline">\(R=0.8\)</span> (AK8) as the
-standard large-radius jet, while ATLAS uses AK10.</p>
-<p>You can also read these excellent overviews of jet substructure
-techniques:</p>
-<ul>
-<li>
-<a href="https://arxiv.org/abs/1012.5412" class="external-link">Boosted objects: a probe
-of beyond the Standard Model physics</a> by Abdesselam et al.</li>
-<li>
-<a href="https://arxiv.org/abs/1901.10342" class="external-link">Looking inside jets: an
-introduction to jet substructure and boosted-object phenomenology</a> by
-Marzani, Soyez, and Spannowsky.</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="exercise-1-1">Exercise 1.1<a class="anchor" aria-label="anchor" href="#exercise-1-1"></a>
-</h3>
-<div id="open-a-notebook" class="callout checklist">
+<div id="switch-to-notebook-exercise-1.1-detector-geometry-jet-composition" class="callout checklist">
 <div class="callout-square">
 <i class="callout-icon" data-feather="check-square"></i>
 </div>
 <span class="callout-header">Checklist</span>
-<div id="open-a-notebook" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
+<div id="switch-to-notebook-exercise-1.1-detector-geometry-jet-composition" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 1.1: Detector
+Geometry &amp; Jet Composition</h3>
 <div class="callout-content">
-<p>Several ways exist to determine the “area” of the jet over which the
-input constituents lay. This is very important in correcting pileup, as
-we will see, because some algorithms tend to “consume” more constituents
-than others and hence are more susceptible to pileup. Furthermore, the
-amount of energy inside a jet due to pileup is proportional to the area,
-so it is essential to know the jet area to correct this effect.</p>
-<p>In the first exercise we will compare jet areas for different types
-of jets.</p>
-<p>For this part, open the notebook called <code>Jets_101.ipynb</code>
-(if it is not opened) and run Exercise 1.1</p>
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jets_101.ipynb</code>
+</li>
+<li>
+<strong>Section</strong>: Run the setup cells and <strong>Exercise
+1.1: Detector Geometry &amp; Jet Constituent Composition</strong> (using
+the Run 3 semileptonic <span class="math inline">\(t\bar{t}\)</span>
+sample).</li>
+<li>
+<strong>What to inspect</strong>: Look at the 2D <span class="math inline">\((\eta, \phi)\)</span> map and the mean energy
+fractions (<code>chHEF</code>, <code>neHEF</code>, <code>neEmEF</code>,
+<code>chEmEF</code>) as a function of <strong>both <span class="math inline">\(|\eta|\)</span> and jet <span class="math inline">\(p_{\mathrm{T}}\)</span></strong>.</li>
+<li>
+<strong>When done</strong>: Return here to answer <strong>Discussion
+1.1</strong>.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -592,22 +649,109 @@ of jets.</p>
 <div id="discussion-1.1" class="callout-inner">
 <h3 class="callout-title">Discussion 1.1</h3>
 <div class="callout-content">
-<p>Before you run the exercise 1.1, what type of distribution do you
-expect for the areas of the AK4 and AK8 jets?</p>
+<p>Look at the constituent energy fractions versus <span class="math inline">\(|\eta|\)</span> and <span class="math inline">\(p_{\mathrm{T}}\)</span> from Exercise 1.1:</p>
+<ol style="list-style-type: decimal">
+<li>What happens to <code>chHEF</code> around <span class="math inline">\(|\eta| \approx 2.5\)</span>, and why?</li>
+<li>Why does <code>neHEF</code> + <code>neEmEF</code> jump to ~100% in
+the forward region?</li>
+<li>Do the relative fractions (<code>chHEF</code> ~65%,
+<code>neEmEF</code> ~25%, <code>neHEF</code> ~10%) stay roughly constant
+across <span class="math inline">\(p_{\mathrm{T}}\)</span> in the
+tracker acceptance, or do they shift?</li>
+</ol>
 </div>
 </div>
 </div>
-<div id="question-1.1" class="callout challenge">
+<hr></section><section><h2 class="section-heading" id="mandatory-run-3-jet-selections">3. Mandatory Run 3 Jet Selections<a class="anchor" aria-label="anchor" href="#mandatory-run-3-jet-selections"></a>
+</h2>
+<hr class="half-width">
+<p>Before using <code>events.Jet</code> in any physics measurement or
+search, <strong>every Run 3 CMS analysis must apply three
+selections</strong>:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Jet ID (<code>jetid.json.gz</code>)</strong>: Removes fake
+jets caused by calorimeter noise or electronics glitches, using
+requirements on energy fractions and constituent multiplicities.
+<ul>
+<li>
+<em>Important Run 3 NanoAODv15 change</em>: The old
+<code>Jet_jetId</code> branch was removed in NanoAODv15; Jet ID is now
+evaluated with <code>correctionlib</code> using
+<code>AK4PUPPI_Tight</code> (or
+<code>AK4PUPPI_TightLeptonVeto</code>).</li>
+</ul>
+</li>
+<li>
+<strong>Jet Veto Maps (<code>jetvetomaps.json.gz</code>)</strong>:
+Masks known dead or hot <span class="math inline">\((\eta,
+\phi)\)</span> regions of the detector in Run 3 (e.g., HCAL/ECAL/BPix
+dead zones). Depending on your analysis, you either <strong>veto
+jets</strong> falling in a masked zone or <strong>veto the entire
+event</strong> if any high-<span class="math inline">\(p_{\mathrm{T}}\)</span> jet falls in one
+(recommended for MET-sensitive analyses).</li>
+<li>
+<strong>Jet–Lepton Overlap Removal (<span class="math inline">\(\Delta R\)</span> Cross-Cleaning)</strong>:
+Because Particle Flow clusters <em>all</em> PF candidates—including
+electrons, muons, and photons—your isolated prompt leptons also show up
+inside <code>events.Jet</code>! You must remove jets overlapping your
+selected analysis leptons (typically <span class="math inline">\(\Delta
+R(\text{jet}, \ell) &lt; 0.4\)</span>). <code>TightLepVeto</code> Jet ID
+is <strong>not</strong> a substitute for explicit lepton
+cross-cleaning.</li>
+</ol>
+<div id="switch-to-notebook-exercise-1.2-mandatory-run-3-jet-selections" class="callout checklist">
+<div class="callout-square">
+<i class="callout-icon" data-feather="check-square"></i>
+</div>
+<span class="callout-header">Checklist</span>
+<div id="switch-to-notebook-exercise-1.2-mandatory-run-3-jet-selections" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 1.2: Mandatory
+Run 3 Jet Selections</h3>
+<div class="callout-content">
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jets_101.ipynb</code>
+</li>
+<li>
+<strong>Section</strong>: Run <strong>Exercise 1.2: Mandatory Run 3
+Selections (Jet ID, Jet Veto Maps &amp; Lepton Overlap
+Removal)</strong>.</li>
+<li>
+<strong>What to inspect</strong>: Compare the jet multiplicity and
+<span class="math inline">\(p_{\mathrm{T}}\)</span> spectrum before and
+after Jet ID, Jet Veto Maps, and <span class="math inline">\(\Delta
+R(\text{jet}, \ell) &gt; 0.4\)</span> cleaning, and check the
+<code>chEmEF</code> / <code>muEF</code> of jets removed by lepton
+cleaning.</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Challenge
+1.1</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="challenge-1.1" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
 <span class="callout-header">Challenge</span>
-<div id="question-1.1" class="callout-inner">
-<h3 class="callout-title">Question 1.1</h3>
+<div id="challenge-1.1" class="callout-inner">
+<h3 class="callout-title">Challenge 1.1</h3>
 <div class="callout-content">
-<p>After exercise 1.1: Try modifying the plotting cell to add vertical
-lines at area values corresponding to <span class="math inline">\(\pi
-R^2\)</span>. Do the histogram peaks line up with these values?</p>
+<p>In Exercise 1.2, you compared <code>AK4PUPPI_TightLeptonVeto</code>
+(without overlap removal), <code>AK4PUPPI_Tight</code> + <span class="math inline">\(\Delta R(\text{jet}, \ell) &gt; 0.4\)</span>, and
+jet-level vs. event-level Jet Veto Maps:</p>
+<ol style="list-style-type: decimal">
+<li>Did <code>TightLeptonVeto</code> remove all prompt electrons and
+muons from <code>events.Jet</code>? Why did the removed jets have very
+high <code>chEmEF</code> or <code>muEF</code>?</li>
+<li>What is the difference in event/jet yield between vetoing only the
+jets inside the Jet Veto Map versus vetoing the entire event?</li>
+<li>What would happen to your <span class="math inline">\(t\bar{t}\)</span> jet multiplicity if you relied
+on <code>TightLeptonVeto</code> without explicit <span class="math inline">\(\Delta R\)</span> overlap removal?</li>
+</ol>
 </div>
 </div>
 </div>
@@ -620,259 +764,82 @@ R^2\)</span>. Do the histogram peaks line up with these values?</p>
 </button>
 <div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
-<p>Add these lines in the plotting cell:</p>
-<pre><code><span><span class="fu">plt.axvline</span><span class="op">(</span>x<span class="op">=</span><span class="va">np.pi</span><span class="op">*</span><span class="op">(</span><span class="fl">0.4</span><span class="op">*</span><span class="fl">0.4</span><span class="op">)</span>, color<span class="op">=</span><span class="st">'b'</span>, linestyle<span class="op">=</span><span class="st">'--'</span><span class="op">)</span></span>
-<span><span class="fu">plt.axvline</span><span class="op">(</span>x<span class="op">=</span><span class="va">np.pi</span><span class="op">*</span><span class="op">(</span><span class="fl">0.8</span><span class="op">*</span><span class="fl">0.8</span><span class="op">)</span>, color<span class="op">=</span><span class="st">'r'</span>, linestyle<span class="op">=</span><span class="st">'--'</span><span class="op">)</span></span></code></pre>
+<ol style="list-style-type: decimal">
+<li>No—isolated prompt electrons and muons still leak into
+<code>events.Jet</code> even with <code>TightLeptonVeto</code>, because
+<code>TightLeptonVeto</code> only checks per-jet energy fraction
+thresholds. Those extra “jets” are the prompt electron
+(<code>chEmEF</code>) or prompt muon (<code>muEF</code>) clustered as a
+single-particle PF jet.</li>
+<li>Vetoing only individual jets keeps the event (potentially leaving an
+unbalanced event if a leading jet hit a masked region), whereas vetoing
+the event drops the whole event (~a few percent of events).</li>
+<li>You would have extra fake jets in semileptonic <span class="math inline">\(t\bar{t}\)</span> events, biasing jet
+multiplicity, <span class="math inline">\(H_{\mathrm{T}}\)</span>, and
+invariant-mass distributions.</li>
+</ol>
 </div>
 </div>
 </div>
 </div>
-</div>
-</section><section><h2 class="section-heading" id="jet-inputs-and-the-cms-jet-nomenclature">Jet Inputs and the CMS jet nomenclature<a class="anchor" aria-label="anchor" href="#jet-inputs-and-the-cms-jet-nomenclature"></a>
+<hr></section><section><h2 class="section-heading" id="connecting-to-truth-flavor-and-calibration-rawfactor">4. Connecting to Truth, Flavor, and Calibration
+(<code>rawFactor</code>)<a class="anchor" aria-label="anchor" href="#connecting-to-truth-flavor-and-calibration-rawfactor"></a>
 </h2>
 <hr class="half-width">
-<p>The jet algorithms take as input a set of 4-vectors. At CMS, the most
-popular jet type is the “Particle Flow Jet,” which attempts to use the
-entire detector at once and derive single four vectors representing
-specific particles. For this reason, it is very comparable (ideally) to
-clustering generator-level four-vectors.</p>
-<div class="section level3">
-<h3 id="monte-carlo-generator-level-jets-genjets">Monte Carlo Generator-level Jets (GenJets)<a class="anchor" aria-label="anchor" href="#monte-carlo-generator-level-jets-genjets"></a>
-</h3>
-<p>GenJets are pure Monte Carlo simulated jets. They are helpful for
-analysis with MC samples. GenJets are formed by clustering the
-four-momenta of Monte Carlo truth particles. This may include
-“invisible” particles (muons, neutrinos, WIMPs, etc.).</p>
-<p>As no detector effects are involved, the jet response (or jet energy
-scale) is 1, and the jet resolution is perfect, by definition.</p>
-<p>GenJets include information about the 4-vectors of constituent
-particles, the energy’s hadronic and electromagnetic components,
-etc.</p>
-</div>
-<div class="section level3">
-<h3 id="calorimeter-jets-calojets">Calorimeter Jets (CaloJets)<a class="anchor" aria-label="anchor" href="#calorimeter-jets-calojets"></a>
-</h3>
-<p>CaloJets are formed from energy deposits in the calorimeters
-(hadronic and electromagnetic), with no tracking information considered.
-In the barrel region, a calorimeter tower consists of a single HCAL cell
-and the associated 5x5 array of ECAL crystals (the HCAL-ECAL association
-is similar but more complicated in the endcap region). The four-momentum
-of a tower is assigned from the energy of the tower, assuming zero mass,
-with the direction corresponding to the tower position from the
-interaction point.</p>
-<p>In CMS, CaloJets are used less often than PFJets. Their use includes
-performance studies to disentangle tracker and calorimeter effects and
-trigger-level analyses where the tracker is neglected to reduce the
-event processing time. ATLAS makes much more use of CaloJets, as their
-version of particle flow is less mature than CMS’s.</p>
-</div>
-<div class="section level3">
-<h3 id="particle-flow-jets-pfjets">Particle Flow Jets (PFJets)<a class="anchor" aria-label="anchor" href="#particle-flow-jets-pfjets"></a>
-</h3>
-<p>Particle Flow candidates (PFCandidates) combine information from
-various detectors to estimate particle properties based on their
-assigned identities (photon, electron, muon, charged hadron, neutral
-hadron). PFJets are created by clustering PFCandidates into jets and
-contain information about contributions of every particle class:
-Electromagnetic/hadronic, Charged/neutral, etc. The jet response is
-high. The jet pT resolution is good, starting at 15–20% at low pT and
-asymptotically reaching 5% at high pT.</p>
-<p>In CMS we recluster two types of PFJets: * CHS jets = “Charge Hadron
-Subtracted” jets = remove charged PF particles associated to non-primary
-vertices (remove charged pileup). These are the <strong>default in Run
-2</strong>. * PUPPI jets = PF constituents have been weighted/removed by
-an algorithm (PUPPI) which is designed to remove pileup contamination
-(more info in PU section). These are the <strong>default in Run
-3</strong>.</p>
-<figure><img src="fig/episode1/jets101_5.svg" alt="" style="width:50%" class="figure mx-auto d-block"></figure><div id="full-jet-and-met-reconstruction-in-cms" class="callout">
-<div class="callout-square">
-<i class="callout-icon" data-feather="bell"></i>
-</div>
-<span class="callout-header">Callout</span>
-<div id="full-jet-and-met-reconstruction-in-cms" class="callout-inner">
-<h3 class="callout-title">Full jet and MET reconstruction in CMS</h3>
-<div class="callout-content">
-<figure><img src="fig/episode1/jets101_6.svg" alt="" class="figure mx-auto d-block"></figure>
-</div>
-</div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="exercise-1-2">Exercise 1.2<a class="anchor" aria-label="anchor" href="#exercise-1-2"></a>
-</h3>
-<div id="open-a-notebook-1" class="callout checklist">
+<p>Three final concepts bridge Episode 1 to real analyses and Episode
+2:</p>
+<ul>
+<li>
+<strong><code>GenJet</code> vs. <code>Jet</code>
+(<code>PFJet</code>)</strong>: Remember that <code>GenJet</code>
+clusters generator truth particles (no detector), whereas
+<code>Jet</code> clusters detector-level PF candidates. In addition,
+NanoAOD <code>events.Jet.pt</code> <strong>already has production-time
+Jet Energy Corrections (JECs) applied</strong> to bring the average
+PFJet response to 1. Any remaining event-by-event difference between
+<code>Jet.pt</code> and <code>GenJet.pt</code> comes from finite
+detector resolution, acceptance, and different inputs—<em>not</em>
+missing JECs. NanoAOD stores <code>Jet.rawFactor</code> so you can undo
+the production JECs (<code>pt_raw = pt * (1 - rawFactor)</code>) and
+re-apply the latest recommended JECs in <strong>Episode 2</strong>.</li>
+<li>
+<strong>Jet Flavor &amp; b-Tagging</strong>: b-jets are
+<strong>not</strong> a separate collection—they are simply
+<code>events.Jet</code> with a high heavy-flavor tagger score (in Run 3
+NanoAODv15, <code>btagUParTAK4B</code> or <code>btagPNetB</code>). In
+MC, <code>Jet.hadronFlavour</code> tells you the true flavor
+(<code>5</code> = b-jet, <code>4</code> = c-jet, <code>0</code> =
+light/gluon jet).</li>
+</ul>
+<div id="switch-to-notebook-exercise-1.3-truth-matching-flavor-b-tagging" class="callout checklist">
 <div class="callout-square">
 <i class="callout-icon" data-feather="check-square"></i>
 </div>
 <span class="callout-header">Checklist</span>
-<div id="open-a-notebook-1" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
+<div id="switch-to-notebook-exercise-1.3-truth-matching-flavor-b-tagging" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 1.3: Truth
+Matching, Flavor &amp; b-Tagging</h3>
 <div class="callout-content">
-<p>For this part, open the notebook called <code>Jets_101.ipynb</code>
-(if it is not opened) and run Exercise 1.2</p>
-</div>
-</div>
-</div>
-<div id="question-1.2" class="callout challenge">
-<div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
-</div>
-<span class="callout-header">Challenge</span>
-<div id="question-1.2" class="callout-inner">
-<h3 class="callout-title">Question 1.2</h3>
-<div class="callout-content">
-<p>After running the notebook’s Exercise 1.2: As you can see, the
-agreement between Calo, Gen, and Pfjet could be better! Can you guess
-why?</p>
-</div>
-</div>
-</div>
-<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
-<div class="accordion-item">
-<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
-  <h4 class="accordion-header" id="headingSolution2">
-  Solution 1.2
-  </h4>
-</button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
-<div class="accordion-body">
-<p>We need to apply the jet energy corrections (JEC) described in the
-next exercise. But before doing that, we’ll review the jet clustering
-algorithms used in CMS.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="jet-types-and-algorithms-in-cms">Jet types and algorithms in CMS<a class="anchor" aria-label="anchor" href="#jet-types-and-algorithms-in-cms"></a>
-</h3>
-<p>The standard jet algorithms are all implemented in the CMS
-reconstruction software, <a href="https://github.com/cms-sw/cmssw" class="external-link">CMSSW</a>. However, a few
-algorithms with specific parameters (namely AK4, AK8, and CA15) have
-become standard tools in CMS; these jet types are extensively studied by
-the JetMET POG, and are highly recommended. These algorithms are
-included in the centrally produced CMS samples, at the AOD, miniAOD, and
-nanoAOD data tiers (note that miniAOD and nanoAOD are most commonly used
-for analysis, while AOD is much less common these days, and is not
-widely available on the grid). Other algorithms can be implemented and
-tested using the <a href="https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetToolbox" class="external-link">CMS
-JetToolbox</a>.</p>
-<p>In this part of the tutorial, you will learn how to access the jet
-collection included in the CMS datasets, compare the different jet
-types, and create your own collections.</p>
-<div class="section level4">
-<h4 id="aod">AOD<a class="anchor" aria-label="anchor" href="#aod"></a>
-</h4>
-<p><a href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideDataFormatRecoJets" class="external-link">This
-twiki</a> summarizes the respective labels by which each jet collection
-can be retrieved from the event record for general AOD files. This
-format is currently used for specialized studies, but you can use the
-other formats for most analyses.</p>
-</div>
-<div class="section level4">
-<h4 id="miniaod">MiniAOD<a class="anchor" aria-label="anchor" href="#miniaod"></a>
-</h4>
-<p>Three main jet collections are stored in the MiniAOD format, as
-described in the <a href="https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookMiniAOD2017#Jets" class="external-link">MiniAOD
-Jets WorkBook</a>. * <strong>slimmedJets</strong>: are AK4
-energy-corrected jets using charged hadron subtraction (CHS) as the
-pileup removal algorithm. Jets are selected with <span class="math inline">\(p_T &gt;10\)</span> GeV (typically analysis cut
-will be at least pT&gt;20). This is the default jet collection for CMS
-analyses for Run II. In this collection, you can find the following jet
-algorithms, as well as other jet-related quantities: * b-tagging *
-Pileup jet ID * Quark/gluon likelihood info embedded. *
-<strong>slimmedJetsPUPPI</strong>: are AK4 energy-corrected jets using
-the PUPPI algorithm for pileup removal. This is the default collection
-for Run 3 analyses. * <strong>slimmedJetsAK8</strong>: AK8
-energy-corrected jets using the PUPPI algorithm for pileup removal. Jets
-are selected with <span class="math inline">\(p_{\mathrm{T}} &gt;
-170\)</span> GeV with all information, including PF candidate links
-(typically analysis cut will be at least <span class="math inline">\(p_{\mathrm{T}} &gt; 200\)</span> GeV). In this
-collection, you can find: * Softdrop mass * <span class="math inline">\(N\)</span>-subjettiness and energy correlation
-variables * Access to softdrop subjets with <span class="math inline">\(p_{\mathrm{T}} &gt; 30\)</span> GeV (minimal
-information for leading subjets)</p>
-</div>
-<div class="section level4">
-<h4 id="nanoaod">NanoAOD<a class="anchor" aria-label="anchor" href="#nanoaod"></a>
-</h4>
-<p>NanoAOD is a “flat tree” format, meaning you can access the
-information directly with simple ROOT or Python columnar tools
-(<code>uproot</code>, <code>awkward</code>, <code>coffea</code>). This
-format is recommended for analyses in CMS, unless you need variables not
-stored in NanoAOD. <em>This tutorial uses Run 3 NanoAODv15 files on the
-FNAL Elastic Analysis Facility (EAF).</em></p>
-<p>In Run 2 NanoAOD, AK4 jets (<code>Jet</code>) used CHS
-(<code>ak4PFJetsCHS</code>) and AK8 jets (<code>FatJet</code>) used
-PUPPI. <strong>In Run 3 NanoAOD, both <code>Jet</code> (AK4) and
-<code>FatJet</code> (AK8) use PUPPI</strong>:</p>
 <ul>
 <li>
-<code>Jet</code> = <code>ak4PFJetsPUPPI</code> (<span class="math inline">\(p_{\mathrm{T}} &gt; 15\)</span> GeV)
-<ul>
-<li>Stores 4-momentum, JEC <code>rawFactor</code>, Jet ID, b-tagging
-scores, and constituent energy fractions</li>
-</ul>
+<strong>Notebook</strong>:
+<code>notebooks/Jets_101.ipynb</code>
 </li>
 <li>
-<code>FatJet</code> = <code>ak8PFJetsPUPPI</code>
-<ul>
-<li>Stores SoftDrop mass, <span class="math inline">\(N\)</span>-subjettiness (<span class="math inline">\(\tau_1, \tau_2, \tau_3\)</span>), and boosted
-object taggers (ParticleNet / UParT)</li>
+<strong>Section</strong>: Run <strong>Exercise 1.3: GenJet,
+<code>rawFactor</code>, and Jet Flavor (<code>hadronFlavour</code> &amp;
+<code>btagUParTAK4B</code>)</strong>.</li>
+<li>
+<strong>What to inspect</strong>: Compare <code>Jet.pt</code>,
+<code>pt_raw</code>, and <code>GenJet.pt</code>, and look at how
+<code>btagUParTAK4B</code> separates true b-jets
+(<code>hadronFlavour == 5</code>) from light jets
+(<code>hadronFlavour == 0</code>).</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Discussion
+1.2</strong>, then continue to <strong>Episode 2 (Jet Energy Corrections
+&amp; Resolution)</strong>.</li>
 </ul>
-</li>
-</ul>
-<p>It is also possible to customize NanoAOD (e.g., JME/BTV custom
-NanoAOD) to include additional jet collections or PF candidates for
-specialized studies and ML training.</p>
-<div id="note" class="callout">
-<div class="callout-square">
-<i class="callout-icon" data-feather="bell"></i>
-</div>
-<span class="callout-header">Callout</span>
-<div id="note" class="callout-inner">
-<h3 class="callout-title">Note</h3>
-<div class="callout-content">
-<p>There are several modern tools to analyze NanoAOD, including <a href="https://root.cern/doc/master/classROOT_1_1RDataFrame.html" class="external-link">RDataFrame</a>
-and <a href="https://github.com/CoffeaTeam/coffea" class="external-link">Coffea</a>. In this
-tutorial, we use <strong>Coffea</strong>, <strong>Awkward
-Array</strong>, <strong>hist</strong>, and <strong>mplhep</strong>
-inside JupyterLab on the <strong>FNAL Elastic Analysis Facility
-(EAF)</strong>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="jet-properties">Jet properties<a class="anchor" aria-label="anchor" href="#jet-properties"></a>
-</h3>
-<p>A short list of jet properties that we can find in nanoAOD are: * Jet
-4-vector = sum of all constituent particle 4-vectors: energy, pT, η, Φ *
-Jet mass * Jet constituent multiplicities (PF) ex. charged multiplicity
-* Jet constituent fractions, ex. charged hadron energy fraction * Jet
-area = area in η-Φ plane in which an infinitely soft particle will be
-clustered with the jet * Jet tagging information * and many more</p>
-</div>
-<div class="section level3">
-<h3 id="exercise-1-3">Exercise 1.3<a class="anchor" aria-label="anchor" href="#exercise-1-3"></a>
-</h3>
-<div id="open-a-notebook-2" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-2" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>This preliminary exercise will illustrate some of the basic
-properties of jets, like the four-momentum quantities: pt, eta, phi, and
-mass. We will use NanoAOD files currently widely used within CMS (see
-the <a href="https://gitlab.cern.ch/cms-nanoAOD/nanoaod-doc/-/wikis/home" class="external-link">CMS
-NanoAOD documentation</a>). At the end of the notebook, you will be able
-to see all the quantities stored in the <code>Jet</code> collection.</p>
-<p>For this part, open the notebook called <code>Jets_101.ipynb</code>
-and run Exercise 1.3</p>
 </div>
 </div>
 </div>
@@ -884,21 +851,45 @@ and run Exercise 1.3</p>
 <div id="discussion-1.2" class="callout-inner">
 <h3 class="callout-title">Discussion 1.2</h3>
 <div class="callout-content">
-<p>Have you seen these jet quantities before? Were you expecting
-something different?</p>
+<ol style="list-style-type: decimal">
+<li>Look closely at <code>pt_raw</code> in the Exercise 1.3 plot:
+<strong>something looks wrong!</strong> Does a ~10% JEC mean a 50 GeV
+jet had a raw <span class="math inline">\(p_{\mathrm{T}}\)</span> of ~5
+GeV? Look up the NanoAOD definition of <code>rawFactor</code> (in
+Section 4 above) and fix the <code>pt_raw</code> formula in Exercise
+1.3.</li>
+<li>Once fixed, why is <code>pt_raw</code> still slightly lower than
+<code>Jet.pt</code> and <code>GenJet.pt</code>?</li>
+<li>If you want to select b-jets in a Run 3 analysis, which branch do
+you cut on, and how do you know whether a simulated jet is truly a
+b-jet?</li>
+</ol>
 </div>
 </div>
 </div>
-<div id="discussion-1.3" class="callout discussion">
+<div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
-<i class="callout-icon" data-feather="message-circle"></i>
+<i class="callout-icon" data-feather="key"></i>
 </div>
-<span class="callout-header">Discussion</span>
-<div id="discussion-1.3" class="callout-inner">
-<h3 class="callout-title">Discussion 1.3</h3>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
 <div class="callout-content">
-<p>Did you plot other jet quantities stored in nanoAOD? Do you
-understand the meaning of them?</p>
+<ul>
+<li>Run 3 NanoAOD stores AK4 (<code>Jet</code>) and AK8
+(<code>FatJet</code>) <strong>PUPPI</strong> jets; <code>Jet.pt</code>
+already includes production-time JECs (undoable via
+<code>rawFactor</code>).</li>
+<li>CMS detector geometry directly governs jet behavior: charged hadron
+fraction drops to zero at the tracker boundary (<span class="math inline">\(|\eta| \approx 2.5\)</span>).</li>
+<li>Every Run 3 analysis must apply <strong>Jet ID</strong>
+(<code>jetid.json.gz</code>), <strong>Jet Veto Maps</strong>
+(<code>jetvetomaps.json.gz</code>), and <strong>jet–lepton overlap
+removal</strong> (<span class="math inline">\(\Delta R &gt;
+0.4\)</span>).</li>
+<li>b-jets are selected from <code>events.Jet</code> using flavor
+taggers (<code>btagUParTAK4B</code>) rather than a separate
+collection.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -906,10 +897,9 @@ understand the meaning of them?</p>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
-</div>
-</section></section><section id="aio-02-jec-jer"><p>Content from <a href="02-jec-jer.html">Jet energy corrections and resolution</a></p>
+</section></section><section id="aio-02-jec-jer"><p>Content from <a href="02-jec-jer.html">Jet Energy Corrections and Resolution</a></p>
 <hr>
-<p>Last updated on 2026-12-16 |
+<p>Last updated on 2026-12-17 |
 
         <a href="https://github.com/FNALLPC/Jets-CMSDAS/edit/main/episodes/02-jec-jer.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -923,8 +913,11 @@ any links that you are not going to use.
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>What are jet energy correction?</li>
-<li>What is jet energy resolution?</li>
+<li>Why do reconstructed jets need Jet Energy Corrections (JECs), and
+how does Run 3 PUPPI calibration differ from Run 2?</li>
+<li>Which calibrations apply to Data vs. Simulation (MC)?</li>
+<li>What is Jet Energy Resolution (JER), and how are JEC/JER
+uncertainties propagated in an analysis?</li>
 </ul>
 </div>
 </div>
@@ -934,76 +927,157 @@ any links that you are not going to use.
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Learn about how we calibrate jets in CMS.</li>
-<li>Learn about the resolution of the jets and its effect.</li>
+<li>Understand the Run 3 PUPPI JEC chain and the difference between Data
+and MC calibrations.</li>
+<li>Undo production-time JECs (<code>rawFactor</code>) and apply the
+latest JECs, uncertainties, and JER smearing via
+<code>correctionlib</code>.</li>
+<li>Understand why multi-era analyses use regrouped JEC uncertainty
+sources instead of a single <code>Total</code> source.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="jet-energy-corrections">Jet Energy Corrections<a class="anchor" aria-label="anchor" href="#jet-energy-corrections"></a>
+<section><h2 class="section-heading" id="jet-energy-corrections-run-3-puppi">1. Jet Energy Corrections (Run 3 PUPPI)<a class="anchor" aria-label="anchor" href="#jet-energy-corrections-run-3-puppi"></a>
 </h2>
 <hr class="half-width">
-<p><img src="fig/episode3/jet_gen_pf.png" alt="" style="width:50%" class="figure"><img src="fig/episode3/jet_jes_jer.png" alt="" style="width:30%" class="figure"></p>
-<p>Let’s define the jet pt response <span class="math inline">\(R\)</span> as the ratio between the
-<em>measured</em> and the <em>true</em> pt of a jet from simulation. We
-expect the average response to differ from unity due to various reasons:
-- pileup adding energy - non-linear calorimeter response - tracking
-inefficiency - inefficiencies in particle flow reconstruction:
-misidentification, hadron calibration</p>
-<p><strong>Jet energy corrections (JEC)</strong> corrects reconstructed
-jets (on average) back to particle level. This is done against many
-useful metrics, like <span class="math inline">\(p_T^{gen}\)</span>,
-<span class="math inline">\(\eta\)</span>, area, pileup. CMS uses a
-<em>factorized approach to JECs</em>:</p>
-<figure><img src="fig/episode3/Run2-JERC.png" alt="" style="width:80%" class="figure mx-auto d-block"></figure><ul>
-<li>
-<strong>Pileup corrections</strong>: to correct for offset energy
-(noPU vs. PU jet matching). This is usually called L1FastJet.</li>
-<li>
-<strong>MC-truth corrections</strong>: Correction to particle level
-jet vs. 𝑝𝑇 and η from simulation. Historically called as L2Relative and
-L3Absolute, or L2L3 together.</li>
-<li>
-<strong>L2L3Residuals</strong>: Only for data: Small residual
-corrections (Pileup/relative and absolute) to correct for differences
-between data and simulation.</li>
+<figure><img src="fig/episode3/jes_jer_concept.svg" alt="Jet Energy Scale (JES) mean shift vs Jet Energy Resolution (JER) width" style="width:95%" class="figure"><center>
+<figcaption>
+Jet Energy Scale (JES) shifts the average response back to 1.0 via JECs,
+while Jet Energy Resolution (JER) smearing widens MC to match collision
+data.
+</figcaption>
+</center>
+</figure><p>Let’s define the jet <span class="math inline">\(p_{\mathrm{T}}\)</span> response <span class="math inline">\(R\)</span> as the ratio between the
+<em>measured</em> (<span class="math inline">\(p_{\mathrm{T}}^{\mathrm{reco}}\)</span>) and
+<em>true</em> (<span class="math inline">\(p_{\mathrm{T}}^{\mathrm{gen}}\)</span>) transverse
+momentum of a jet in simulation. On average, <span class="math inline">\(R \neq 1\)</span> due to:</p>
+<ul>
+<li>Non-linear calorimeter response (especially for hadrons at low <span class="math inline">\(p_{\mathrm{T}}\)</span>)</li>
+<li>Tracking inefficiency and dead detector material</li>
+<li>Particle Flow reconstruction thresholds and misidentification</li>
+<li>Residual pileup energy</li>
 </ul>
-<figure><img src="fig/episode3/l1l2_jecs.svg" alt="" style="width:70%" class="figure mx-auto d-block"></figure><div class="section level3">
-<h3 id="jet-energy-scale-determination-in-data">Jet energy scale determination in data<a class="anchor" aria-label="anchor" href="#jet-energy-scale-determination-in-data"></a>
+<p><strong>Jet Energy Corrections (JECs)</strong> restore the
+reconstructed jet momentum (on average) back to the particle level
+(<code>GenJet</code>). In <strong>Run 3</strong>, CMS uses
+<strong>PUPPI</strong> jets as the primary collection, which suppress
+pileup at the constituent level and therefore <strong>do not need a
+separate L1 pileup offset correction</strong>:</p>
+<figure><img src="fig/episode3/Run3-JERC.png" alt="Run 3 PUPPI JEC and JER calibration chain" class="figure mx-auto d-block"><div class="figcaption">Run 3 PUPPI JERC chain</div>
+</figure><ul>
+<li>
+<strong>MC-truth corrections (<code>L2Relative</code> +
+<code>L3Absolute</code>)</strong>: Correct the jet response in
+simulation as a function of <span class="math inline">\(p_{\mathrm{T}}\)</span>, <span class="math inline">\(\eta\)</span>, area, and <span class="math inline">\(\rho\)</span> so that <span class="math inline">\(\langle p_{\mathrm{T}}^{\mathrm{reco}} /
+p_{\mathrm{T}}^{\mathrm{gen}} \rangle = 1\)</span>.</li>
+<li>
+<strong>Residual corrections (<code>L2L3Residual</code>, Data
+only)</strong>: Small data-to-MC balance corrections derived from <span class="math inline">\(Z(\ell\ell)+\text{jet}\)</span>, <span class="math inline">\(\gamma+\text{jet}\)</span>, and dijet balance in
+collision data.</li>
+</ul>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Calibration Step</th>
+<th>Collision Data</th>
+<th>Simulation (MC)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>MC-truth JEC (<code>L2Relative</code> +
+<code>L3Absolute</code>)</strong></td>
+<td>Applied</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td><strong>Data/MC Residual (<code>L2L3Residual</code>)</strong></td>
+<td>Applied</td>
+<td>
+<em>Not applied</em> (unless dummy = 1)</td>
+</tr>
+<tr>
+<td><strong>JER Smearing</strong></td>
+<td><em>Not applied</em></td>
+<td>
+<strong>Applied</strong> (to match worse data resolution)</td>
+</tr>
+<tr>
+<td><strong>JEC / JER Up &amp; Down Systematics</strong></td>
+<td><em>Not applied</em></td>
+<td><strong>Applied</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="section level3">
+<h3 id="run-3-jet-response-vs--p_mathrmt-and-eta-2024-13-6-tev">Run 3 Jet Response vs. <span class="math inline">\(p_{\mathrm{T}}\)</span> and <span class="math inline">\(\eta\)</span> (2024, 13.6 TeV)<a class="anchor" aria-label="anchor" href="#run-3-jet-response-vs--p_mathrmt-and-eta-2024-13-6-tev"></a>
 </h3>
-<figure><img src="fig/episode3/jes_data1.png" alt="" style="width:70%" class="figure mx-auto d-block"></figure><figure><img src="fig/episode3/jes_data2.png" alt="" style="width:70%" class="figure mx-auto d-block"></figure><div id="reminder-for-puppi-jets" class="callout">
+<p>The official CMS Run 3 2024 plots below (<a href="https://cms-jme-public.docs.cern.ch/dp-notes/CMS-DP-2025-042/" class="external-link">CMS-DP-2025-042</a>)
+show the simulated AK4 PUPPI jet response as a function of <span class="math inline">\(p_{\mathrm{T}}\)</span> and <span class="math inline">\(\eta\)</span>, along with the data-to-MC <span class="math inline">\(\eta\)</span>-dependent and <span class="math inline">\(p_{\mathrm{T}}\)</span>-dependent residual
+calibrations:</p>
+<figure><img src="fig/episode3/run3_2024_jet_response.png" alt="Run 3 2024 AK4 PUPPI simulated jet response vs pT and eta" style="width:75%" class="figure"><center>
+<figcaption>
+Simulated AK4 PUPPI jet response in 2024 (13.6 TeV) before MC-truth
+corrections (CMS-DP-2025-042).
+</figcaption>
+</center>
+</figure><figure><img src="fig/episode3/run3_2024_eta_residual.png" alt="Run 3 2024 eta-dependent residual correction" style="width:48%" class="figure"><img src="fig/episode3/run3_2024_pt_residual.png" alt="Run 3 2024 pT-dependent absolute residual correction" style="width:48%" class="figure"><center>
+<figcaption>
+Official 2024 data/MC residual corrections vs. <span class="math inline">\(\eta\)</span> (left) and <span class="math inline">\(p_{\mathrm{T}}\)</span> (right) from dijet, <span class="math inline">\(Z+\text{jet}\)</span>, and <span class="math inline">\(\gamma+\text{jet}\)</span> balance
+(CMS-DP-2025-042).
+</figcaption>
+</center>
+</figure><div id="historical-note-run-2-chs-l1fastjet" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
 </div>
 <span class="callout-header">Callout</span>
-<div id="reminder-for-puppi-jets" class="callout-inner">
-<h3 class="callout-title">Reminder for PUPPI jets</h3>
+<div id="historical-note-run-2-chs-l1fastjet" class="callout-inner">
+<h3 class="callout-title">Historical Note: Run 2 CHS &amp;
+L1FastJet</h3>
 <div class="callout-content">
-<p>Pileup Per Particle Identification (PUPPI) jets do not need the L1
-Pileup corrections. Starting Run 3, PUPPI jets are the primary jet
-collection. In Run 2, the default jet collection used Charged Hadron
-Subtraction (CHS).</p>
-<figure><img src="fig/episode3/Run3-JERC.png" alt="Run 3 JERC workflow" class="figure mx-auto d-block"><div class="figcaption">Run 3 JERC chain</div>
-</figure>
+<p>In Run 2, AK4 jets used Charged Hadron Subtraction (CHS), which left
+neutral pileup inside the jet cone and required an explicit
+<strong>L1FastJet</strong> (<span class="math inline">\(\rho \cdot
+\text{area}\)</span>) offset subtraction before <code>L2L3</code>. In
+Run 3 PUPPI jets, L1FastJet is set to a dummy factor of 1.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="section level3">
-<h3 id="exercise-2-1">Exercise 2.1<a class="anchor" aria-label="anchor" href="#exercise-2-1"></a>
-</h3>
-<div id="open-a-notebook" class="callout checklist">
+<div id="switch-to-notebook-exercise-2.1-uncorrecting-jets" class="callout checklist">
 <div class="callout-square">
 <i class="callout-icon" data-feather="check-square"></i>
 </div>
 <span class="callout-header">Checklist</span>
-<div id="open-a-notebook" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
+<div id="switch-to-notebook-exercise-2.1-uncorrecting-jets" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 2.1:
+Uncorrecting Jets</h3>
 <div class="callout-content">
-<p>For this part open the notebook called
-<code>Jet_Energy_Corrections.ipynb</code> and run the Exercise 2.1</p>
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jet_Energy_Corrections.ipynb</code> <em>(complete
+working reference in
+<code>notebooks/solutions/Jet_Energy_Corrections_solutions.ipynb</code>)</em>
+</li>
+<li>
+<strong>Section</strong>: Run the setup cells and complete
+<strong>Exercise 2.1: Uncorrecting jets</strong>
+(<code>pt_raw = pt * (1 - rawFactor)</code>).</li>
+<li>
+<strong>What to inspect</strong>: Compare <code>GenJet.pt</code>
+vs. <code>pt_raw</code> and look at the uncorrected jet response <span class="math inline">\(p_{\mathrm{T}}^{\mathrm{raw}} /
+p_{\mathrm{T}}^{\mathrm{gen}}\)</span>.</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Discussion
+2.1</strong>.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -1015,91 +1089,75 @@ Subtraction (CHS).</p>
 <div id="discussion-2.1" class="callout-inner">
 <h3 class="callout-title">Discussion 2.1</h3>
 <div class="callout-content">
-<p>After running Exercise 2.1 of the notebook, were you expecting
-differences between these two distributions? Do you think the
-differences are large or small?</p>
+<p>After running Exercise 2.1: 1. Why is <code>pt_raw</code>
+systematically lower than <code>GenJet.pt</code>? 2. Is the response
+deficit larger at low <span class="math inline">\(p_{\mathrm{T}}\)</span> or high <span class="math inline">\(p_{\mathrm{T}}\)</span>, and why?</p>
 </div>
 </div>
 </div>
-<p>After running the Exercise 2.1 of the notebook, we can notice that
-the <span class="math inline">\(p_{\mathrm{T}}\)</span> distributions
-disagree quite a bit between the GenJets and PFJets. We need to apply
-the <em>jet energy corrections</em> (JECs), a sequence of corrections
-that address non-uniform responses in <span class="math inline">\(p_{\mathrm{T}}\)</span> and <span class="math inline">\(\eta\)</span>, as well as an average correction
-for pileup. The JECs are often updated fairly late in the analysis
-cycle, simply due to the fact that the JEC experts start deriving the
-JECs at the same time the analyzers start developing their analyses. For
-this reason, it is imperative for analyzers to maintain flexibility in
-the JEC, and the software reflects this.</p>
-<p>For more information and technical details on the jet energy scale
-calibration in CMS, look at the following link: <a href="https://cms-jme-jerc.docs.cern.ch/" class="external-link">https://cms-jme-jerc.docs.cern.ch/</a>.</p>
+<hr>
 </div>
-<div class="section level3">
-<h3 id="exercise-2-2">Exercise 2.2<a class="anchor" aria-label="anchor" href="#exercise-2-2"></a>
-</h3>
-<div id="open-a-notebook-1" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-1" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>For this part open the notebook called
-<code>Jet_Energy_Corrections.ipynb</code> and run the Exercise 2.2</p>
-</div>
-</div>
-</div>
-<p>It is possible to run the JEC software “on the fly” after you’ve done
-your heavy processing (Ntuple creation, skimming, etc). We will now show
-one example on how this is done using the latest
-<code>correctionlib</code> package and the JME <code>json-pog</code> in
-the Exercise 2.2.</p>
+</section><section><h2 class="section-heading" id="applying-latest-jecs-with-correctionlib">2. Applying Latest JECs with <code>correctionlib</code>
+<a class="anchor" aria-label="anchor" href="#applying-latest-jecs-with-correctionlib"></a>
+</h2>
+<hr class="half-width">
+<p>JECs are often updated <em>after</em> central NanoAOD production. By
+uncorrecting with <code>rawFactor</code> and re-applying the latest
+JSONPOG file via <code>correctionlib</code>, your analysis always uses
+up-to-date calibrations without re-skimming NanoAOD.</p>
 <div id="json-pog-and-correctionlib" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
 </div>
 <span class="callout-header">Callout</span>
 <div id="json-pog-and-correctionlib" class="callout-inner">
-<h3 class="callout-title">json-pog and correctionlib</h3>
+<h3 class="callout-title">
+<code>json-pog</code> and
+<code>correctionlib</code>
+</h3>
 <div class="callout-content">
-<p>Currently CMS and the jetMET POG is supporting the use of the
-so-called <code>json-pog</code> with the <code>correctionlib</code>
-python package, in a way to make the implementation of corrections more
-uniform.</p>
-<p>Specifically JECs were delivered in the past in a zip file containing
-txt files where the users could find the corrections. The
-<code>json-pog</code> makes this process more generic between CMS POGs,
-and the correctionlib makes the implementation of this corrections also
-more generic.</p>
-<p>More about <code>json-pog</code> in the <a href="https://gitlab.cern.ch/cms-nanoAOD/jsonpog-integration" class="external-link">jsonpog-integration
-repository</a> and the <a href="https://cms-analysis-corrections.docs.cern.ch/corrections/JME/" class="external-link">CMS
-JME corrections documentation</a>. The documentation for correctionlib
-can be found on the <a href="https://cms-nanoaod.github.io/correctionlib/" class="external-link">correctionlib
-documentation site</a>.</p>
+<p>CMS distributes official calibrations in compressed JSON files via <a href="https://gitlab.cern.ch/cms-nanoAOD/jsonpog-integration" class="external-link">jsonpog-integration</a>
+and CVMFS, evaluated with <a href="https://cms-nanoaod.github.io/correctionlib/" class="external-link">correctionlib</a>.
+See the <a href="https://cms-analysis-corrections.docs.cern.ch/corrections/JME/" class="external-link">CMS
+JME corrections documentation</a> and <a href="https://cms-jme-jerc.docs.cern.ch/recommendations/jes/" class="external-link">Jet Energy
+Scale Recommendations</a> for the latest campaign tags.</p>
+<p>In the notebook, the compound tag
+<code>Summer24Prompt24_V5_MC_L1L2L3Res_AK4PFPuppi</code> specifies: -
+<code>Summer24Prompt24_V5_MC</code>: campaign, JEC version, and MC
+vs. Data - <code>L1L2L3Res</code>: full compound correction chain -
+<code>AK4PFPuppi</code>: AK4 PF PUPPI jet collection</p>
 </div>
 </div>
 </div>
-<p>In the notebook, using the json-pog and the correctionlib package,
-you find the following lines: <sub></sub>~ jerc_file =
-‘/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-07-16/jet_jerc.json.gz’
-jerc_corr = correctionlib.CorrectionSet.from_file(jerc_file)</p>
-<p>corr =
-jerc_corr.compound[“Summer24Prompt24_V5_MC_L1L2L3Res_AK4PFPuppi”]
-<sub></sub>~</p>
-<p>where the string
-<code>Summer24Prompt24_V5_MC_L1L2L3Res_AK4PFPuppi</code> contains the
-jetMET nomenclature for labeling the JECs. In this example: -
-<code>Summer24Prompt24_V5_MC</code> corresponds to the JECs campaing;
-including data processing campaign, JEC version, and if is MC or DATA. -
-<code>L1L2L3Res</code> is the JEC type. In this case corresponds to the
-set of <code>L1FastJet</code>, <code>L2Relative</code>,
-<code>L2L3Residual</code>, <code>L3Absolute</code> -
-<code>AK4PFPuppi</code> is the type of jet: ak4 pfjet using PUPPI as a
-pileup removal algorithm.</p>
-<p>To find which correction file and tag to use for a given year, check
-the <a href="https://cms-jme-jerc.docs.cern.ch/recommendations/jes/" class="external-link">Jet
-Energy Scale Recommendations</a>.</p>
+<div id="switch-to-notebook-exercise-2.2-before-and-after-jecs" class="callout checklist">
+<div class="callout-square">
+<i class="callout-icon" data-feather="check-square"></i>
+</div>
+<span class="callout-header">Checklist</span>
+<div id="switch-to-notebook-exercise-2.2-before-and-after-jecs" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 2.2: Before and
+After JECs</h3>
+<div class="callout-content">
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jet_Energy_Corrections.ipynb</code>
+</li>
+<li>
+<strong>Section</strong>: Complete <strong>Exercise 2.2: Before and
+after JECs</strong> using <code>correctionlib</code>.</li>
+<li>
+<strong>What to inspect</strong>: Compare the jet <span class="math inline">\(p_{\mathrm{T}}\)</span> spectrum and response
+<span class="math inline">\(p_{\mathrm{T}}^{\mathrm{reco}} /
+p_{\mathrm{T}}^{\mathrm{gen}}\)</span> before and after applying
+JECs.</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Discussion
+2.2</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
 <div id="discussion-2.2" class="callout discussion">
 <div class="callout-square">
 <i class="callout-icon" data-feather="message-circle"></i>
@@ -1108,9 +1166,128 @@ Energy Scale Recommendations</a>.</p>
 <div id="discussion-2.2" class="callout-inner">
 <h3 class="callout-title">Discussion 2.2</h3>
 <div class="callout-content">
-<p>After running Exercise 2.2 of the notebook, how big is the difference
-in pt for corrected and uncorrected jets? Do you think it is larger at
-low or high pt?</p>
+<p>After running Exercise 2.2:</p>
+<ol style="list-style-type: decimal">
+<li>Look closely at the jet response plot: <strong>something looks
+wrong!</strong> Why is the corrected response peaking around
+<code>~1.1</code> instead of <code>1.0</code>? Check what <span class="math inline">\(p_{\mathrm{T}}\)</span> (<code>pt</code>
+vs. <code>pt_raw</code>) was passed into <code>corr.evaluate(...)</code>
+and multiplied by <code>jec</code> in Exercise 2.2, and fix the
+double-correction bug!</li>
+<li>Once fixed, how close is the mean jet response to 1 after applying
+JECs?</li>
+<li>Which physics processes are used in data to derive the
+<code>L2Relative</code> (<span class="math inline">\(\eta\)</span>-dependent) and
+<code>L3Absolute</code> / <code>L2L3Residual</code> (<span class="math inline">\(p_{\mathrm{T}}\)</span>-dependent)
+calibrations?</li>
+</ol>
+</div>
+</div>
+</div>
+<hr></section><section><h2 class="section-heading" id="jec-uncertainties-regrouped-sources">3. JEC Uncertainties &amp; Regrouped Sources<a class="anchor" aria-label="anchor" href="#jec-uncertainties-regrouped-sources"></a>
+</h2>
+<hr class="half-width">
+<p>Every JEC measurement carries systematic uncertainties (from pileup,
+flavor composition, MC modeling, and statistical precision in <span class="math inline">\(Z/\gamma+\text{jet}\)</span> balance).</p>
+<p>In this tutorial we evaluate the single <code>Total</code>
+uncertainty for simplicity. However, in a real multi-year Run 3 analysis
+(combining 2022, 2023, and 2024 data), you should <strong>not</strong>
+treat a single <code>Total</code> source as 100% correlated across all
+years. Instead, CMS provides <strong>regrouped uncertainty
+sources</strong> (~11 sources, such as <code>Regrouped_FlavorQCD</code>,
+<code>Regrouped_RelativeBal</code>,
+<code>Regrouped_Absolute_2024</code>, etc.) so that
+statistical/era-specific sources can be treated as uncorrelated between
+years while physics/modeling sources remain correlated. See the <a href="https://cms-jme-jerc.docs.cern.ch/application/jec_uncertainty_sources" class="external-link">JEC
+Uncertainty Sources documentation</a> for details.</p>
+<div id="switch-to-notebook-exercise-2.3-jec-uncertainties" class="callout checklist">
+<div class="callout-square">
+<i class="callout-icon" data-feather="check-square"></i>
+</div>
+<span class="callout-header">Checklist</span>
+<div id="switch-to-notebook-exercise-2.3-jec-uncertainties" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 2.3: JEC
+Uncertainties</h3>
+<div class="callout-content">
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jet_Energy_Corrections.ipynb</code>
+</li>
+<li>
+<strong>Section</strong>: Complete <strong>Exercise 2.3: JEC
+Uncertainties</strong>.</li>
+<li>
+<strong>What to inspect</strong>: Plot the nominal, <code>Up</code>,
+and <code>Down</code> jet <span class="math inline">\(p_{\mathrm{T}}\)</span> spectra and their ratio to
+nominal.</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Challenge
+2.1</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="challenge-2.1" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="challenge-2.1" class="callout-inner">
+<h3 class="callout-title">Challenge 2.1</h3>
+<div class="callout-content">
+<p>In Exercise 2.3, is the nominal histogram always bracketed between
+the <code>Up</code> and <code>Down</code> variations? Should it be, and
+why can bin migrations make ratios look asymmetric?</p>
+</div>
+</div>
+</div>
+<hr></section><section><h2 class="section-heading" id="jet-energy-resolution-jer">4. Jet Energy Resolution (JER)<a class="anchor" aria-label="anchor" href="#jet-energy-resolution-jer"></a>
+</h2>
+<hr class="half-width">
+<p>Even after JECs restore the <em>average</em> energy scale to 1,
+individual jets fluctuate due to showering and detector resolution. The
+width of the response distribution is the <strong>Jet Energy Resolution
+(JER)</strong>.</p>
+<p>Because collision data has slightly worse resolution than simulation,
+<strong>MC jets must be smeared</strong> with JER scale factors
+(<code>PtResolution</code> + <code>ScaleFactor</code> from
+<code>jet_jerc.json.gz</code>) using the official <a href="https://cms-jme-jerc.docs.cern.ch/application/jer/#stochastic-smearing" class="external-link">hybrid
+smearing method</a>: - <strong>Matched jets</strong> (<span class="math inline">\(\Delta R(\text{reco}, \text{gen}) &lt;
+R/2\)</span> and <span class="math inline">\(|p_{\mathrm{T}}^{\mathrm{reco}} -
+p_{\mathrm{T}}^{\mathrm{gen}}| &lt; 3 \sigma_{\mathrm{JER}}
+p_{\mathrm{T}}^{\mathrm{reco}}\)</span>): deterministic rescaling of
+<span class="math inline">\((p_{\mathrm{T}}^{\mathrm{reco}} -
+p_{\mathrm{T}}^{\mathrm{gen}})\)</span> by the data/MC scale factor
+<span class="math inline">\(s_{\mathrm{JER}}\)</span>. -
+<strong>Unmatched jets</strong>: stochastic Gaussian smearing with width
+<span class="math inline">\(\sqrt{\max(s_{\mathrm{JER}}^2 - 1,
+0)}\,\sigma_{\mathrm{JER}}\)</span>.</p>
+<div id="switch-to-notebook-exercise-2.4-jet-energy-resolution" class="callout checklist">
+<div class="callout-square">
+<i class="callout-icon" data-feather="check-square"></i>
+</div>
+<span class="callout-header">Checklist</span>
+<div id="switch-to-notebook-exercise-2.4-jet-energy-resolution" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 2.4: Jet Energy
+Resolution</h3>
+<div class="callout-content">
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jet_Energy_Corrections.ipynb</code>
+</li>
+<li>
+<strong>Section</strong>: Complete <strong>Exercise 2.4: Jet Energy
+Resolution</strong>.</li>
+<li>
+<strong>What to inspect</strong>: Compare the response width and
+<code>pt_jer_up</code> / <code>pt_jer_down</code> variations after
+hybrid JER smearing.</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Discussion
+2.3</strong>.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -1122,200 +1299,89 @@ low or high pt?</p>
 <div id="discussion-2.3" class="callout-inner">
 <h3 class="callout-title">Discussion 2.3</h3>
 <div class="callout-content">
-<p>Why do we need to calibrate jet energy? Why is “jet response” not
-equal to 1? Can you think of a physics process in nature that can help
-us calibrate the jet response to 1?</p>
+<p>Look at the <strong>dijet invariant mass (<span class="math inline">\(m_{jj}\)</span>) and jet response width</strong>
+plot you just generated in Exercise 2.4 (comparing
+<code>Uncorrected</code>, <code>JEC only</code>, <code>JEC + JER</code>,
+and <code>JER Up/Down</code>):</p>
+<ol style="list-style-type: decimal">
+<li>How does applying <strong>JEC</strong> shift the dijet invariant
+mass distribution compared to <code>Uncorrected</code>?</li>
+<li>How does <strong>JER smearing</strong> affect the width of the
+response distribution and the <code>Up</code>/<code>Down</code>
+envelope?</li>
+<li>Why must JER smearing be applied to <strong>MC only</strong> and
+never to collision data?</li>
+</ol>
 </div>
 </div>
 </div>
-<div id="discussion-2.4" class="callout discussion">
-<div class="callout-square">
-<i class="callout-icon" data-feather="message-circle"></i>
-</div>
-<span class="callout-header">Discussion</span>
-<div id="discussion-2.4" class="callout-inner">
-<h3 class="callout-title">Discussion 2.4</h3>
-<div class="callout-content">
-<p>The amount of material in front of the CMS calorimeter varies by
-<span class="math inline">\(\eta\)</span>. Therefore, the calorimeter
-response to jet is also a function of jet <span class="math inline">\(\eta\)</span>. Can you think of a physics process
-in nature that can help us calibrate the jet response in <span class="math inline">\(\eta\)</span> to be uniform ?</p>
-</div>
-</div>
-</div>
-</div>
-</section><section><h2 class="section-heading" id="jec-uncertainties">JEC Uncertainties<a class="anchor" aria-label="anchor" href="#jec-uncertainties"></a>
+<hr></section><section><h2 class="section-heading" id="jet-p_mathrmt-regression-optional-take-home-bonus">5. Jet <span class="math inline">\(p_{\mathrm{T}}\)</span>
+Regression (Optional Take-Home Bonus)<a class="anchor" aria-label="anchor" href="#jet-p_mathrmt-regression-optional-take-home-bonus"></a>
 </h2>
 <hr class="half-width">
-<p>Since we’ve applied the JEC corrections to the distributions, we
-should also assign a systematic uncertainty to the procedure. The
-procedure is explained on the <a href="https://cms-jme-jerc.docs.cern.ch/application/jec_uncertainty_sources" class="external-link">JEC
-Uncertainty Sources documentation page</a>, and this is part of Exercise
-2.3 of the notebook.</p>
-<div class="section level3">
-<h3 id="exercise-2-3">Exercise 2.3<a class="anchor" aria-label="anchor" href="#exercise-2-3"></a>
-</h3>
-<div id="open-a-notebook-2" class="callout checklist">
+<p>Modern CMS analyses also explore ML-based <strong>jet <span class="math inline">\(p_{\mathrm{T}}\)</span> regressions</strong>
+(<code>UParT</code>, <code>ParticleNet</code>), which use
+constituent-level observables to improve resolution—especially for <span class="math inline">\(b/c\)</span>-jets where neutrinos escape
+detection. Because the regressed <span class="math inline">\(p_{\mathrm{T}}\)</span> shifts the raw scale, it
+requires its own dedicated JEC file (<code>...UParTRegression</code>).
+See the <a href="https://cms-jme-jerc.docs.cern.ch/application/jes/#raw-jet-kinematics" class="external-link">JES
+raw jet kinematics</a> and <a href="https://cms-jme-jerc.docs.cern.ch/exp_jec/" class="external-link">Experimental JECs</a>
+pages for details.</p>
+<div id="switch-to-notebook-exercise-2.5-optional-bonus-jet-p_mathrmt-regression" class="callout checklist">
 <div class="callout-square">
 <i class="callout-icon" data-feather="check-square"></i>
 </div>
 <span class="callout-header">Checklist</span>
-<div id="open-a-notebook-2" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
+<div id="switch-to-notebook-exercise-2.5-optional-bonus-jet-p_mathrmt-regression" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 2.5 (Optional
+Bonus): Jet <span class="math inline">\(p_{\mathrm{T}}\)</span>
+Regression</h3>
 <div class="callout-content">
-<p>For this part open the notebook called
-<code>Jet_Energy_Corrections.ipynb</code> and run the Exercise 2.3.</p>
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jet_Energy_Corrections.ipynb</code> <em>(or
+<code>solutions/Jet_Energy_Corrections_solutions.ipynb</code>)</em>
+</li>
+<li>
+<strong>Section</strong>: <strong>Exercise 2.5 (Optional Bonus): Jet
+pT Regression</strong> — skip during the live session if short on time
+and revisit at home.</li>
+</ul>
 </div>
 </div>
 </div>
-<div id="question-2.1" class="callout challenge">
+<hr>
+<div id="standard-run-3-analysis-jet-recipe-cheat-sheet" class="callout">
 <div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
+<i class="callout-icon" data-feather="bell"></i>
 </div>
-<span class="callout-header">Challenge</span>
-<div id="question-2.1" class="callout-inner">
-<h3 class="callout-title">Question 2.1</h3>
+<span class="callout-header">Callout</span>
+<div id="standard-run-3-analysis-jet-recipe-cheat-sheet" class="callout-inner">
+<h3 class="callout-title">Standard Run 3 Analysis Jet Recipe (Cheat
+Sheet)</h3>
 <div class="callout-content">
-<p>After running the Exercise 2.3 of the notebook, does the result make
-sense? Is the nominal histogram always between the up and down
-variations, and should it be?</p>
-</div>
-</div>
-</div>
-</div>
-</section><section><h2 class="section-heading" id="jet-energy-resolution">Jet Energy Resolution<a class="anchor" aria-label="anchor" href="#jet-energy-resolution"></a>
-</h2>
-<hr class="half-width">
-<p>Jets are stochastic objects. The content of jets fluctuates quite a
-lot, and the content also depends on what actually caused the jet (uds
-quarks, gluons, etc). In addition, there are experimental limitations to
-the measurement of jets. Both of these aspects limit the accuracy to
-which we can measure the 4-momentum of a jet. The way to quantify our
-accuracy of measuring jet energy is called the jet energy resolution
-(JER). If you have a group of single pions that have the same energy,
-the energy measured by CMS will not be exactly the same every time, but
-will typically follow a (roughly) Gaussian distribution with a mean and
-a width. The mean is corrected using the jet energy corrections. It is
-impossible to “correct” for all resolution effects on a jet-by-jet
-basis, although regression techniques can account for many effects.</p>
-<p>As such, there will always be some experimental and theoretical
-uncertainty in the jet energy measurement, and this is seen as non-zero
-jet energy resolution. There is also other jet-related resolutions such
-as jet angular resolution and jet mass resolution, but JER is what we
-most often have to deal with. Jets measured from data have typically
-worse resolution than simulated jets. Because of this, it is important
-to ‘smear’ the MC jets with jet energy resolution (JER) scale factors,
-so that measured and simulated jets are on equal footing in analyses. We
-will demonstrate how to apply the JER scale factors, since that is
-applicable for all analyses that use jets.</p>
-<p>More information can be found at the <a href="https://cms-jme-jerc.docs.cern.ch/application/jer/#stochastic-smearing" class="external-link">jet
-resolution guide</a>.</p>
-<p>The resolution is measured in data for different eta bins, and was
-approximately 10% with a 10% uncertainty for 7 TeV and 8 TeV data. For
-precision, it is important to use the correctly measured resolutions,
-but a reasonable calculation is to assume a flat 10% uncertainty for
-simplicity.</p>
-<div class="section level3">
-<h3 id="exercise-2-4">Exercise 2.4<a class="anchor" aria-label="anchor" href="#exercise-2-4"></a>
-</h3>
-<div id="open-a-notebook-3" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-3" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>For this part open the notebook called
-<code>Jet_Energy_Corrections.ipynb</code> and run the Exercise 2.4.</p>
-</div>
-</div>
-</div>
-<p>In the notebook we apply JER directly with
-<code>correctionlib</code>, using the same <code>jet_jerc.json.gz</code>
-json-pog file as for the JECs above. The resolution and scale factor are
-stored as separate <em>simple</em> corrections,
-e.g. <code>Summer24Prompt24_JRV2_MC_PtResolution_AK4PFPuppi</code> and
-<code>Summer24Prompt24_JRV2_MC_ScaleFactor_AK4PFPuppi</code>, and are
-combined following the official hybrid smearing method (deterministic
-rescaling for jets with a close gen match, stochastic Gaussian smearing
-otherwise).</p>
-<div id="discussion-2.5" class="callout discussion">
-<div class="callout-square">
-<i class="callout-icon" data-feather="message-circle"></i>
-</div>
-<span class="callout-header">Discussion</span>
-<div id="discussion-2.5" class="callout-inner">
-<h3 class="callout-title">Discussion 2.5</h3>
-<div class="callout-content">
-<p>Let’s look at a simple dijet resonance peak shown below.</p>
-<figure><img src="fig/episode3/JER_RSplot.png" alt="Jet Resolution plot for a dijet resonance analysis." width="400px" class="figure mx-auto d-block"></figure><p>It corresponds to a dijet resonance peaks analysis. The plot was
-produced an MC sample of Randall-Sundrum gravitons (RSGs) with m=3 TeV
-decaying to two quarks. The resulting signature is two high-<span class="math inline">\(p_{\mathrm{T}}\)</span> jets, with a truth-level
-invariant mass of 3 TeV.</p>
-<p>Can you see the effect the correction and the smearing has?</p>
-</div>
-</div>
-</div>
-</div>
-</section><section><h2 class="section-heading" id="jet-pt-regression-bonus">Jet pT Regression (Bonus)<a class="anchor" aria-label="anchor" href="#jet-pt-regression-bonus"></a>
-</h2>
-<hr class="half-width">
-<p>So far every correction applied above is a classical analytic JEC,
-derived from dijet/Z+jet/γ+jet balance and parameterized in pt, eta,
-area and pileup. Modern CMS analyses increasingly also use
-machine-learning based <strong>jet pT regressions</strong>
-(<code>ParticleNet</code>, <code>UParT</code>, …), trained directly on
-low-level jet and PF-candidate observables to predict a jet’s true pT.
-These regressions can outperform standard JECs, especially for
-heavy-flavor jets where semi-leptonic b/c-hadron decays carry away
-momentum in an undetected neutrino.</p>
-<p>The regression is stored in NanoAOD as a <strong>multiplicative
-correction on the raw jet momentum</strong>. Two variants exist: -
-<code>UParTAK4RegPtRawCorr</code>: regression <strong>without</strong>
-neutrino recovery. - <code>UParTAK4RegPtRawCorrNeutrino</code>:
-regression <strong>with</strong> the recovery of the escaped neutrino
-energy.</p>
-<p>Once the regression is applied, <strong>the regressed pt plays the
-role of a new “raw” pt</strong>: it differs substantially from the
-standard raw jet pt, so it needs its <em>own</em> dedicated JEC — a
-separate correction file, with tag names ending in
-<code>...UParTRegression</code>, e.g.
-<code>Summer24Prompt24_V5_MC_L1L2L3Res_AK4PFPuppiUParTRegression</code>.</p>
-<p>See the official documentation on raw jet kinematics and how
-regressions fit into the <a href="https://cms-jme-jerc.docs.cern.ch/application/jes/#raw-jet-kinematics" class="external-link">JES
-application recipe</a>, and the <a href="https://cms-jme-jerc.docs.cern.ch/exp_jec/" class="external-link">Experimental JECs
-page</a> for which corrections should be applied to the regressed
-pT.</p>
-<div class="section level3">
-<h3 id="exercise-2-5-bonus-exercise-for-motivated-students">Exercise 2.5 (Bonus Exercise for motivated students)<a class="anchor" aria-label="anchor" href="#exercise-2-5-bonus-exercise-for-motivated-students"></a>
-</h3>
-<div id="open-a-notebook-4" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-4" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>For this part open the notebook called
-<code>Jet_Energy_Corrections.ipynb</code> and run the Exercise 2.5
-(Bonus Exercise for motivated students).</p>
-</div>
-</div>
-</div>
-<div id="discussion-2.6" class="callout discussion">
-<div class="callout-square">
-<i class="callout-icon" data-feather="message-circle"></i>
-</div>
-<span class="callout-header">Discussion</span>
-<div id="discussion-2.6" class="callout-inner">
-<h3 class="callout-title">Discussion 2.6</h3>
-<div class="callout-content">
-<p>Compare the response (and its width) for the uncorrected, JEC-only,
-JEC+JER, and regressed+JEC+JER jets. Which one is closest to 1, and
-which has the smallest spread? Does this match what you’d expect from a
-per-jet ML-based correction versus an average, analytic one?</p>
+<p>Putting Episodes 1 and 2 together, here is the standard order of
+operations for AK4 PUPPI jets in any Run 3 CMS analysis:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Jet ID</strong>: Apply <code>AK4PUPPI_Tight</code> via
+<code>correctionlib</code> (<code>jetid.json.gz</code>).</li>
+<li>
+<strong>Jet Veto Maps</strong>: Mask dead/hot <span class="math inline">\((\eta, \phi)\)</span> zones via
+<code>jetvetomaps.json.gz</code> (veto jet or event).</li>
+<li>
+<strong>JEC</strong>: Undo NanoAOD <code>rawFactor</code> and apply
+the latest <code>L1L2L3Res</code> JECs (<code>jet_jerc.json.gz</code>,
+using Data vs. MC tags).</li>
+<li>
+<strong>JER Smearing (MC only)</strong>: Apply hybrid JER smearing +
+JEC/JER systematic shifts.</li>
+<li>
+<strong>Kinematic Cuts &amp; Overlap Removal</strong>: Apply
+analysis <span class="math inline">\(p_{\mathrm{T}}\)</span>, <span class="math inline">\(|\eta|\)</span> cuts and remove jets within <span class="math inline">\(\Delta R &lt; 0.4\)</span> of selected
+leptons/photons.</li>
+</ol>
 </div>
 </div>
 </div>
@@ -1327,10 +1393,13 @@ per-jet ML-based correction versus an average, analytic one?</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>The energy of jets in data and simulations is different, for many
-reasons, and in CMS we calibrate them in a series of steps.</li>
-<li>Jets are stochastic objects which its content fluctuates a lot. We
-measure the jet energy resolution to mitigate this effects.</li>
+<li>Run 3 PUPPI jets do not require L1 pileup offset subtraction; MC
+uses <code>L2Relative + L3Absolute</code> + JER smearing + systematics,
+while Data uses <code>L2L3Residual</code>.</li>
+<li>Always uncorrect NanoAOD jets via <code>rawFactor</code> before
+applying updated <code>correctionlib</code> JECs.</li>
+<li>Multi-year analyses should use <strong>regrouped</strong> JEC
+uncertainty sources rather than a single <code>Total</code> source.</li>
 </ul>
 </div>
 </div>
@@ -1339,10 +1408,9 @@ measure the jet energy resolution to mitigate this effects.</li>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
-</div>
-</section></section><section id="aio-03-jet-substructure"><p>Content from <a href="03-jet-substructure.html">Jet Substructure</a></p>
+</section></section><section id="aio-03-jet-substructure"><p>Content from <a href="03-jet-substructure.html">Jet Substructure &amp; Boosted Object Tagging</a></p>
 <hr>
-<p>Last updated on 2026-12-16 |
+<p>Last updated on 2026-12-17 |
 
         <a href="https://github.com/FNALLPC/Jets-CMSDAS/edit/main/episodes/03-jet-substructure.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1356,9 +1424,13 @@ any links that you are not going to use.
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>What is jet substructure?</li>
-<li>How to distinguished jets originating from heavy particles
-(W/Top/Higgs etc.)?</li>
+<li>Why do boosted heavy particles (<span class="math inline">\(W\)</span>, <span class="math inline">\(Z\)</span>, <span class="math inline">\(H\)</span>, top) merge into a single large-radius
+jet?</li>
+<li>How do grooming (SoftDrop) and substructure variables (<span class="math inline">\(\tau_{21}\)</span>, <span class="math inline">\(\tau_{32}\)</span>) work, and why do modern CMS
+analyses use ML taggers like <code>GloParT</code>?</li>
+<li>What is <strong>mass sculpting</strong>, how do we read a
+<strong>ROC curve</strong>, and why do ML taggers need data/MC scale
+factors?</li>
 </ul>
 </div>
 </div>
@@ -1368,321 +1440,282 @@ any links that you are not going to use.
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Learn about high pt AK8 jets (FatJet collection in Nano)</li>
-<li>Learn about the different substructure variables and taggers</li>
-<li>Learn ways to identify boosted W and top quarks</li>
+<li>Understand boosted kinematics (<span class="math inline">\(\Delta R
+\sim 2m / p_{\mathrm{T}}\)</span>) and AK8 PUPPI jets
+(<code>events.FatJet</code>).</li>
+<li>Compare groomed SoftDrop mass (<code>msoftdrop</code>) and <span class="math inline">\(N\)</span>-subjettiness (<span class="math inline">\(\tau_{21}, \tau_{32}\)</span>) across QCD, <span class="math inline">\(W/Z\)</span>, <span class="math inline">\(H\)</span>, and <span class="math inline">\(t\bar{t}\)</span> samples.</li>
+<li>Evaluate modern ML taggers (<code>globalParT3_WvsQCD</code>
+vs. <code>globalParT3_withMassWvsQCD</code>) using <strong>ROC
+curves</strong> and understand <strong>mass sculpting</strong> and
+<strong>tagger calibration</strong>.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
 </div>
-<section><h2 class="section-heading" id="what-is-a-jet">What is a jet?<a class="anchor" aria-label="anchor" href="#what-is-a-jet"></a>
+<section><h2 class="section-heading" id="boosted-objects-jet-mass">1. Boosted Objects &amp; Jet Mass<a class="anchor" aria-label="anchor" href="#boosted-objects-jet-mass"></a>
 </h2>
 <hr class="half-width">
-<p>In the previous episodes we discussed that the jet is a physical
-object representing the hadronization of quarks and gluons. Perhaps we
-have encounter that a jet can be formed from random noise or pileup
-particles in our detectors, not necessarily coming from hard scattered
-quarks and gluons, but jets can be so much more:</p>
-<figure><img src="fig/episode4/jet_types.svg" alt="" style="width:70%" class="figure mx-auto d-block"></figure><p>The internal structure of the jet constituents help us to understand
-their origin.</p>
-<figure><img src="fig/episode4/jet_substructure.svg" alt="" style="width:50%" class="figure mx-auto d-block"></figure></section><section><h2 class="section-heading" id="boosted-objects">Boosted Objects<a class="anchor" aria-label="anchor" href="#boosted-objects"></a>
-</h2>
-<hr class="half-width">
-<p>Heavy particles which are created not at rest but with some momentum
-are referred as boosted objects. Let’s analyze the example of a top
-quark. If the top quarks are boosted, e.g. when coming from a new
-massive particle, what happens?. Hadronic decay products collimate so
-then they can be reconstructed in the same final-state object! This
-allows for simpler analysis, since the top that usually decays to a
-combination of 3 different quarks is now represented by a single object
-– an AK8 jet in our case.</p>
-<figure><img src="fig/episode4/boosted_top.svg" alt="" style="width:70%" class="figure mx-auto d-block"></figure><figure><img src="fig/episode4/examples_of_boostedjets.svg" alt="" style="width:70%" class="figure mx-auto d-block"></figure></section><section><h2 class="section-heading" id="jet-mass">Jet mass<a class="anchor" aria-label="anchor" href="#jet-mass"></a>
-</h2>
-<hr class="half-width">
-<p>QCD jet mass is a perturbative quantity. From the initial (almost)
-massless partons, pQCD gives rise to a jet mass of order:</p>
-<p><span class="math display">\[\left&lt; M^2 \right&gt; \simeq C \cdot
-\frac{\alpha^2}{\pi} p_T^2 R^2\]</span></p>
-<p>Jet mass is proportional to R and pT. C is a form factor related to
-originating parton and clustering algorithm. For non-cone
-algorithms:</p>
-<p><span class="math display">\[\left&lt; M^2 \right&gt; \simeq a \times
-\alpha_S p^2_T R^2\]</span></p>
-<p>where <span class="math inline">\(a\)</span> is 0.16 for quarks and
-0.37 for gluons. For heavy objects, the LO mass scale is the heavy
-object mass.</p>
-<p>The mass of QCD jets changes as a function of momentum, but the mass
-of heavy particle jets is relatively stable. The distance between the
-decay products of a heavy particle with mass <span class="math inline">\(m\)</span> and transverse momentum <span class="math inline">\(p_T\)</span> follow the following relation:</p>
+<p>When a heavy Standard Model particle (<span class="math inline">\(W\)</span>, <span class="math inline">\(Z\)</span>, <span class="math inline">\(H\)</span>, or top quark) is produced with large
+transverse momentum (<span class="math inline">\(p_{\mathrm{T}} \gg
+m\)</span>), its hadronic decay products are Lorentz-boosted into a
+narrow cone with angular separation:</p>
 <p><span class="math display">\[\Delta R \sim
-\frac{2m}{p_T}\]</span></p>
-<p>This motivates the choice of jet cone size for boosted analyses. CMS
-uses R = 0.8 for heavy object reconstruction, while ATLAS has R = 1.0,
-and using R = 1.5 is being explored to reach lower <span class="math inline">\(p_T\)</span> boosted objects. Cone size R = 0.8
-corresponds to merged W/Z at <span class="math inline">\(p_T\)</span>
-~200 GeV and merged top at ~400 GeV.</p>
-<figure><img src="fig/episode4/jet_mass.png" alt="" style="width:40%" class="figure mx-auto d-block"></figure><div class="section level3">
-<h3 id="rho-parameter">Rho parameter<a class="anchor" aria-label="anchor" href="#rho-parameter"></a>
-</h3>
-<p>A useful variable for analyzing jets produced in QCD interactions is
-the QCD scaling parameter <span class="math inline">\(\rho\)</span>,
-defined as:</p>
-<p><span class="math inline">\(\rho=\log(m^2/(p_{\mathrm{T}}R)^2)\)</span>.</p>
-<p>(Sometimes <span class="math inline">\(\rho\)</span> is defined
-without the log). A feature of this variable is that QCD jet mass grows
-with <span class="math inline">\(p_{\mathrm{T}}\)</span>, i.e. the two
-quantities are strongly correlated, while <span class="math inline">\(\rho\)</span> is much less correlated with <span class="math inline">\(p_{\mathrm{T}}\)</span>.</p>
-<figure><img src="fig/episode4/rho.png" alt="" style="width:40%" class="figure mx-auto d-block"></figure>
-</div>
-<div class="section level3">
-<h3 id="exercise-3-1">Exercise 3.1<a class="anchor" aria-label="anchor" href="#exercise-3-1"></a>
-</h3>
-<p>We can use jet mass to distinguish our boosted W and top jets from
-QCD. Let’s compare the AK8 jet mass of the boosted top quarks from the
-RS KK sample and the jets from the QCD sample. Let’s also look at the
-and the softdrop groomed jet mass and compare that to the standard jet
-mass.</p>
-<div id="open-a-notebook" class="callout checklist">
+\frac{2m}{p_{\mathrm{T}}}\]</span></p>
+<p>For <span class="math inline">\(R = 0.8\)</span>
+(<strong>AK8</strong>, <code>events.FatJet</code> in NanoAOD), the decay
+products merge into a <strong>single large-radius jet</strong> above
+<span class="math inline">\(p_{\mathrm{T}} \sim 200\)</span> GeV for
+<span class="math inline">\(W/Z/H\)</span> bosons and <span class="math inline">\(p_{\mathrm{T}} \sim 400\)</span> GeV for top
+quarks.</p>
+<figure><img src="fig/episode4/boosted_top.svg" alt="Resolved vs boosted top quark decay" style="width:70%" class="figure mx-auto d-block"></figure><p>Unlike heavy-particle jets (whose mass peaks near <span class="math inline">\(m_W, m_Z, m_H, m_t\)</span>), QCD quark/gluon jets
+acquire mass from parton showering that grows with <span class="math inline">\(p_{\mathrm{T}}\)</span> and <span class="math inline">\(R\)</span>:</p>
+<p><span class="math display">\[\langle M^2 \rangle \propto \alpha_s\,
+p_{\mathrm{T}}^2 R^2\]</span></p>
+<div id="switch-to-notebook-exercise-3.1-ak8-jet-mass" class="callout checklist">
 <div class="callout-square">
 <i class="callout-icon" data-feather="check-square"></i>
 </div>
 <span class="callout-header">Checklist</span>
-<div id="open-a-notebook" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
+<div id="switch-to-notebook-exercise-3.1-ak8-jet-mass" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 3.1: AK8 Jet
+Mass</h3>
 <div class="callout-content">
-<p>For this part, open the notebook called
-<code>Jet_Substructure.ipynb</code> and run Exercise 3.1.</p>
-</div>
-</div>
-</div>
-<div id="question-3.1" class="callout challenge">
-<div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
-</div>
-<span class="callout-header">Challenge</span>
-<div id="question-3.1" class="callout-inner">
-<h3 class="callout-title">Question 3.1</h3>
-<div class="callout-content">
-<p>Do you think that by placing a cut on the jet mass alone you can
-identify boosted heavy particle jets?</p>
-</div>
-</div>
-</div>
-</div>
-</section><section><h2 class="section-heading" id="jet-substructure">Jet Substructure<a class="anchor" aria-label="anchor" href="#jet-substructure"></a>
-</h2>
-<hr class="half-width">
-<p>Because boosted jets represent the hadronic products of a heavy
-particle produced with high momentum, some tools have been developed to
-study the internal structure of these jets. This topic is usually called
-Jet Substructure.</p>
-<p>Jet substructure algorithms can be divided into three main tools: *
-<strong>grooming algorithms</strong> attempt to reduce the impact of
-<em>soft</em> contributions to clustering sequence by adding some other
-criteria. Examples of these algorithms are softdrop, trimming, pruning.
-* <strong>subtructure variables</strong> are observables utilize the
-contents of a jet or the clustering sequence to describe the jets
-evolution and properties. Examples of these variables are N-subjettiness
-or energy correlation functions. * <strong>ML taggers</strong> are
-algorithms that attempt to identify the origin of a boosted jet.
-Currently taggers are based on sophisticated machine-learning techniques
-which try to use as much information as possible in order to be as
-efficient as possible. Examples of these taggers in CMS are ParticleNet
-(AK4 &amp; AK8), GloParT (AK8), and UParT (AK4).</p>
-<p>For further reading, several measurements have been performed about
-jet substructure: * <a href="https://arxiv.org/abs/1303.4811" class="external-link">Studies of
-jet mass in dijet and W/Z+jet events</a> (CMS). * <a href="https://arxiv.org/abs/1203.4606" class="external-link">Jet mass and substructure of
-inclusive jets in sqrt(s) = 7 TeV pp collisions with the ATLAS
-experiment</a> (ATLAS). * <a href="https://www.hri.res.in/~sangam/sangam18/talks/Marzani-2.pdf" class="external-link">Theory
-slides (Marzani)</a> * <a href="https://indico.hep.manchester.ac.uk/getFile.py/access?contribId=14&amp;resId=0&amp;materialId=slides&amp;confId=4413" class="external-link">More
-theory slides (Manchester)</a> * <a href="https://web.pa.msu.edu/seminars/hep_seminars/abstracts/2018/Harris-HEPSeminar-Slides-4172018.pdf" class="external-link">Talk
-from Phil Harris</a> on searching for boosted <span class="math inline">\(W\)</span> bosons.</p>
-<div class="section level3">
-<h3 id="jet-grooming-algorithms">Jet Grooming Algorithms<a class="anchor" aria-label="anchor" href="#jet-grooming-algorithms"></a>
-</h3>
-<p>There has been many different approaches to jet grooming during the
-years. The standard idea is to remove soft and wide-angle radiation from
-within the jet, then recluster with smaller R, remove subjets and then
-remove constituents during clustering.</p>
-<p>The next cartoon provides a good summary of all these algorithms:</p>
-<figure><img src="fig/episode4/grooming.png" alt="" style="width:40%" class="figure mx-auto d-block"></figure><p>The softdrop algorithm is the one chosen at CMS by default. Softdrop
-recursively decluster a jet and remove the softer component unless the
-soft drop condition is satisfied.</p>
-<figure><img src="fig/episode4/softdrop.png" alt="" style="width:70%" class="figure mx-auto d-block"></figure><p>Soft wide angle radiation fails the condition: * As <span class="math inline">\(z_{cut}\)</span> increases, then more aggressive
-grooming * As <span class="math inline">\(\beta\)</span> decreases, then
-more aggressive grooming</p>
-<p>Example (zcut = 0.1) : * If <span class="math inline">\(\beta
-=0\)</span>, remove softer subjet if pT fraction &lt; 0.1 (~equivalent
-to MMDT) * If <span class="math inline">\(\beta &gt; 0\)</span>, remove
-softer subjet if pT fraction &lt; x, where x increases with ΔR and has
-maximum value 0.1 * If <span class="math inline">\(\beta \lim
-\infty\)</span> no grooming * If <span class="math inline">\(\beta
-&lt;0\)</span> soft drop becomes a tagger instead of a groomer (finds
-jets with hard, large angle subjets)</p>
-<p>Jet grooming algorithms dramatically improves the separation of QCD
-and top quark jets. Merged top quarks can be identified with a window
-around the top quark mass.</p>
-<figure><img src="fig/episode4/grooming_comparison.svg" alt="" style="width:70%" class="figure mx-auto d-block"></figure>
-</div>
-<div class="section level3">
-<h3 id="exercise-3-2">Exercise 3.2<a class="anchor" aria-label="anchor" href="#exercise-3-2"></a>
-</h3>
-<p>In this part of the tutorial, we will compare different substructure
-algorithms as well as some usually substructure variables.</p>
-<div id="open-a-notebook-1" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-1" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>For this part, open the notebook called
-<code>Jet_Substructure.ipynb</code> and run Exercise 3.2.</p>
-</div>
-</div>
-</div>
-<div id="question-3.3" class="callout challenge">
-<div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
-</div>
-<span class="callout-header">Challenge</span>
-<div id="question-3.3" class="callout-inner">
-<h3 class="callout-title">Question 3.3</h3>
-<div class="callout-content">
-<p>Look at the histograms produced in Exercise 3.2. You should see two
-peaks for both of the mass algorithms What do these correspond to?</p>
-</div>
-</div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="substructure-variables">Substructure variables<a class="anchor" aria-label="anchor" href="#substructure-variables"></a>
-</h3>
-<p>Knowing how many final state objects to expect from these decays we
-can look inside the jet for the expected substructure: * Top decays → 3
-subjets * W/Z/H decays → 2 subjets</p>
-<p>A quantity called N-subjettiness is a measure of how consistent a jet
-is with a hypothesized number of subjets. N-subjetiness is defined
-as:</p>
-<p><span class="math display">\[\tau_N = \frac{1}{\sum_i P_{T,i} \cdot
-R} \sum_i p_{T,i} \cdot min ( \Delta R_{1,i}, ... \Delta R_{N,i}
-)\]</span></p>
-<p>The variable <span class="math inline">\(\tau_N\)</span> gives a
-sense of how many N prongs or cores can be find inside the jet. It is
-known that the N-subjettiness variables itself (<span class="math inline">\(\tau_{N}\)</span>) do not provide good
-discrimination power, but its ratios do. Then, a <span class="math inline">\(\tau_{MN} = \dfrac{\tau_M}{\tau_N}\)</span>
-basically tests if the jet is more M-prong compared to N-prong. For
-instance, we expect 2 prongs for boosted jets originated from hadronic
-Ws, while we expect 1 prongs for high-pt jets from QCD multijet
-processes. The most common N-subjettiness ratios are <span class="math inline">\(\tau_{21}\)</span> and <span class="math inline">\(\tau_{32}\)</span>.</p>
-<figure><img src="fig/episode4/nsubjettiness.png" alt="" style="width:70%" class="figure mx-auto d-block"></figure><p>Another subtructure variable commonly used is the energy correlation
-function <span class="math inline">\(N2\)</span>. Similarly than <span class="math inline">\(\tau_{21}\)</span>, <span class="math inline">\(N2\)</span> tests if the boosted jet is compatible
-with a 2-prong jet hypothesis.</p>
-<figure><img src="fig/episode4/energy_correlations.svg" alt="" style="width:70%" class="figure mx-auto d-block"></figure><p>Substructure variables were more prominent heavy object taggers
-before the evolution of ML algorithms for jet tagging. Nowadays they are
-a way to study the QCD structure of jets and for example jet modelling
-in parton showers and hadronization.</p>
-</div>
-</section><section><h2 class="section-heading" id="machine-learning-taggers">Machine learning taggers<a class="anchor" aria-label="anchor" href="#machine-learning-taggers"></a>
-</h2>
-<hr class="half-width">
-<p>In this part of the tutorial, we will look at how different ML
-algorithms can be used to identify jets originating from boosted heavy
-particles. Specifically, we’ll see how these identification tools are
-used to separate these boosted jets from those originating from Standard
-Model QCD, a dominant process at the LHC.</p>
-<p>W/Top tagging was one of the first places where ML was adopted in
-CMS. We have studied several of these algorithms (JME-18-002), being
-“DeepAK8/ParticleNet” the most used within CMS during Run 2, and with
-more focus being shifted to using GloParT for Run 3.</p>
-<figure><img src="fig/episode4/mltagging.svg" alt="" style="width:70%" class="figure mx-auto d-block"></figure><p>An important aspect of ML jet tagging is if the information of mass
-is passed to the tagger. Taggers that are aware of mass often give
-better performance, but this can also cause “mass sculpting” which is an
-effect that causes the background (QCD) jet masses start to add up in
-the mass region of the tagged heavy particle.</p>
-<figure><img src="fig/episode3/GloParT_perf.png" alt="" style="width:70%" class="figure mx-auto d-block"></figure><div class="section level3">
-<h3 id="exercise-3-3">Exercise 3.3<a class="anchor" aria-label="anchor" href="#exercise-3-3"></a>
-</h3>
-<div id="open-a-notebook-2" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-2" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>For this part, open the notebook called
-<code>Jet_Substructure.ipynb</code> and run Exercise 3.3.</p>
-</div>
-</div>
-</div>
-<div id="question-3.7" class="callout challenge">
-<div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
-</div>
-<span class="callout-header">Challenge</span>
-<div id="question-3.7" class="callout-inner">
-<h3 class="callout-title">Question 3.7</h3>
-<div class="callout-content">
-<p>Why can we use a ttbar sample to talk about W-tagging?</p>
-</div>
-</div>
-</div>
-<div id="question-3.8" class="callout challenge">
-<div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
-</div>
-<span class="callout-header">Challenge</span>
-<div id="question-3.8" class="callout-inner">
-<h3 class="callout-title">Question 3.8</h3>
-<div class="callout-content">
-<p>Why would you care about adding background events near the peak of
-your heavy object? In which cases could this not matter?</p>
-</div>
-</div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="exercise-3-4">Exercise 3.4<a class="anchor" aria-label="anchor" href="#exercise-3-4"></a>
-</h3>
-<div id="open-a-notebook-3" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-3" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>For this part, open the notebook called
-<code>Jet_Substructure.ipynb</code> and run Exercise 3.4.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="go-further">Go Further<a class="anchor" aria-label="anchor" href="#go-further"></a>
-</h3>
 <ul>
-<li>You can learn more about jet grooming from the jet substructure
-exercise and PUPPI from the pileup mitigation exercise.</li>
-<li>We briefly mentioned that you can combine variables for even better
-discrimination. In CMS, we do this to build our jet taggers. For the
-simple taggers, we often combine cuts on jet substructure variables and
-jet mass. The more sophisticated taggers, which are used more and more
-widely within CMS, use deep neural networks. To learn about building a
-machine learning tagger, check out the <a href="https://gitlab.cern.ch/cmsdas-cern-2024/short-ex-mlg" class="external-link">machine
-learning short exercise</a>.</li>
-<li>An important part of jet tagging and mass performance is to
-calibrate the simulation to match the measured data. A tagger that is
-trained and evaluated on simulation practically always requires
-calibration and groups like BTV and JMAR provide corrections to the most
-common tagging scenarios</li>
-<li>A more in-depth analysis of the substructure of jets requires lower
-level MiniAOD level input and the jet clustering library FastJet</li>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jet_Substructure.ipynb</code>
+</li>
+<li>
+<strong>Section</strong>: Run the setup cells and <strong>Exercise
+3.1: Jet Mass</strong> (comparing <code>QCD</code>, <code>ttbar</code>,
+<code>Zjets</code>, <code>Higgs</code>, and <code>RSGluon</code> AK8
+jets).</li>
+<li>
+<strong>What to inspect</strong>: Compare the ungroomed
+<code>FatJet.mass</code> distributions across the five samples.</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Challenge
+3.1</strong>.</li>
 </ul>
+</div>
+</div>
+</div>
+<div id="challenge-3.1" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="challenge-3.1" class="callout-inner">
+<h3 class="callout-title">Challenge 3.1</h3>
+<div class="callout-content">
+<p>Looking at Exercise 3.1, can you cleanly separate boosted <span class="math inline">\(W/Z/H/t\)</span> jets from QCD multijet background
+using a cut on ungroomed <code>FatJet.mass</code> alone? Why or why
+not?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1">
+  Solution 3.1
+  </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div class="accordion-body">
+<p>No—soft, wide-angle radiation and pileup smear the heavy-particle
+mass peaks and push the QCD jet mass tail into the <span class="math inline">\(80\text{–}175\)</span> GeV window. We need
+<strong>grooming</strong> and <strong>internal substructure / ML
+taggers</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<hr></section><section><h2 class="section-heading" id="grooming-softdrop-classical-substructure-intuition">2. Grooming (SoftDrop) &amp; Classical Substructure Intuition<a class="anchor" aria-label="anchor" href="#grooming-softdrop-classical-substructure-intuition"></a>
+</h2>
+<hr class="half-width">
+<p>CMS uses <strong>SoftDrop</strong> grooming by default
+(<code>FatJet.msoftdrop</code> in NanoAOD). SoftDrop recursively
+declusters the jet and removes soft, wide-angle branches failing:</p>
+<p><span class="math display">\[\frac{\min(p_{\mathrm{T}1},
+p_{\mathrm{T}2})}{p_{\mathrm{T}1} + p_{\mathrm{T}2}} &gt;
+z_{\mathrm{cut}} \left(\frac{\Delta
+R_{12}}{R_0}\right)^\beta\]</span></p>
+<p>with standard CMS parameters <span class="math inline">\(z_{\mathrm{cut}} = 0.1, \beta = 0\)</span> (as
+<span class="math inline">\(\beta \to \infty\)</span>, no grooming is
+applied). Removing soft wide-angle radiation sharpens the <span class="math inline">\(W/Z/H/t\)</span> mass peaks and pushes QCD jets
+down toward low mass:</p>
+<figure><img src="fig/episode4/grooming_comparison.svg" alt="Comparison of jet mass before and after grooming" style="width:65%" class="figure mx-auto d-block"></figure><p>To probe how many hard “prongs” sit inside the AK8 jet, classical
+analyses use <strong><span class="math inline">\(N\)</span>-subjettiness</strong> ratios (<span class="math inline">\(\tau_{21} = \tau_2/\tau_1\)</span> for 2-prong
+<span class="math inline">\(W/Z/H \to q\bar{q}\)</span> vs. 1-prong QCD;
+<span class="math inline">\(\tau_{32} = \tau_3/\tau_2\)</span> for
+3-prong <span class="math inline">\(t \to bq\bar{q}\)</span>) and energy
+correlation functions (<span class="math inline">\(N_2\)</span>).
+Smaller <span class="math inline">\(\tau_{21}\)</span> (or <span class="math inline">\(\tau_{32}\)</span>) indicates a more 2-prong (or
+3-prong) jet.</p>
+<div id="switch-to-notebook-exercise-3.2-softdrop-mass-n-subjettiness" class="callout checklist">
+<div class="callout-square">
+<i class="callout-icon" data-feather="check-square"></i>
+</div>
+<span class="callout-header">Checklist</span>
+<div id="switch-to-notebook-exercise-3.2-softdrop-mass-n-subjettiness" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 3.2: SoftDrop
+Mass &amp; <span class="math inline">\(N\)</span>-Subjettiness</h3>
+<div class="callout-content">
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jet_Substructure.ipynb</code>
+</li>
+<li>
+<strong>Section</strong>: Run <strong>Exercise 3.2: Jet Grooming
+algorithms</strong> (comparing <code>msoftdrop</code>,
+<code>tau21</code>, and <code>tau32</code>).</li>
+<li>
+<strong>What to inspect</strong>: Notice the two mass peaks in
+<code>ttbar</code> (<span class="math inline">\(W\)</span> at ~80 GeV
+and top at ~172 GeV) and how <span class="math inline">\(\tau_{21}\)</span> / <span class="math inline">\(\tau_{32}\)</span> separate signal from QCD.</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Discussion
+3.1</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="discussion-3.1" class="callout discussion">
+<div class="callout-square">
+<i class="callout-icon" data-feather="message-circle"></i>
+</div>
+<span class="callout-header">Discussion</span>
+<div id="discussion-3.1" class="callout-inner">
+<h3 class="callout-title">Discussion 3.1</h3>
+<div class="callout-content">
+<p>In Exercise 3.2, why does the <code>ttbar</code> sample show
+<strong>two</strong> peaks in <code>FatJet.msoftdrop</code>?</p>
+</div>
+</div>
+</div>
+<hr></section><section><h2 class="section-heading" id="modern-ml-taggers-roc-curves-mass-sculpting">3. Modern ML Taggers, ROC Curves &amp; Mass Sculpting<a class="anchor" aria-label="anchor" href="#modern-ml-taggers-roc-curves-mass-sculpting"></a>
+</h2>
+<hr class="half-width">
+<p>In Run 3 CMS analyses, raw <span class="math inline">\(\tau_{21}\)</span> / <span class="math inline">\(\tau_{32}\)</span> cuts have largely been replaced
+by deep-learning taggers trained on PF candidates and secondary
+vertices—most notably <strong>ParticleNet</strong> and
+<strong>GlobalParT (<code>globalParT3_*</code>)</strong> in
+NanoAODv15.</p>
+<figure><img src="fig/episode3/GloParT_perf.png" alt="GloParT performance comparison" style="width:65%" class="figure mx-auto d-block"></figure><p>Three concepts are essential when using ML taggers in your
+analysis:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>ROC Curves &amp; Working Points</strong>: To compare taggers
+fairly, plot <strong>signal efficiency</strong> (<span class="math inline">\(\varepsilon_{\text{sig}}\)</span>) versus
+<strong>background mistag rate</strong> (<span class="math inline">\(\varepsilon_{\text{bkg}}\)</span>, usually on a
+log y-axis) across all threshold cuts. A better tagger achieves a
+<em>lower</em> QCD mistag rate for the <em>same</em> signal efficiency.
+Analyses choose discrete <strong>working points</strong> (Loose, Medium,
+Tight) based on target mistag rates (e.g., 1% or 0.5% QCD mistag).</li>
+<li>
+<strong>Mass-Correlated vs. Mass-Decorrelated (Mass
+Sculpting)</strong>:
+<ul>
+<li>A <strong>mass-correlated</strong> tagger
+(<code>globalParT3_withMassWvsQCD</code>) uses jet mass information
+directly: it achieves higher rejection, <strong>but sculpts the QCD
+<code>msoftdrop</code> background into a fake peak near <span class="math inline">\(m_W\)</span></strong>. That breaks analyses that
+fit a smooth sideband background in <code>msoftdrop</code>.</li>
+<li>A <strong>mass-decorrelated</strong> tagger
+(<code>globalParT3_WvsQCD</code>) is trained so its score is independent
+of jet mass, preserving a smooth QCD mass spectrum.</li>
+</ul>
+</li>
+<li>
+<strong>Tagger Calibration (Scale Factors)</strong>: Because ML
+taggers use fine detector features, MC efficiency often differs slightly
+from collision data. CMS measures data/MC <strong>Scale Factors
+(SFs)</strong> in control regions (<span class="math inline">\(t\bar{t}\)</span> for <span class="math inline">\(W\)</span>/top, <span class="math inline">\(Z(\to
+b\bar{b})+\text{jet}\)</span> / <span class="math inline">\(g\to
+b\bar{b}\)</span> for <span class="math inline">\(H\to
+b\bar{b}\)</span>) that you must apply as event weights in MC.</li>
+</ol>
+<div id="switch-to-notebook-exercise-3.3-ml-taggers-roc-curves-mass-sculpting" class="callout checklist">
+<div class="callout-square">
+<i class="callout-icon" data-feather="check-square"></i>
+</div>
+<span class="callout-header">Checklist</span>
+<div id="switch-to-notebook-exercise-3.3-ml-taggers-roc-curves-mass-sculpting" class="callout-inner">
+<h3 class="callout-title">Switch to Notebook — Exercise 3.3: ML Taggers,
+ROC Curves &amp; Mass Sculpting</h3>
+<div class="callout-content">
+<ul>
+<li>
+<strong>Notebook</strong>:
+<code>notebooks/Jet_Substructure.ipynb</code>
+</li>
+<li>
+<strong>Section</strong>: Run <strong>Exercise 3.3: Taggers, ROC
+Curves &amp; Mass Sculpting</strong>.</li>
+<li>
+<strong>What to inspect</strong>:
+<ol style="list-style-type: decimal">
+<li>Compare the <strong>ROC curve</strong> of classical <span class="math inline">\(\tau_{21}\)</span>
+vs. <code>globalParT3_WvsQCD</code>
+vs. <code>globalParT3_withMassWvsQCD</code>.</li>
+<li>Watch what happens to the QCD <code>msoftdrop</code> distribution as
+you tighten the cut on the mass-decorrelated vs. mass-correlated
+tagger.</li>
+</ol>
+</li>
+<li>
+<strong>When done</strong>: Return here for <strong>Challenge
+3.2</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="challenge-3.2" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="challenge-3.2" class="callout-inner">
+<h3 class="callout-title">Challenge 3.2</h3>
+<div class="callout-content">
+<ol style="list-style-type: decimal">
+<li>Why do we use a <span class="math inline">\(t\bar{t}\)</span>
+(<code>TTto4Q</code>) sample to study <span class="math inline">\(W\)</span>-tagging in Exercise 3.3?</li>
+<li>When is <strong>mass sculpting</strong> dangerous for an analysis,
+and when might a mass-correlated tagger still be acceptable?</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2">
+  Solution 3.2
+  </h4>
+</button>
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div class="accordion-body">
+<ol style="list-style-type: decimal">
+<li>Hadronic top decays (<span class="math inline">\(t \to bW \to
+bq\bar{q}\)</span>) produce real boosted <span class="math inline">\(W\)</span> bosons, providing a clean, abundant
+<span class="math inline">\(W\)</span>-jet benchmark (and the same
+topology CMS uses to measure <span class="math inline">\(W\)</span>-tagging scale factors in data!).</li>
+<li>Mass sculpting is dangerous whenever your analysis estimates the QCD
+background from <strong>mass sidebands</strong> or a <strong>bump
+hunt</strong> in <code>msoftdrop</code>. If your background is estimated
+independently (e.g., from MC or orthogonal control regions without
+fitting <code>msoftdrop</code>), a mass-correlated tagger can be
+acceptable.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -1691,14 +1724,16 @@ level MiniAOD level input and the jet clustering library FastJet</li>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>Jet substructure is the field study the internal structure of high
-pt jets, usually clustered with a bigger jet radius (R=0.8).</li>
-<li>Grooming algorithms like softdrop, and substructure variables like
-the N-subjettiness ratio help us to identify the origin of these
-jets.</li>
-<li>Over the years more state-of-the-art taggers involving ML have been
-implemented in CMS. Those help us identify more effectively boosted
-jets.</li>
+<li>Boosted heavy particles (<span class="math inline">\(W/Z/H/t\)</span>) merge into a single AK8 jet
+(<code>FatJet</code>) when <span class="math inline">\(p_{\mathrm{T}}
+\gtrsim 2m / R\)</span>.</li>
+<li>SoftDrop grooming (<code>msoftdrop</code>) removes soft wide-angle
+radiation to sharpen heavy-particle mass peaks.</li>
+<li>Modern ML taggers (<code>GloParT</code>, <code>ParticleNet</code>)
+outperform classical substructure ratios (<span class="math inline">\(\tau_{21}\)</span>, <span class="math inline">\(\tau_{32}\)</span>) by orders of magnitude on ROC
+curves, but require choosing between mass-decorrelated
+vs. mass-correlated working points and applying data/MC scale
+factors.</li>
 </ul>
 </div>
 </div>
@@ -1707,10 +1742,9 @@ jets.</li>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
-</div>
-</section></section><section id="aio-extra-pileup-jetid"><p>Content from <a href="extra-pileup-jetid.html">Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a></p>
+</section></section><section id="aio-extra-pileup-jetid"><p>Content from <a href="extra-pileup-jetid.html">Pileup and Pileup Reweighting (Extra, Offline Study)</a></p>
 <hr>
-<p>Last updated on 2026-12-16 |
+<p>Last updated on 2026-12-17 |
 
         <a href="https://github.com/FNALLPC/Jets-CMSDAS/edit/main/episodes/extra-pileup-jetid.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1724,8 +1758,8 @@ any links that you are not going to use.
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>What is pileup and how does it afffect to jets?</li>
-<li>What is the basic jet quality criteria?</li>
+<li>What is pileup and how does it affect jets?</li>
+<li>How does pileup reweighting match MC to collision data?</li>
 </ul>
 </div>
 </div>
@@ -1735,8 +1769,10 @@ any links that you are not going to use.
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Learn about the pileup mitigation techniques used at CMS.</li>
-<li>Learn about about the basic jet quality criteria.</li>
+<li>Learn about pileup mitigation techniques used at CMS (CHS
+vs. PUPPI).</li>
+<li>Learn how to apply LUM POG pileup reweighting with
+<code>correctionlib</code> (see Episode 1 for mandatory Jet ID).</li>
 </ul>
 </div>
 </div>
@@ -1814,7 +1850,8 @@ Candidates, used e.g. for JECs</li>
 <h3 class="callout-title">Open a notebook</h3>
 <div class="callout-content">
 <p>For the first part, open the notebook called
-<code>Pileup.ipynb</code> and run exercise 2.1.</p>
+<code>Pileup.ipynb</code> and run <strong>Exercise 4.1: Pileup event
+variables</strong>.</p>
 </div>
 </div>
 </div>
@@ -1838,7 +1875,7 @@ vertices?</p>
   Solution 4.1
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>There is a vertex finding efficiency, which in Run I was about 72%.
 This means that <span class="math inline">\(N_{PV}\simeq0.72{\cdot}N_{PU}\)</span></p>
@@ -1876,27 +1913,12 @@ this information the correct for the effects of pileup?</p>
   Solution 4.2
   </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p>From the jet <span class="math inline">\(p_{T}\)</span> simply
 subtract off the average amount of pileup expected in a jet of that
 size. Thus <span class="math inline">\(p_{T}^{corr}{\simeq}p_{T}^{reco}-\rho{\cdot}area\)</span></p>
 </div>
-</div>
-</div>
-</div>
-<div id="question-4.3" class="callout challenge">
-<div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
-</div>
-<span class="callout-header">Challenge</span>
-<div id="question-4.3" class="callout-inner">
-<h3 class="callout-title">Question 4.3</h3>
-<div class="callout-content">
-<p>This plot shows the jet composition. Generally, why do we see the
-mixture of photons, neutral hadrons and charged hadrons that we
-see?
-<img src="fig/episode2/composition_combo_pt_pfpaper_final_v2.png" alt="Jet Composition Vs. Pt" width="400px" class="figure"></p>
 </div>
 </div>
 </div>
@@ -1907,7 +1929,7 @@ see?
   Solution 4.3
   </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <p>A majority of the constituents in a jet come from pions. Pions come
 in neutral (<span class="math inline">\(\pi^{0}\)</span>) and charged
@@ -1940,36 +1962,6 @@ no shower structure, have generally lower pT, and be uncorrelated with
 particles from the leading vertex.</p>
 <figure><img src="fig/episode2/puppi.svg" alt="" class="figure mx-auto d-block"></figure>
 </div>
-<div class="section level3">
-<h3 id="exercise-4-2">Exercise 4.2<a class="anchor" aria-label="anchor" href="#exercise-4-2"></a>
-</h3>
-<div id="open-a-notebook-1" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-1" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>For this part open the notebook called <code>Pileup.ipynb</code> and
-run the Exercise 4.2</p>
-</div>
-</div>
-</div>
-<div id="discussion-4.1" class="callout discussion">
-<div class="callout-square">
-<i class="callout-icon" data-feather="message-circle"></i>
-</div>
-<span class="callout-header">Discussion</span>
-<div id="discussion-4.1" class="callout-inner">
-<h3 class="callout-title">Discussion 4.1</h3>
-<div class="callout-content">
-<p>Do you see any difference in the jet pt for CHS and PUPPI jets? Where
-you expecting these results?</p>
-</div>
-</div>
-</div>
-</div>
 </section><section><h2 class="section-heading" id="pileup-reweighting">Pileup reweighting<a class="anchor" aria-label="anchor" href="#pileup-reweighting"></a>
 </h2>
 <hr class="half-width">
@@ -1985,21 +1977,21 @@ should look like after the poisson fluctuations of each interaction</p>
 match the generated pileup distribution to the one found in data: * Step
 1: Create the weights * Step 2: Apply the event-by-event weights</p>
 <figure><img src="fig/episode2/pu_reweight_procedure.svg" alt="" class="figure mx-auto d-block"></figure><div class="section level3">
-<h3 id="exercise-4-3">Exercise 4.3<a class="anchor" aria-label="anchor" href="#exercise-4-3"></a>
+<h3 id="exercise-4-2">Exercise 4.2<a class="anchor" aria-label="anchor" href="#exercise-4-2"></a>
 </h3>
 <p>Here we are going to produce a file containing the weights used for
 pileup reweighting using <code>json-pog</code> and
 <code>correctionlib</code>.</p>
-<div id="open-a-notebook-2" class="callout checklist">
+<div id="open-a-notebook-1" class="callout checklist">
 <div class="callout-square">
 <i class="callout-icon" data-feather="check-square"></i>
 </div>
 <span class="callout-header">Checklist</span>
-<div id="open-a-notebook-2" class="callout-inner">
+<div id="open-a-notebook-1" class="callout-inner">
 <h3 class="callout-title">Open a notebook</h3>
 <div class="callout-content">
 <p>For this part open the notebook called <code>Pileup.ipynb</code> and
-run the Exercise 4.3</p>
+run the Exercise 4.2</p>
 </div>
 </div>
 </div>
@@ -2037,7 +2029,7 @@ fairly robust?</p>
   Solution 4.5
   </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
 <div class="accordion-body">
 <p>The x-axis is plotted as a function of <span class="math inline">\(\mu\)</span> as this is a true measurement of
 pileup (additional interactions) and not just some variable which is
@@ -2047,7 +2039,7 @@ assumes that the pileup energy density is uniform. We also get different
 values of <span class="math inline">\(\rho\)</span> if we measure it for
 different regions in <span class="math inline">\(\eta\)</span>
 (i.e. <span class="math inline">\(|\eta|&lt;3\)</span> or <span class="math inline">\(|\eta|&lt;5\)</span>).</p>
-<img src="fig/episode2/Zmumu_npv.png" alt="Zmumu_npv" width="400px" class="figure"><img src="fig/episode2/Zmumu_rho.png" alt="Zmumu_rho" width="400px" class="figure"><img src="fig/episode2/Zmumu_npv_nputruth.png" alt="Zmumu_npv_nputruth" width="400px" class="figure"><img src="fig/episode2/Zmumu_rho_nputruth.png" alt="Zmumu_rho_nputruth" width="400px" class="figure">
+<p><img src="fig/episode2/Zmumu_npv.png" alt="Zmumu_npv" width="400px" class="figure"><img src="fig/episode2/Zmumu_rho.png" alt="Zmumu_rho" width="400px" class="figure"><img src="fig/episode2/Zmumu_npv_nputruth.png" alt="Zmumu_npv_nputruth" width="400px" class="figure"><img src="fig/episode2/Zmumu_rho_nputruth.png" alt="Zmumu_rho_nputruth" width="400px" class="figure"></p>
 </div>
 </div>
 </div>
@@ -2072,107 +2064,9 @@ different regions in <span class="math inline">\(\eta\)</span>
 <div id="more-information" class="callout-inner">
 <h3 class="callout-title">More information</h3>
 <div class="callout-content">
-<p>To learn more about pileup, you can follow the CMSDAS short exercise
-about pileup here: (FIXME)</p>
-</div>
-</div>
-</div>
-</div>
-</section><section><h2 class="section-heading" id="noise-jet-id">Noise Jet ID<a class="anchor" aria-label="anchor" href="#noise-jet-id"></a>
-</h2>
-<hr class="half-width">
-<p>In order to avoid using fake jets, which can originate from a hot
-calorimeter cell or electronic read-out box, we need to require some
-basic quality criteria for jets. These criteria are collectively called
-“jet ID”. Details on the jet ID for PFJets can be found in the following
-twiki:</p>
-<p><a href="https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetID" class="external-link">https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetID</a></p>
-<p>The JetMET POG recommends a single jet ID for most physics analysess
-in CMS, which corresponds to what used to be called the tight Jet ID.
-Some important observations from the above twiki:</p>
-<ul>
-<li>Jet ID is defined for uncorrected jets only. Never apply jet ID on
-corrected jets. This means that in your analysis you should apply jet ID
-first, and then apply JECs on those jets that pass jet ID.</li>
-<li>Jet ID is <strong>necessary</strong> for most analyses.</li>
-<li>It is <em>complementary</em> to “MET filters” (hit level noise
-rejection)</li>
-<li>Jet ID is fully efficient (&gt;99%) for real, high-<span class="math inline">\(p_{\mathrm{T}}\)</span> jets used in most physics
-analysis. Its background rejection power is similarly high.</li>
-</ul>
-<div class="section level3">
-<h3 id="exercise-4-4">Exercise 4.4<a class="anchor" aria-label="anchor" href="#exercise-4-4"></a>
-</h3>
-<div id="open-a-notebook-3" class="callout checklist">
-<div class="callout-square">
-<i class="callout-icon" data-feather="check-square"></i>
-</div>
-<span class="callout-header">Checklist</span>
-<div id="open-a-notebook-3" class="callout-inner">
-<h3 class="callout-title">Open a notebook</h3>
-<div class="callout-content">
-<p>For this part open the notebook called <code>Pileup.ipynb</code> and
-run the Exercise 3.</p>
-</div>
-</div>
-</div>
-<p>In Run 3 <strong>NanoAODv15</strong>, <code>Jet_jetId</code> was
-moved out of the NanoAOD branches and is evaluated via
-<code>correctionlib</code> using <code>jetid.json.gz</code> (whereas in
-earlier NanoAOD versions it was stored as a bitmask
-<code>Jet_jetId &gt;= 2</code> for Tight and <code>&gt;= 6</code> for
-TightLepVeto).</p>
-<div id="accordionSolution5" class="accordion challenge-accordion accordion-flush">
-<div class="accordion-item">
-<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
-  <h4 class="accordion-header" id="headingSolution5">
-  Applying Jet ID in Coffea / NanoAODv15
-  </h4>
-</button>
-<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
-<div class="accordion-body">
-<p>In Python with <code>coffea.nanoevents</code> and
-<code>correctionlib</code>:</p>
-<div class="codewrapper sourceCode" id="cb1">
-<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> correctionlib</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="im">import</span> awkward <span class="im">as</span> ak</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>jetid_cset <span class="op">=</span> correctionlib.CorrectionSet.from_file(</span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>    <span class="st">"/cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2026-07-16/jetid.json.gz"</span></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>)</span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>j, nj <span class="op">=</span> ak.flatten(events.Jet), ak.num(events.Jet)</span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1" aria-label="code-block-1-8"></a>n_const <span class="op">=</span> j.chMultiplicity <span class="op">+</span> j.neMultiplicity</span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1" aria-label="code-block-1-9"></a>tight_mask <span class="op">=</span> ak.unflatten(</span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1" aria-label="code-block-1-10"></a>    jetid_cset[<span class="st">"AK4PUPPI_Tight"</span>].evaluate(</span>
-<span id="cb1-11"><a href="#cb1-11" tabindex="-1" aria-label="code-block-1-11"></a>        j.eta, j.chHEF, j.neHEF, j.chEmEF, j.neEmEF, j.muEF,</span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1" aria-label="code-block-1-12"></a>        j.chMultiplicity, j.neMultiplicity, n_const</span>
-<span id="cb1-13"><a href="#cb1-13" tabindex="-1" aria-label="code-block-1-13"></a>    ),</span>
-<span id="cb1-14"><a href="#cb1-14" tabindex="-1" aria-label="code-block-1-14"></a>    nj,</span>
-<span id="cb1-15"><a href="#cb1-15" tabindex="-1" aria-label="code-block-1-15"></a>) <span class="op">&gt;</span> <span class="dv">0</span></span>
-<span id="cb1-16"><a href="#cb1-16" tabindex="-1" aria-label="code-block-1-16"></a>tight_jets <span class="op">=</span> events.Jet[tight_mask]</span></code></pre>
-</div>
-<p>Behind the scenes, Jet ID places requirements on the jet’s
-neutral/charged hadron and electromagnetic energy fractions
-(<code>neHEF</code>, <code>neEmEF</code>, <code>chHEF</code>,
-<code>chEmEF</code>), muon energy fraction (<code>muEF</code>), and
-constituent multiplicities (<code>chMultiplicity</code>,
-<code>neMultiplicity</code>) as a function of <span class="math inline">\(|\eta|\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div id="question-4.7" class="callout challenge">
-<div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
-</div>
-<span class="callout-header">Challenge</span>
-<div id="question-4.7" class="callout-inner">
-<h3 class="callout-title">Question 4.7</h3>
-<div class="callout-content">
-<p>What do the jets with jetId represent? Were you expecting more or
-less jets with jetId==0?</p>
+<p>For more details on luminosity and pileup recommendations in Run 3,
+see the <a href="https://cms-luminosity.web.cern.ch/" class="external-link">CMS LUM POG
+documentation</a>.</p>
 </div>
 </div>
 </div>
@@ -2184,15 +2078,12 @@ less jets with jetId==0?</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>We call pileup to the amount of other processes not coming from the
-main interaction point. We must mitigates its effects to reduce the
-amount of noise in our events.</li>
-<li>Many event variables help us to learn how different pileup was
-during the data taking period, compared to the pileup that we use in our
-simulations. The <em>pileup reweighting</em> procedure help us to
-calibrate the pileup profile in our simulations.</li>
-<li>The so-called jetID is the basic jet quality criteria to remove fake
-jets.</li>
+<li>We call pileup the additional <span class="math inline">\(pp\)</span> interactions occurring in the same or
+neighboring bunch crossings as the hard scatter.</li>
+<li>Many event variables (<code>nPU</code>, <span class="math inline">\(\mu = \texttt{nTrueInt}\)</span>, <span class="math inline">\(\rho\)</span>, <span class="math inline">\(N_{\mathrm{PV}}\)</span>) characterize pileup;
+<strong>pileup reweighting</strong> calibrates the simulated <span class="math inline">\(\mu\)</span> profile to match collision data.</li>
+<li>For mandatory Run 3 <strong>Jet ID</strong>
+(<code>jetid.json.gz</code>), see <strong>Episode 1</strong>.</li>
 </ul>
 </div>
 </div>
@@ -2252,8 +2143,8 @@ any links that you are not going to use.
   "url": "https://FNALLPC.github.io/Jets-CMSDAS/aio.html",
   "identifier": "https://FNALLPC.github.io/Jets-CMSDAS/aio.html",
   "dateCreated": "2026-12-16",
-  "dateModified": "2026-12-16",
-  "datePublished": "2026-12-16"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>

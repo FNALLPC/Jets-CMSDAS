@@ -25,7 +25,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="../assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="../assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -69,7 +69,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="../assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="../assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -196,7 +196,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="01-jets101.html">1. Jets 101</a>
+        <a href="01-jets101.html">1. Jets 101 &amp; Analysis-Ready Selection</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -205,7 +205,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="02-jec-jer.html">2. Jet energy corrections and resolution</a>
+        <a href="02-jec-jer.html">2. Jet Energy Corrections and Resolution</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -214,7 +214,7 @@
 <div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading4">
-        <a href="03-jet-substructure.html">3. Jet Substructure</a>
+        <a href="03-jet-substructure.html">3. Jet Substructure &amp; Boosted Object Tagging</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -223,7 +223,7 @@
 <div class="accordion accordion-flush" id="accordionFlush5">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading5">
-        <a href="extra-pileup-jetid.html">4. Pileup Reweighting and Pileup Mitigation (extra, for offiline study)</a>
+        <a href="extra-pileup-jetid.html">4. Pileup and Pileup Reweighting (Extra, Offline Study)</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -288,14 +288,28 @@
         <h1>Learner Profiles</h1>
         
 
-<p>This is a placeholder file. Please add content here.</p>
-<!--
+<section><h2 class="section-heading" id="background">Background<a class="anchor" aria-label="anchor" href="#background"></a></h2>
+<hr class="half-width"><p>This exercise is designed for a first-year graduate student in
+experimental particle physics starting their first Run 3 CMS data
+analysis at FNAL LPC. Participants are expected to know basic Python and
+<code>numpy</code>/<code>matplotlib</code>, and have seen introductory
+collider physics, without prior experience in NanoAOD,
+<code>coffea</code>/<code>awkward</code>, or official CMS calibrations
+(<code>correctionlib</code>).</p>
+</section><section><h2 class="section-heading" id="goals-for-this-exercise">Goals for This Exercise<a class="anchor" aria-label="anchor" href="#goals-for-this-exercise"></a></h2>
+<hr class="half-width"><ul><li>Understand what <code>events.Jet</code>, <code>events.FatJet</code>,
+and <code>events.GenJet</code> represent in Run 3 NanoAODv15.</li>
+<li>Apply mandatory Run 3 jet cleaning (Jet ID, Jet Veto Maps, and
+lepton overlap removal) before using jets in an analysis.</li>
+<li>Apply JECs, uncertainties, and JER smearing correctly to Data vs. MC
+without double-correcting <code>rawFactor</code>.</li>
+<li>Understand how modern boosted ML taggers (<code>GloParT</code>)
+compare to classical substructure (<span class="math inline">\(\tau_{21}\)</span>) and why mass decorrelation
+matters.</li>
+</ul><!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
- -->
-
-
-      </div>
+ --></section></div>
     </main></div>
 <!-- END  : inst/pkgdown/templates/content-extra.html -->
 
@@ -340,8 +354,8 @@ any links that you are not going to use.
   "url": "https://FNALLPC.github.io/Jets-CMSDAS/instructor/profiles.html",
   "identifier": "https://FNALLPC.github.io/Jets-CMSDAS/instructor/profiles.html",
   "dateCreated": "2026-12-16",
-  "dateModified": "2026-12-16",
-  "datePublished": "2026-12-16"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>
