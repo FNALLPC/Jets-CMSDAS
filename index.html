@@ -25,7 +25,7 @@
     <div class="col-md-8">
       <div class="large-logo">
         <a href="index.html">
-        <img id="swc-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:52px;width:auto;"></a>
+        <img id="swc-logo" alt="Software Carpentry" src="assets/images/software-logo.svg"></a>
 
 
       </div>
@@ -69,7 +69,7 @@
     </button>
     <div class="nav-logo">
       <a href="index.html">
-      <img class="small-logo" alt="FNAL LPC" src="assets/images/lpc_logo.jpg" style="max-height:36px;width:auto;"></a>
+      <img class="small-logo" alt="Software Carpentry" src="assets/images/software-logo-sm.svg"></a>
     </div>
     <div class="lesson-title-md">
       CMSDAS Jan 2027 (LPC): Jet Analysis Short Exercise
@@ -373,10 +373,10 @@ Documentation</a>.</p>
 <h3 class="callout-title">Accessing EAF from Off-Site (VPN or SSH SOCKS
 Tunnel)</h3>
 <div class="callout-content">
-<p>EAF (<code>analytics.fnal.gov</code>) and
-<code>eafdocs.fnal.gov</code> require either being on the Fermilab
-network / <strong>Fermilab VPN</strong>, or using an <strong>SSH SOCKS5
-tunnel</strong> via <code>cmslpc</code>:</p>
+<p>EAF (<code>eaf.fnal.gov</code>) and <code>eafdocs.fnal.gov</code>
+require either being on the Fermilab network / <strong>Fermilab
+VPN</strong>, or using an <strong>SSH SOCKS5 tunnel</strong> via
+<code>cmslpc</code>:</p>
 <ol style="list-style-type: decimal"><li>
 <p>Obtain a Kerberos ticket and open a SOCKS5 tunnel in a terminal
 on your local machine:</p>
@@ -393,9 +393,9 @@ to use SOCKS5 proxy <code>127.0.0.1</code> on port <code>9999</code>
 </ol></div>
 </div>
 </div>
-<ol style="list-style-type: decimal"><li><p>Open <a href="https://analytics.fnal.gov" class="external-link">https://analytics.fnal.gov</a> in your
-browser and sign in with your <strong>Fermilab Services (SSO)</strong>
-credentials.</p></li>
+<ol style="list-style-type: decimal"><li><p>Open <a href="https://eaf.fnal.gov" class="external-link">https://eaf.fnal.gov</a> in
+your browser and sign in with your <strong>Fermilab Services
+(SSO)</strong> credentials.</p></li>
 <li>
 <p>On the JupyterHub home page, click <strong>Start My
 Server</strong>:</p>
@@ -420,41 +420,44 @@ start:</p>
 <figure><img src="fig/eaf_jupyterlab_launcher.png" alt="EAF JupyterLab Launcher showing Terminal icon under Other" class="figure mx-auto d-block"><div class="figcaption">EAF JupyterLab Launcher</div>
 </figure></li>
 <li>
-<p>In the terminal, clone the repository:</p>
+<p>In the terminal, obtain a Fermilab Kerberos ticket (so XRootD can
+read the input files from FNAL EOS) and clone the repository:</p>
 <div class="codewrapper sourceCode" id="cb2">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">git</span> clone https://github.com/FNALLPC/Jets-CMSDAS.git</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">kinit</span> <span class="op">&lt;</span>username<span class="op">&gt;</span>@FNAL.GOV</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="fu">git</span> clone https://github.com/FNALLPC/Jets-CMSDAS.git</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1" aria-label="code-block-2-3"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span></code></pre>
 </div>
 </li>
 <li><p>Using the file browser on the left side of JupyterLab, navigate
-to <code>Jets-CMSDAS/notebooks/</code> and open the four exercise
-notebooks in order. When prompted to select a kernel, choose
+to <code>Jets-CMSDAS/notebooks/</code> and open the exercise notebooks
+in order. When prompted to select a kernel, choose
 <strong><code>Python 3 (ipykernel) [conda env:base]</code></strong>
 <em>(do not select <code>Python (Pixi)</code>)</em>:</p></li>
 </ol><ul><li><code>Jets_101.ipynb</code></li>
-<li><code>Pileup.ipynb</code></li>
 <li><code>Jet_Energy_Corrections.ipynb</code></li>
 <li><code>Jet_Substructure.ipynb</code></li>
+<li>
+<code>Pileup.ipynb</code> <em>(Extra)</em>
+</li>
 </ul><p>All input files and corrections are pre-configured automatically in
 the notebooks—you do not need to download any data manually.</p>
-<div id="if-xrootd-prompts-for-credentials" class="callout">
+<div id="fnal-eos-authentication-on-eaf" class="callout">
 <div class="callout-square">
 <i class="callout-icon" data-feather="bell"></i>
 </div>
 <span class="callout-header">Callout</span>
-<div id="if-xrootd-prompts-for-credentials" class="callout-inner">
-<h3 class="callout-title">If XRootD Prompts for Credentials</h3>
+<div id="fnal-eos-authentication-on-eaf" class="callout-inner">
+<h3 class="callout-title">FNAL EOS Authentication on EAF</h3>
 <div class="callout-content">
-<p>If you see an XRootD authentication error when opening the input
-files in a notebook, open a JupyterLab terminal and initialize your CMS
-VOMS proxy:</p>
-<div class="codewrapper sourceCode" id="cb3">
-<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
-</h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span></code></pre>
-</div>
+<p>Running <code>kinit &lt;username&gt;@FNAL.GOV</code> in the EAF
+Terminal (with your Fermilab Services password) is all that is needed to
+read the FNAL EOS input files via XRootD—no Grid certificate or VOMS
+proxy upload is required. <em>(If you already have a CMS VOMS proxy
+initialized in your <code>cmslpc</code>
+<code>/uscms/home/&lt;username&gt;</code> area, EAF shares that
+directory and will also pick it up automatically.)</em></p>
 </div>
 </div>
 </div>
@@ -471,18 +474,18 @@ node name with <code>hostname</code> (e.g.,
 <code>cmslpc351.fnal.gov</code>), clone the repo into your
 <code>~/nobackup</code> area (to avoid home-directory quota limits),
 initialize your proxy, and start JupyterLab inside the container:</p>
-<div class="codewrapper sourceCode" id="cb4">
+<div class="codewrapper sourceCode" id="cb3">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="fu">hostname</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="bu">cd</span> ~/nobackup</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="fu">git</span> clone https://github.com/FNALLPC/Jets-CMSDAS.git</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1" aria-label="code-block-4-4"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1" aria-label="code-block-4-5"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1" aria-label="code-block-4-6"></a><span class="va">MPLCONFIGDIR</span><span class="op">=</span>/tmp/matplotlib <span class="ex">apptainer</span> exec <span class="dt">\</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1" aria-label="code-block-4-7"></a>  <span class="at">-B</span> /cvmfs <span class="at">-B</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span> <span class="at">-B</span> <span class="st">"</span><span class="va">$X509_USER_PROXY</span><span class="st">"</span> <span class="dt">\</span></span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1" aria-label="code-block-4-8"></a>  /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 <span class="dt">\</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1" aria-label="code-block-4-9"></a>  jupyter lab <span class="at">--no-browser</span> <span class="at">--port</span><span class="op">=</span>8888</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="fu">hostname</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a><span class="bu">cd</span> ~/nobackup</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="fu">git</span> clone https://github.com/FNALLPC/Jets-CMSDAS.git</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a><span class="bu">cd</span> Jets-CMSDAS/notebooks</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1" aria-label="code-block-3-5"></a><span class="ex">voms-proxy-init</span> <span class="at">-voms</span> cms <span class="at">-rfc</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1" aria-label="code-block-3-6"></a><span class="va">MPLCONFIGDIR</span><span class="op">=</span>/tmp/matplotlib <span class="ex">apptainer</span> exec <span class="dt">\</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1" aria-label="code-block-3-7"></a>  <span class="at">-B</span> /cvmfs <span class="at">-B</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span> <span class="at">-B</span> <span class="st">"</span><span class="va">$X509_USER_PROXY</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1" aria-label="code-block-3-8"></a>  /cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-dask-almalinux9:2026.9.0-py3.12 <span class="dt">\</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1" aria-label="code-block-3-9"></a>  jupyter lab <span class="at">--no-browser</span> <span class="at">--port</span><span class="op">=</span>8888</span></code></pre>
 </div>
 <p><em>(If port <code>8888</code> is already in use on that node, pick
 another port such as <code>8889</code> and use the same port in the next
@@ -492,10 +495,10 @@ step.)</em></p>
 <p><strong>On your local machine</strong>, open a <strong>second
 terminal</strong> and create an SSH tunnel to that exact
 <code>cmslpc</code> node:</p>
-<div class="codewrapper sourceCode" id="cb5">
+<div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="fu">ssh</span> <span class="at">-N</span> <span class="at">-L</span> 8888:localhost:8888 <span class="op">&lt;</span>username<span class="op">&gt;</span>@<span class="op">&lt;</span>node<span class="op">&gt;</span>.fnal.gov</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="fu">ssh</span> <span class="at">-N</span> <span class="at">-L</span> 8888:localhost:8888 <span class="op">&lt;</span>username<span class="op">&gt;</span>@<span class="op">&lt;</span>node<span class="op">&gt;</span>.fnal.gov</span></code></pre>
 </div>
 </li>
 <li><p><strong>In your local browser</strong>, open the
@@ -555,8 +558,8 @@ any links that you are not going to use.
   "url": "https://FNALLPC.github.io/Jets-CMSDAS/index.html",
   "identifier": "https://FNALLPC.github.io/Jets-CMSDAS/index.html",
   "dateCreated": "2026-12-16",
-  "dateModified": "2026-12-17",
-  "datePublished": "2026-12-17"
+  "dateModified": "2026-12-18",
+  "datePublished": "2026-12-18"
 }
 
   </script><script>
