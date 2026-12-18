@@ -9,6 +9,6 @@
 "episodes/03-jet-substructure.md" "a34eb98a2c0b875e19492e0cf8e18d89" "site/built/03-jet-substructure.md" "2026-12-17"
 "episodes/extra-pileup-jetid.md" "79b7896b4122850911bca6e64766fe5e" "site/built/extra-pileup-jetid.md" "2026-12-17"
 "instructors/instructor-notes.md" "ea868ccefc69226bd7697e8de2974cf6" "site/built/instructor-notes.md" "2026-12-17"
-"learners/setup.md" "3deac9c3d3d5275c1b15270a4ca57f2a" "site/built/setup.md" "2026-12-17"
+"learners/setup.md" "afed187855e0985b56f1bdbf2df52152" "site/built/setup.md" "2026-12-18"
 "learners/reference.md" "7e7ef8cffa2e01d323c2986b5906f4dd" "site/built/reference.md" "2026-12-17"
 "profiles/learner-profiles.md" "afaf915e5923777b28f5235f693c78fd" "site/built/learner-profiles.md" "2026-12-17"

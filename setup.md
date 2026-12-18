@@ -12,7 +12,7 @@ For full details on EAF, see the [FNAL EAF Documentation](https://eafdocs.fnal.g
 
 ### Accessing EAF from Off-Site (VPN or SSH SOCKS Tunnel)
 
-EAF (`analytics.fnal.gov`) and `eafdocs.fnal.gov` require either being on the Fermilab network / **Fermilab VPN**, or using an **SSH SOCKS5 tunnel** via `cmslpc`:
+EAF (`eaf.fnal.gov`) and `eafdocs.fnal.gov` require either being on the Fermilab network / **Fermilab VPN**, or using an **SSH SOCKS5 tunnel** via `cmslpc`:
 
 1. Obtain a Kerberos ticket and open a SOCKS5 tunnel in a terminal on your local machine:
 
@@ -25,7 +25,7 @@ EAF (`analytics.fnal.gov`) and `eafdocs.fnal.gov` require either being on the Fe
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-1. Open [https://analytics.fnal.gov](https://analytics.fnal.gov) in your browser and sign in with your **Fermilab Services (SSO)** credentials.
+1. Open [https://eaf.fnal.gov](https://eaf.fnal.gov) in your browser and sign in with your **Fermilab Services (SSO)** credentials.
 2. On the JupyterHub home page, click **Start My Server**:
 
    ![JupyterHub Start My Server](fig/eaf_start_server.png){alt='EAF JupyterHub home page showing Start My Server button'}
@@ -44,31 +44,28 @@ EAF (`analytics.fnal.gov`) and `eafdocs.fnal.gov` require either being on the Fe
 
    ![EAF JupyterLab Launcher](fig/eaf_jupyterlab_launcher.png){alt='EAF JupyterLab Launcher showing Terminal icon under Other'}
 
-2. In the terminal, clone the repository:
+2. In the terminal, obtain a Fermilab Kerberos ticket (so XRootD can read the input files from FNAL EOS) and clone the repository:
 
    ```bash
+   kinit <username>@FNAL.GOV
    git clone https://github.com/FNALLPC/Jets-CMSDAS.git
    cd Jets-CMSDAS/notebooks
    ```
 
-3. Using the file browser on the left side of JupyterLab, navigate to `Jets-CMSDAS/notebooks/` and open the four exercise notebooks in order. When prompted to select a kernel, choose **`Python 3 (ipykernel) [conda env:base]`** *(do not select `Python (Pixi)`)*:
+3. Using the file browser on the left side of JupyterLab, navigate to `Jets-CMSDAS/notebooks/` and open the exercise notebooks in order. When prompted to select a kernel, choose **`Python 3 (ipykernel) [conda env:base]`** *(do not select `Python (Pixi)`)*:
 
 - `Jets_101.ipynb`
-- `Pileup.ipynb`
 - `Jet_Energy_Corrections.ipynb`
 - `Jet_Substructure.ipynb`
+- `Pileup.ipynb` *(Extra)*
 
 All input files and corrections are pre-configured automatically in the notebooks—you do not need to download any data manually.
 
 :::::::::::::::::::::::::::::::::::::::::: callout
 
-### If XRootD Prompts for Credentials
+### FNAL EOS Authentication on EAF
 
-If you see an XRootD authentication error when opening the input files in a notebook, open a JupyterLab terminal and initialize your CMS VOMS proxy:
-
-```bash
-voms-proxy-init -voms cms -rfc
-```
+Running `kinit <username>@FNAL.GOV` in the EAF Terminal (with your Fermilab Services password) is all that is needed to read the FNAL EOS input files via XRootD—no Grid certificate or VOMS proxy upload is required. *(If you already have a CMS VOMS proxy initialized in your `cmslpc` `/uscms/home/<username>` area, EAF shares that directory and will also pick it up automatically.)*
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
