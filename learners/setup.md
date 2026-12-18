@@ -65,7 +65,7 @@ All input files and corrections are pre-configured automatically in the notebook
 
 ### FNAL EOS Authentication on EAF
 
-Running `kinit <username>@FNAL.GOV` in the EAF Terminal (with your Fermilab Services password) is all that is needed to read the FNAL EOS input files via XRootD—no Grid certificate or VOMS proxy upload is required. *(If you already have a CMS VOMS proxy initialized in your `cmslpc` `/uscms/home/<username>` area, EAF shares that directory and will also pick it up automatically.)*
+Running `kinit <username>@FNAL.GOV` in the EAF Terminal (with your Fermilab Kerberos password, the same password you use for `cmslpc`) is all that is needed to read the FNAL EOS input files via XRootD—no Grid certificate or VOMS proxy upload is required. *(If you already have a CMS VOMS proxy initialized in your `cmslpc` `/uscms/home/<username>` area, EAF shares that directory and will also pick it up automatically.)*
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
